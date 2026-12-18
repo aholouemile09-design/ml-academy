@@ -1,11 +1,10 @@
 "use client";
 
 import { Suspense, useState } from "react";
-import { useRouter, useSearchParams } from "next/navigation";
+import { useSearchParams } from "next/navigation";
 import Link from "next/link";
 
 function FormulaireConnexion() {
-  const router = useRouter();
   const params = useSearchParams();
   // /auth/callback nous renvoie ici quand un lien reçu par mail n'a pas pu
   // être validé — sans ce message, l'échec serait muet.
@@ -58,8 +57,11 @@ function FormulaireConnexion() {
       return;
     }
 
-    router.push("/espace");
-    router.refresh();
+    // Vrai rechargement, pas router.push : la session vient d'être posée en
+    // cookie par le serveur, et le contexte de progression, monté avant, ne
+    // la voit pas. Avec une navigation interne, l'espace affichait
+    // « Connecte-toi » juste après une connexion réussie.
+    window.location.assign("/espace");
   };
 
   return (
