@@ -3,7 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from "react";
 import { useUserProgress } from "@/lib/userProgress";
 import { usePathname } from "next/navigation";
-import { loadTimerState, saveTimerState, clearTimerState } from "@/lib/studyTime";
+import { loadTimerState, saveTimerState, clearTimerState, moduleFromPath } from "@/lib/studyTime";
 
 const HIDDEN_PATHS = ["/connexion", "/inscription"];
 
@@ -26,6 +26,7 @@ function formatTime(seconds) {
 }
 
 const PRESETS = [15, 25, 30, 45, 60, 90];
+const FLUSH_EVERY_MS = 60000; // une écriture par minute au plus pendant que ça tourne
 
 export default function StudyTimer() {
   const ctx = useUserProgress();
@@ -51,6 +52,24 @@ export default function StudyTimer() {
   const audioRef = useRef(null);
   const endsAtRef = useRef(null);
 
+  // Début de la tranche de temps pas encore comptée ; null = rien à compter.
+  const countedFromRef = useRef(null);
+  const moduleRef = useRef(moduleFromPath(pathname));
+  const ctxRef = useRef(ctx);
+  ctxRef.current = ctx;
+
+  // Verse au temps d'étude les secondes entières écoulées depuis la dernière
+  // tranche, sans dépasser la fin du minuteur. Le reste (< 1 s) attend la
+  // tranche suivante : chaque seconde est comptée une fois et une seule.
+  const flush = useCallback((stop = false) => {
+    const from = countedFromRef.current;
+    if (from == null) return;
+    const until = Math.min(Date.now(), endsAtRef.current ?? Date.now());
+    const seconds = Math.max(0, Math.floor((until - from) / 1000));
+    countedFromRef.current = stop ? null : from + seconds * 1000;
+    if (seconds > 0) ctxRef.current?.addStudySeconds?.(moduleRef.current, seconds);
+  }, []);
+
   // ── Restauration après rafraîchissement ────────────────────────────────
   useEffect(() => {
     const saved = loadTimerState();
@@ -61,7 +80,11 @@ export default function StudyTimer() {
       setFinished(!!saved.finished);
       setCustomInput(String(Math.round(saved.totalSeconds / 60)));
       setPristine(false);
-      if (saved.running) endsAtRef.current = saved.endsAt;
+      // L'onglet était fermé : ce trou n'est pas compté, on repart de maintenant.
+      if (saved.running) {
+        endsAtRef.current = saved.endsAt;
+        countedFromRef.current = Date.now();
+      }
     }
     setHydrated(true);
   }, []);
@@ -94,6 +117,7 @@ export default function StudyTimer() {
     const left = Math.max(0, Math.round((endsAtRef.current - Date.now()) / 1000));
     setRemaining(left);
     if (left === 0) {
+      flush(true);
       setRunning(false);
       setFinished(true);
       endsAtRef.current = null;
@@ -101,8 +125,10 @@ export default function StudyTimer() {
         audioRef.current.currentTime = 0;
         audioRef.current.play().catch(() => {});
       }
+    } else if (Date.now() - countedFromRef.current >= FLUSH_EVERY_MS) {
+      flush();
     }
-  }, []);
+  }, [flush]);
 
   useEffect(() => {
     if (running) {
@@ -114,21 +140,39 @@ export default function StudyTimer() {
     return () => clearInterval(intervalRef.current);
   }, [running, tick]);
 
-  // Resynchroniser au retour sur l'onglet.
+  // Resynchroniser au retour sur l'onglet ; enregistrer quand il passe en
+  // arrière-plan ou se ferme (pagehide). L'écriture locale est synchrone et
+  // survit à la fermeture ; le compte la rattrape au chargement suivant.
   useEffect(() => {
-    const onVisible = () => { if (!document.hidden && running) tick(); };
-    document.addEventListener("visibilitychange", onVisible);
-    return () => document.removeEventListener("visibilitychange", onVisible);
-  }, [running, tick]);
+    const onVisibility = () => {
+      if (document.hidden) flush();
+      else if (running) tick();
+    };
+    const onPageHide = () => flush();
+    document.addEventListener("visibilitychange", onVisibility);
+    window.addEventListener("pagehide", onPageHide);
+    return () => {
+      document.removeEventListener("visibilitychange", onVisibility);
+      window.removeEventListener("pagehide", onPageHide);
+    };
+  }, [running, tick, flush]);
+
+  // Changement de page : la tranche écoulée revient au module qu'on quitte.
+  useEffect(() => {
+    flush();
+    moduleRef.current = moduleFromPath(pathname);
+  }, [pathname, flush]);
 
   const handleStart = () => {
     setFinished(false);
     setPristine(false);
     endsAtRef.current = Date.now() + remaining * 1000;
+    countedFromRef.current = Date.now();
     setRunning(true);
   };
 
   const handlePause = () => {
+    flush(true);
     // On fige le restant réel avant d'arrêter — sans écraser la durée totale.
     if (endsAtRef.current != null) {
       setRemaining(Math.max(0, Math.round((endsAtRef.current - Date.now()) / 1000)));
@@ -138,6 +182,7 @@ export default function StudyTimer() {
   };
 
   const handleReset = () => {
+    flush(true);
     setRunning(false);
     setFinished(false);
     endsAtRef.current = null;
@@ -147,6 +192,7 @@ export default function StudyTimer() {
   };
 
   const applyMinutes = (mins) => {
+    flush(true);
     const secs = mins * 60;
     setTotalSeconds(secs);
     setRemaining(secs);

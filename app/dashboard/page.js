@@ -8,6 +8,7 @@ import MasteryMap from "@/components/MasteryMap";
 import PrincipeDuJour from "@/components/PrincipeDuJour";
 import { computeMlMastery } from "@/lib/mastery";
 import { computeStreak } from "@/lib/streak";
+import { formatDuration, totalStudySeconds } from "@/lib/studyTime";
 
 function ReviewWidget() {
   const [count, setCount] = useState(null);
@@ -97,7 +98,7 @@ export default function Dashboard() {
       <p className="text-slate-400 mb-10">Votre progression dans le parcours CodeGraft Academy.</p>
 
       {/* KPI cards */}
-      <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+      <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Niveau</div>
           <div className="text-2xl font-extrabold gradient-text">{stats.level}</div>
@@ -116,6 +117,13 @@ export default function Dashboard() {
             {computeStreak(progress.activityDates || []).current} j.
           </div>
           <div className="text-xs text-slate-600 mt-0.5">Record : {progress.streakRecord || 0} j.</div>
+        </div>
+        <div className="card p-5">
+          <div className="text-xs text-slate-500 mb-1">Temps d'étude</div>
+          <div className="text-2xl font-extrabold text-white">
+            {formatDuration(totalStudySeconds(progress.moduleTime))}
+          </div>
+          <div className="text-xs text-slate-600 mt-0.5">Compté quand le minuteur tourne</div>
         </div>
       </div>
 
