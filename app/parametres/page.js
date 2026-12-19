@@ -33,7 +33,7 @@ export default function Parametres() {
       </div>
 
       <section className="card p-6 space-y-4">
-        <h2 className="font-bold text-white">🎯 Objectif hebdomadaire</h2>
+        <h2 className="font-bold text-white">Objectif hebdomadaire</h2>
         <p className="text-sm text-slate-400">Définis le nombre de jours actifs que tu veux atteindre chaque semaine.</p>
         <div className="flex items-center gap-3 flex-wrap">
           <div className="flex items-center gap-2">
@@ -49,14 +49,14 @@ export default function Parametres() {
         <div className="flex items-center gap-3">
           <input type="checkbox" id="reminder" checked={reminderOptIn}
             onChange={e => setReminderOptIn(e.target.checked)}
-            className="w-4 h-4 accent-[#D9AE5F]" />
+            className="w-4 h-4 accent-accent" />
           <label htmlFor="reminder" className="text-sm text-slate-300">
             Recevoir un email de rappel quotidien (si aucune activité dans la journée)
           </label>
         </div>
         {reminderOptIn && (
           <p className="text-xs text-slate-500">
-            📧 Les rappels seront envoyés à <strong className="text-white">{progress?.user?.email}</strong>.
+            Les rappels seront envoyés à <strong className="text-white">{progress?.user?.email}</strong>.
             Tu peux te désabonner ici à tout moment.
           </p>
         )}
@@ -67,7 +67,7 @@ export default function Parametres() {
       </section>
 
       <section className="card p-6 space-y-4">
-        <h2 className="font-bold text-white">📊 Progression</h2>
+        <h2 className="font-bold text-white">Progression</h2>
         <p className="text-sm text-slate-400">
           Votre progression ({progress?.xp ?? 0} XP, {progress?.completedLessons?.length ?? 0} leçons) est
           sauvegardée localement dans ce navigateur.

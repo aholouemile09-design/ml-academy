@@ -18,7 +18,7 @@ Kanban vient du lean, et le lean part d'une question unique : **qu'est-ce qui, d
 | **Attentes** | Attendre une validation, un accès, une réponse, un environnement |
 | **Défauts** | Tout ce qui doit être refait |
 
-Deux de ces lignes expliquent presque tout ce que Kanban cherche à corriger : le **travail partiellement fait** et les **changements de contexte**. Et les deux ont la même cause — trop de choses commencées en même temps.
+Deux de ces lignes expliquent presque tout ce que Kanban cherche à corriger : le **travail partiellement fait** et les **changements de contexte**. Et les deux ont la même cause : trop de choses commencées en même temps.
 
 Le principe qui en découle est contre-intuitif et vaut d'être retenu tel quel : **arrêter de commencer, commencer à finir.** Un élément à moitié fait n'a aucune valeur, et six éléments à 80 % valent moins qu'un seul livré.
 
@@ -28,7 +28,7 @@ Le principe qui en découle est contre-intuitif et vaut d'être retenu tel quel 
 travail en cours = debit x temps de traversee
 ```
 
-Autrement dit, à débit constant, **doubler le travail en cours double le délai de livraison** — sans rien produire de plus. C'est la justification mathématique des limites de travail en cours, et c'est la relation que l'exercice de cette leçon fait manipuler.
+Autrement dit, à débit constant, **doubler le travail en cours double le délai de livraison**, sans rien produire de plus. C'est la justification mathématique des limites de travail en cours, et c'est la relation que l'exercice de cette leçon fait manipuler.
 
 Ce qu'il faut en retenir hors calcul : on ne va pas plus vite en démarrant plus de choses. On va plus vite en **terminant** ce qui est commencé.
 
@@ -50,7 +50,7 @@ Le tableau n'est qu'une des six pratiques, et c'est celle qui sert le moins si l
 
 Deux notions complètent le dispositif et apparaissent dans les énoncés :
 
-**Les classes de service.** Tout le travail n'a pas la même urgence. On distingue typiquement l'urgent — traité immédiatement, avec une place réservée —, la date fixe, le standard et l'amélioration. Sans ces classes, une urgence réelle désorganise tout le flux.
+**Les classes de service.** Tout le travail n'a pas la même urgence. On distingue typiquement l'urgent (traité immédiatement, avec une place réservée), la date fixe, le standard et l'amélioration. Sans ces classes, une urgence réelle désorganise tout le flux.
 
 **L'attente de service.** Un engagement de type « 85 % des demandes standard sont livrées en moins de dix jours ». C'est l'équivalent kanban d'une date : un engagement probabiliste plutôt qu'une promesse individuelle.
 
@@ -64,19 +64,19 @@ Deux notions complètent le dispositif et apparaissent dans les énoncés :
 | Changement de priorité | Entre deux itérations | À tout moment |
 | Convient à | Du développement par incréments planifiables | Du flux de demandes imprévisible |
 
-Le critère est la **prévisibilité de l'arrivée du travail**. Une équipe produit qui construit des fonctionnalités choisies à l'avance s'organise bien en sprints. Une équipe de support, de maintenance ou d'exploitation, dont le travail arrive sans prévenir, ne peut pas s'engager sur un périmètre de deux semaines — et lui imposer des sprints produit un engagement systématiquement raté.
+Le critère est la **prévisibilité de l'arrivée du travail**. Une équipe produit qui construit des fonctionnalités choisies à l'avance s'organise bien en sprints. Une équipe de support, de maintenance ou d'exploitation, dont le travail arrive sans prévenir, ne peut pas s'engager sur un périmètre de deux semaines, et lui imposer des sprints produit un engagement systématiquement raté.
 
 Et les deux se combinent couramment : des itérations pour le rythme et les cérémonies, des limites de travail en cours pour le flux.
 
 ## XP : les pratiques d'ingénierie
 
-Extreme Programming apporte ce que les autres cadres ne traitent pas : **comment produire du logiciel qui reste modifiable.** C'est la condition technique de l'agilité — une base de code qu'on ne peut plus changer rend l'adaptation au changement impossible, quelles que soient les cérémonies.
+Extreme Programming apporte ce que les autres cadres ne traitent pas : **comment produire du logiciel qui reste modifiable.** C'est la condition technique de l'agilité : une base de code qu'on ne peut plus changer rend l'adaptation au changement impossible, quelles que soient les cérémonies.
 
 **Le développement piloté par les tests.** On écrit le test avant le code. L'effet principal n'est pas la couverture de tests mais la conception : écrire le test d'abord oblige à définir le comportement attendu avant l'implémentation.
 
 **L'intégration continue.** Chaque modification est intégrée et vérifiée immédiatement. Ce qui est évité est la fusion de trois semaines de travaux divergents, l'une des pires activités du métier.
 
-**La programmation en binôme.** Deux personnes, un clavier. Coûteuse en apparence, elle réduit les défauts et diffuse la connaissance — ce qui supprime les points de défaillance uniques dans l'équipe.
+**La programmation en binôme.** Deux personnes, un clavier. Coûteuse en apparence, elle réduit les défauts et diffuse la connaissance, ce qui supprime les points de défaillance uniques dans l'équipe.
 
 **Le remaniement continu.** On améliore la structure du code sans changer son comportement, en permanence plutôt que par grandes opérations.
 
@@ -111,4 +111,4 @@ D'où deux réflexes attendus :
 4. Écris la règle qui autorise un élément à passer à l'étape suivante. Si personne ne la connaît, c'est que chacun a la sienne.
 5. Si ton organisation parle de mise à l'échelle, liste les dépendances entre équipes. C'est le problème à traiter avant le cadre.
 
-**Ressource** : David McLachlan, les cadres agiles — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : David McLachlan, les cadres agiles : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

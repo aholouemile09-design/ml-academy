@@ -66,10 +66,10 @@ export default function ReinitialiserMotDePassePage() {
   if (lienPerime) {
     return (
       <div className="max-w-md mx-auto px-4 sm:px-6 py-20 text-center">
-        <h1 className="text-2xl font-bold text-white mb-3">⌛ Lien expiré</h1>
+        <h1 className="text-2xl font-bold text-white mb-3">Lien expiré</h1>
         <p className="text-slate-400">
           Ce lien de réinitialisation n'est plus valide. Ils ne servent qu'une fois, et ne restent
-          actifs qu'un temps limité — c'est ce qui les rend sûrs.
+          actifs qu'un temps limité : c'est ce qui les rend sûrs.
         </p>
         <Link href="/mot-de-passe-oublie" className="btn-primary inline-block mt-6">
           Demander un nouveau lien
@@ -81,7 +81,7 @@ export default function ReinitialiserMotDePassePage() {
   if (fait) {
     return (
       <div className="max-w-md mx-auto px-4 sm:px-6 py-20 text-center">
-        <h1 className="text-2xl font-bold text-white mb-3">✅ Mot de passe modifié</h1>
+        <h1 className="text-2xl font-bold text-white mb-3">Mot de passe modifié</h1>
         <p className="text-slate-400">
           Tu es connecté sur cet appareil. Par précaution, toutes tes autres sessions ont été fermées :
           si quelqu'un était resté connecté ailleurs, il ne l'est plus.

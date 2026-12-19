@@ -1,6 +1,6 @@
 Le terminal n'est pas une relique pour nostalgiques : c'est la seule interface disponible sur une machine distante. Un serveur AWS, un conteneur Docker, une machine d'entraînement GPU louée à l'heure n'ont pas de bureau. Tout ce que tu feras en production passera par là, et la documentation que tu liras suppose que tu sais t'en servir.
 
-Cette leçon traite du shell lui-même — ce qu'il fait de ce que tu tapes — plutôt que de la liste des commandes, qu'on retient en les utilisant.
+Cette leçon traite du shell lui-même (ce qu'il fait de ce que tu tapes) plutôt que de la liste des commandes, qu'on retient en les utilisant.
 
 ## Ce qu'est un shell
 
@@ -23,7 +23,7 @@ Les options courtes s'écrivent avec un tiret et une lettre, et se groupent : `-
 | PowerShell | Windows | langage différent, objets au lieu de texte |
 | CMD | Windows, ancien | à éviter, capacités très limitées |
 
-Sous Windows, tu as donc le choix, et il vaut mieux le faire consciemment. **Git Bash** donne un vrai bash et les commandes Unix de la documentation. **PowerShell** est plus puissant que bash sur certains points — il manipule des objets typés, pas du texte — mais sa syntaxe n'est pas celle que tu liras partout ailleurs. **WSL** installe un vrai Linux dans Windows, et c'est l'option la plus proche de la production.
+Sous Windows, tu as donc le choix, et il vaut mieux le faire consciemment. **Git Bash** donne un vrai bash et les commandes Unix de la documentation. **PowerShell** est plus puissant que bash sur certains points (il manipule des objets typés, pas du texte) mais sa syntaxe n'est pas celle que tu liras partout ailleurs. **WSL** installe un vrai Linux dans Windows, et c'est l'option la plus proche de la production.
 
 Un piège de PowerShell à connaître tout de suite : **la version 5.1, livrée avec Windows, n'a pas les opérateurs `&&` et `||`.** Ils existent depuis PowerShell 7. Si une commande copiée d'un tutoriel échoue avec une erreur d'analyse, c'est souvent ça.
 
@@ -44,7 +44,7 @@ Quatre raccourcis à connaître :
 
 Deux différences entre systèmes qui coûtent du temps :
 
-**Le séparateur.** Unix utilise `/`, Windows `\`. En Python, écris toujours `/` ou utilise `pathlib` — Windows accepte les deux, Unix n'accepte pas l'antislash.
+**Le séparateur.** Unix utilise `/`, Windows `\`. En Python, écris toujours `/` ou utilise `pathlib` : Windows accepte les deux, Unix n'accepte pas l'antislash.
 
 **La casse.** Sous Linux, `Data.csv` et `data.csv` sont deux fichiers différents. Sous Windows et macOS par défaut, c'est le même. Un code qui marche sur ton portable et casse sur le serveur a très souvent cette cause, et le message d'erreur ne la mentionne jamais.
 
@@ -56,7 +56,7 @@ cd "Mes Documents"    # un seul argument
 cd Mes\ Documents     # l'espace échappé
 ```
 
-Le shell découpe sur les espaces, point. Un chemin qui en contient doit être protégé par des guillemets. Sous Windows c'est quasi systématique — `C:\Users\User 1\` en contient un —, et c'est la cause d'erreur la plus fréquente des premières semaines.
+Le shell découpe sur les espaces, point. Un chemin qui en contient doit être protégé par des guillemets. Sous Windows c'est quasi systématique (`C:\Users\User 1\` en contient un), et c'est la cause d'erreur la plus fréquente des premières semaines.
 
 ## Deux gains de temps immédiats
 
@@ -74,7 +74,7 @@ ls [abc]*.py      # commençant par a, b ou c
 
 Le point important n'est pas la syntaxe, c'est **qui fait le travail**. Le shell remplace `*.csv` par la liste des fichiers correspondants *avant* de lancer le programme. `rm *.csv` reçoit donc déjà la liste complète ; `rm` n'a jamais vu l'étoile.
 
-Deux conséquences. Si aucun fichier ne correspond, bash passe l'étoile telle quelle au programme, qui se plaint d'un fichier nommé `*.csv` — message déroutant, cause simple. Et pour vérifier ce qu'une commande destructrice va toucher, remplace-la par `ls` : la liste affichée est exactement celle qui sera traitée.
+Deux conséquences. Si aucun fichier ne correspond, bash passe l'étoile telle quelle au programme, qui se plaint d'un fichier nommé `*.csv` : message déroutant, cause simple. Et pour vérifier ce qu'une commande destructrice va toucher, remplace-la par `ls` : la liste affichée est exactement celle qui sera traitée.
 
 ## Les flux et les redirections
 
@@ -100,7 +100,7 @@ cat ventes.csv | grep "2026" | wc -l
 
 Le tube branche la sortie d'un programme sur l'entrée du suivant. C'est l'idée centrale d'Unix : des outils qui font une chose, assemblés en ligne. Chaque maillon ne voit que du texte, ce qui permet d'en enchaîner autant qu'on veut sans qu'ils se connaissent.
 
-PowerShell fait la même chose avec des **objets** plutôt que du texte, ce qui est plus robuste — pas d'analyse de chaîne approximative — mais rend les deux syntaxes non interchangeables. C'est la vraie raison pour laquelle on ne peut pas simplement traduire un script bash mot à mot.
+PowerShell fait la même chose avec des **objets** plutôt que du texte, ce qui est plus robuste, pas d'analyse de chaîne approximative, mais rend les deux syntaxes non interchangeables. C'est la vraie raison pour laquelle on ne peut pas simplement traduire un script bash mot à mot.
 
 ## Les codes de retour
 
@@ -146,7 +146,7 @@ echo $MA_VAR
 env | sort                # tout l'environnement
 ```
 
-La distinction entre les deux premières lignes est celle qu'on découvre en perdant une heure. Sans `export`, la variable existe dans ton shell mais **aucun programme lancé depuis ce shell ne la voit** — ton script Python ne la trouvera pas.
+La distinction entre les deux premières lignes est celle qu'on découvre en perdant une heure. Sans `export`, la variable existe dans ton shell mais **aucun programme lancé depuis ce shell ne la voit** : ton script Python ne la trouvera pas.
 
 En PowerShell, c'est `$env:MA_VAR = "valeur"`, et la lecture `$env:MA_VAR`.
 
@@ -168,7 +168,7 @@ which -a python     # tous les candidats, dans l'ordre
 
 `which` est la commande de diagnostic la plus utile de toute cette leçon. « Pourquoi mon paquet n'est pas trouvé », « pourquoi ce n'est pas la bonne version de Python », « pourquoi la commande marche dans un terminal et pas dans l'autre » : les trois se répondent avec `which`. Sous PowerShell, c'est `Get-Command python`.
 
-Un `command not found` signifie exactement une chose : aucun dossier du `PATH` ne contient ce programme. Soit il n'est pas installé, soit son dossier n'est pas dans le `PATH` — et l'installateur l'a souvent signalé dans un message qu'on n'a pas lu.
+Un `command not found` signifie exactement une chose : aucun dossier du `PATH` ne contient ce programme. Soit il n'est pas installé, soit son dossier n'est pas dans le `PATH`, et l'installateur l'a souvent signalé dans un message qu'on n'a pas lu.
 
 ### Les secrets ne vont pas dans le code
 
@@ -190,7 +190,7 @@ Si tu travailles sous WSL, tes disques Windows sont montés sous `/mnt/c/`. Tu p
 
 **Les performances.** Un projet rangé dans `/mnt/c/...` et manipulé depuis Linux traverse une couche de traduction à chaque accès ; `pip install` peut y être plusieurs fois plus lent. Range les projets WSL dans le système de fichiers Linux, sous `~`.
 
-**Les fins de ligne.** Windows termine ses lignes par deux caractères (CRLF), Unix par un seul (LF). Un script bash écrit sous Windows et lancé sous Linux donne `bad interpreter: No such file or directory` — c'est le retour chariot invisible collé au nom de l'interpréteur. Configure ton éditeur en LF pour tout ce qui est code.
+**Les fins de ligne.** Windows termine ses lignes par deux caractères (CRLF), Unix par un seul (LF). Un script bash écrit sous Windows et lancé sous Linux donne `bad interpreter: No such file or directory` : c'est le retour chariot invisible collé au nom de l'interpréteur. Configure ton éditeur en LF pour tout ce qui est code.
 
 ## Au clavier
 

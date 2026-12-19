@@ -1,6 +1,7 @@
 "use client";
 
 import { PASSWORD_RULES, passwordStrength } from "@/lib/passwordPolicy";
+import Icone from "@/components/Icone";
 
 /**
  * Jauge de robustesse + checklist des règles.
@@ -19,7 +20,7 @@ export default function PasswordStrength({ password }) {
           {[0, 1, 2, 3].map((i) => (
             <div
               key={i}
-              className={`h-1.5 flex-1 rounded-full transition-colors duration-300 ${
+              className={`h-1.5 flex-1 rounded-full transition-colors ${
                 i < score ? color : "bg-ink-700"
               }`}
             />
@@ -43,7 +44,7 @@ export default function PasswordStrength({ password }) {
                 ok ? "text-emerald-400" : "text-slate-500"
               }`}
             >
-              <span aria-hidden="true">{ok ? "✓" : "○"}</span>
+              <span aria-hidden="true"><Icone nom={ok ? "coche" : "cercle"} /></span>
               <span>{rule.label}</span>
             </li>
           );

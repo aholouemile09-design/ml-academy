@@ -84,7 +84,7 @@ export default function PrincipesPage() {
                   : "border-ink-700 text-slate-400 hover:border-accent/50"
               }`}
             >
-              {cat.icon} {cat.label} ({groupes[cle].length})
+              {cat.label} ({groupes[cle].length})
             </button>
           ))}
         </div>
@@ -100,8 +100,8 @@ export default function PrincipesPage() {
 
           return (
             <section key={cle} className="mt-12">
-              <h2 className={`text-sm font-bold uppercase tracking-wider mb-4 ${cat.couleur}`}>
-                {cat.icon} {cat.label}
+              <h2 className={`text-sm font-bold mb-4 ${cat.couleur}`}>
+                {cat.label}
               </h2>
 
               <div className="space-y-4">
@@ -118,7 +118,7 @@ export default function PrincipesPage() {
                     </p>
                     <p className="text-xs text-slate-500 mt-1">
                       {p.titre}
-                      {p.source && <> · module « {p.source} »</>}
+                      {p.source && <>, module « {p.source} »</>}
                     </p>
 
                     <div className="mt-4 pt-4 border-t border-ink-700 text-sm">
@@ -136,8 +136,8 @@ export default function PrincipesPage() {
         <p className="text-white font-semibold mb-2">Comment s'en servir</p>
         <p>
           Ne cherche pas à les retenir. Ils reviennent dans le bandeau pendant que tu travailles, et
-          c'est le fait de les recroiser au bon moment — devant un score trop beau, devant un fichier
-          vide — qui les ancre. Le jour où l'un d'eux te vient avant que tu ne fasses l'erreur, il
+          c'est le fait de les recroiser au bon moment : devant un score trop beau, devant un fichier
+          vide, qui les ancre. Le jour où l'un d'eux te vient avant que tu ne fasses l'erreur, il
           est acquis.
         </p>
         <Link href="/parcours" className="btn-secondary mt-5">

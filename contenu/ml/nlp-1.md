@@ -1,4 +1,4 @@
-Une machine ne lit pas des mots : elle lit des entiers. Deux conversions séparent un texte d'un modèle — le **tokeniseur**, qui découpe en unités et les numérote, puis la **table d'embeddings**, qui associe un vecteur à chaque numéro.
+Une machine ne lit pas des mots : elle lit des entiers. Deux conversions séparent un texte d'un modèle : le **tokeniseur**, qui découpe en unités et les numérote, puis la **table d'embeddings**, qui associe un vecteur à chaque numéro.
 
 L'exercice de cette leçon te fera mesurer ce que les embeddings apportent face à une recherche par mots-clés. Ici, on regarde les deux conversions elles-mêmes : ce qu'elles coûtent, ce qu'elles perdent, et pourquoi un cosinus élevé ne veut rien dire tant qu'on n'a pas mesuré son plancher.
 
@@ -15,7 +15,7 @@ Un tokeniseur BPE apprend son vocabulaire sur un corpus. Les séquences fréquen
 | EN | I would like to understand how this works. | 8 | 9 | 1,12 |
 | FR | Je voudrais comprendre comment cela fonctionne. | 6 | **16** | **2,67** |
 
-**1,14 token par mot en anglais, 2,26 en français : le français coûte 98 % de plus.** Et ce n'est pas une fatalité du français, c'est une propriété du **tokeniseur** : les mêmes phrases passées au tokeniseur de CamemBERT, entraîné sur du français, tombent à **1,21 token par mot — 47 % de moins**.
+**1,14 token par mot en anglais, 2,26 en français : le français coûte 98 % de plus.** Et ce n'est pas une fatalité du français, c'est une propriété du **tokeniseur** : les mêmes phrases passées au tokeniseur de CamemBERT, entraîné sur du français, tombent à **1,21 token par mot, 47 % de moins**.
 
 Le découpage mot à mot montre le mécanisme :
 
@@ -78,7 +78,7 @@ Paris - France + Italie   (attendu : Rome)
   -> « Rome » est ABSENTE du top 5
 ```
 
-**La géométrie a trouvé la bonne catégorie — des villes italiennes — mais pas le bon élément.** Elle a retenu « ville d'Italie » et perdu « capitale ».
+**La géométrie a trouvé la bonne catégorie (des villes italiennes) mais pas le bon élément.** Elle a retenu « ville d'Italie » et perdu « capitale ».
 
 C'est le statut réel de ces vecteurs : la direction encode des régularités utiles, mais **l'arithmétique vectorielle n'est pas un raisonnement**. L'exemple du roi et de la reine est répété partout parce qu'il marche ; les analogies qui ne marchent pas ne sont pas publiées. **Ne construis jamais une fonctionnalité sur une opération d'embedding sans l'avoir testée sur tes propres données.**
 
@@ -86,14 +86,14 @@ C'est le statut réel de ces vecteurs : la direction encode des régularités ut
 
 Un embedding **statique** donne un seul vecteur par token, quel que soit le contexte : « avocat » le juriste et « avocat » le fruit partagent le même vecteur. Un modèle **contextuel** calcule le vecteur en fonction de la phrase entière, donc il peut les distinguer.
 
-Mesuré sur CamemBERT, deux phrases par sens, et — c'est le point — **avec un témoin du même sens** :
+Mesuré sur CamemBERT, deux phrases par sens, et (c'est le point) **avec un témoin du même sens** :
 
 | Mot | Même sens (témoin) | Sens différents | Écart |
 |---|---|---|---|
 | **avocat** | 0,9461 (tribunal) / **0,7413** (fruit) | **0,7550** | +0,0887 |
 | **banque** | 0,8293 (finance) / 0,7962 (données) | 0,6827 | +0,1301 |
 
-**Oui, le contextuel sépare les sens** — 0,6827 contre 0,80 de moyenne pour « banque ». **Mais la marge est mince, et pour « avocat » elle se referme complètement** : le cosinus entre les *deux sens* (0,7550) est **plus élevé** que celui entre deux emplois du *même* sens « fruit » (0,7413).
+**Oui, le contextuel sépare les sens** : 0,6827 contre 0,80 de moyenne pour « banque ». **Mais la marge est mince, et pour « avocat » elle se referme complètement** : le cosinus entre les *deux sens* (0,7550) est **plus élevé** que celui entre deux emplois du *même* sens « fruit » (0,7413).
 
 Donc on ne peut pas décider « même sens ou pas » avec un seuil sur un cosinus absolu. Et sans le témoin, on aurait lu 0,7550 et conclu « les deux sens restent proches », ou 0,6827 et conclu « bien séparés », sans aucun moyen de savoir lequel des deux était vrai.
 
@@ -108,7 +108,7 @@ La raison tient à une propriété géométrique des embeddings de Transformer :
 | **token** | 15 paires de mots | 0,1345 | **0,4361** | 0,6934 |
 | **phrase** (moyenne des tokens) | 28 paires de phrases | 0,6945 | **0,8057** | 0,8830 |
 
-**Deux phrases qui n'ont rien à voir — « le chat dort sur le canapé » et « la bourse a chuté de trois pour cent » — ont un cosinus de 0,81 en moyenne.** Le plancher n'est pas 0, il est à 0,81. Et il est différent au niveau du token (0,44) et de la phrase (0,81), donc il dépend aussi de la façon dont on agrège.
+**Deux phrases qui n'ont rien à voir (« le chat dort sur le canapé » et « la bourse a chuté de trois pour cent ») ont un cosinus de 0,81 en moyenne.** Le plancher n'est pas 0, il est à 0,81. Et il est différent au niveau du token (0,44) et de la phrase (0,81), donc il dépend aussi de la façon dont on agrège.
 
 Les conséquences sont immédiates et pratiques :
 
@@ -135,9 +135,9 @@ On est tenté de prendre un BERT et d'en tirer un vecteur de phrase, soit par le
 
 La raison : **un BERT pré-entraîné n'a jamais été entraîné à ça.** Son objectif est de prédire des tokens masqués, pas de rapprocher des paraphrases. Le `[CLS]` n'a de signification que pour les tâches où il a été affiné.
 
-C'est précisément ce que fait un modèle de phrases comme ceux de la famille *Sentence-BERT* : un affinage **contrastif** — rapprocher les paires de paraphrases, éloigner les paires au hasard — qui transforme l'espace pour que le cosinus devienne une mesure de similarité. **Ce n'est pas le même objet qu'un encodeur de tokens**, et c'est pourquoi on ne bricole pas une recherche sémantique avec un BERT brut.
+C'est précisément ce que fait un modèle de phrases comme ceux de la famille *Sentence-BERT* : un affinage **contrastif** (rapprocher les paires de paraphrases, éloigner les paires au hasard) qui transforme l'espace pour que le cosinus devienne une mesure de similarité. **Ce n'est pas le même objet qu'un encodeur de tokens**, et c'est pourquoi on ne bricole pas une recherche sémantique avec un BERT brut.
 
-La moyenne reste la bonne agrégation quand on n'a que `transformers`, à condition de **masquer le rembourrage** — sinon on moyenne des zéros et les phrases courtes sont diluées :
+La moyenne reste la bonne agrégation quand on n'a que `transformers`, à condition de **masquer le rembourrage** : sinon on moyenne des zéros et les phrases courtes sont diluées :
 
 ```python
 import torch
@@ -169,6 +169,6 @@ print("tient dans une fenetre de 128k :", n < 128_000)
 
 Trois réflexes :
 
-1. **Compte les tokens, n'estime jamais les mots.** Le français fait 2,26 tokens par mot avec un tokeniseur anglophone contre 1,14 pour l'anglais — et 1,21 avec un tokeniseur français. C'est un facteur deux sur le coût et sur le contexte utile.
+1. **Compte les tokens, n'estime jamais les mots.** Le français fait 2,26 tokens par mot avec un tokeniseur anglophone contre 1,14 pour l'anglais, et 1,21 avec un tokeniseur français. C'est un facteur deux sur le coût et sur le contexte utile.
 2. **Ne demande jamais un calcul à un modèle de langue.** `1234` est vu comme `12`+`34` et `127.0.0.1` comme sept tokens : l'arithmétique est cachée par la représentation. Appel d'outil pour tout calcul.
 3. **Mesure le plancher de ton cosinus avant de poser un seuil.** Des phrases sans aucun rapport donnaient ici 0,81 de similarité moyenne : un seuil absolu repris d'un tutoriel accepterait tout, et un classement reste fiable là où une décision binaire ne l'est pas.

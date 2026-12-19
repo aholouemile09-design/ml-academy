@@ -23,18 +23,6 @@ const nextConfig = {
       "/api/recherche": ["./contenu/**/*.md"],
     },
   },
-  images: {
-    remotePatterns: [
-      {
-        protocol: "https",
-        hostname: "images.unsplash.com",
-      },
-      {
-        protocol: "https",
-        hostname: "plus.unsplash.com",
-      },
-    ],
-  },
   async headers() {
     return [
       {
@@ -50,13 +38,24 @@ const nextConfig = {
             value: [
               "default-src 'self'",
               `script-src 'self' 'unsafe-inline'${isDev ? " 'unsafe-eval'" : ""}`,
-              "style-src 'self' 'unsafe-inline' https://fonts.googleapis.com",
-              "font-src 'self' https://fonts.gstatic.com",
-              "img-src 'self' data: https://images.unsplash.com https://plus.unsplash.com",
+              "style-src 'self' 'unsafe-inline'",
+              "font-src 'self'",
+              "img-src 'self' data:",
               `connect-src 'self' https://api.anthropic.com https://api.github.com ${supabaseConnect}`.trim(),
+              // blob: pour les livres personnels, lus depuis le navigateur.
+              "frame-src 'self' blob:",
               "frame-ancestors 'none'",
             ].join("; "),
           },
+        ],
+      },
+      {
+        // Les livres s'affichent dans une iframe du site lui-même. Cette règle
+        // vient après la générale, qui interdit tout cadre, et la remplace.
+        source: "/livres/:fichier",
+        headers: [
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Content-Security-Policy", value: "frame-ancestors 'self'" },
         ],
       },
     ];

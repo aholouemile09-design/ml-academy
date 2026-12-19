@@ -39,7 +39,7 @@ Trois usages de cette échelle.
 
 **Le niveau peut varier d'un sujet à l'autre.** Une même équipe peut être au niveau 7 sur ses choix techniques et au niveau 2 sur le respect d'une exigence réglementaire. C'est normal et il faut le dire.
 
-**On monte progressivement.** Passer directement du niveau 1 au niveau 7 sur une équipe nouvelle n'est pas de la confiance, c'est de l'abandon — et c'est un distracteur classique de l'examen, qui propose volontiers « laisser l'équipe se débrouiller » comme réponse faussement agile.
+**On monte progressivement.** Passer directement du niveau 1 au niveau 7 sur une équipe nouvelle n'est pas de la confiance, c'est de l'abandon, et c'est un distracteur classique de l'examen, qui propose volontiers « laisser l'équipe se débrouiller » comme réponse faussement agile.
 
 ## Faire fonctionner la levée d'obstacles
 
@@ -49,7 +49,7 @@ Lever les obstacles est le travail le plus concret du chef de projet, et il dema
 
 **Un propriétaire et une date pour chacun.** Un obstacle sans nom et sans échéance reste en l'état. Et le propriétaire est souvent le chef de projet lui-même : c'est précisément sa valeur ajoutée.
 
-**Une revue régulière, avec l'ancienneté affichée.** L'indicateur utile n'est pas le nombre d'obstacles mais leur **âge**. Un obstacle ouvert depuis trois semaines dit quelque chose sur l'organisation — généralement qu'il dépend d'une décision que personne ne rend.
+**Une revue régulière, avec l'ancienneté affichée.** L'indicateur utile n'est pas le nombre d'obstacles mais leur **âge**. Un obstacle ouvert depuis trois semaines dit quelque chose sur l'organisation, généralement qu'il dépend d'une décision que personne ne rend.
 
 **Une distinction entre ce qui est dans ton pouvoir et ce qui n'y est pas.** Les premiers se traitent ; les seconds s'escaladent avec les faits, ce que tu as tenté et les options. Un obstacle hors de ton contrôle que tu gardes par fierté bloque l'équipe pour rien.
 
@@ -57,7 +57,7 @@ Et le signal d'alarme à connaître : **quand l'équipe cesse de signaler ses ob
 
 ## La sécurité psychologique, mécaniquement
 
-Elle se définit simplement : **dire une mauvaise nouvelle, reconnaître une erreur ou admettre qu'on ne comprend pas ne doit pas coûter.** Ce n'est pas un climat agréable, c'est une condition de fonctionnement — parce que presque tous les désastres de projet commencent par une information que quelqu'un n'a pas osé remonter.
+Elle se définit simplement : **dire une mauvaise nouvelle, reconnaître une erreur ou admettre qu'on ne comprend pas ne doit pas coûter.** Ce n'est pas un climat agréable, c'est une condition de fonctionnement, parce que presque tous les désastres de projet commencent par une information que quelqu'un n'a pas osé remonter.
 
 Trois comportements la construisent, et ils sont du ressort du chef de projet.
 
@@ -83,11 +83,11 @@ Six pratiques, par ordre d'effet :
 
 **Un canal par usage, annoncé.** Ce qui est urgent, ce qui est asynchrone, ce qui se décide en réunion. Sans règle, tout arrive partout et la charge devient ingérable.
 
-**L'inclusion explicite dans les réunions.** Un participant distant dans une réunion où la majorité est en salle est structurellement désavantagé : il n'entend pas les apartés et ne voit pas les réactions. La règle efficace est radicale — **si une personne est à distance, tout le monde est à distance**, chacun sur son propre poste.
+**L'inclusion explicite dans les réunions.** Un participant distant dans une réunion où la majorité est en salle est structurellement désavantagé : il n'entend pas les apartés et ne voit pas les réactions. La règle efficace est radicale, **si une personne est à distance, tout le monde est à distance**, chacun sur son propre poste.
 
 **Une rencontre physique au démarrage** si c'est possible, même unique. Le coût du déplacement est presque toujours inférieur au coût des malentendus qu'il évite.
 
-Et le signal à surveiller : **un site qui commence à se débrouiller sans l'autre.** Quand une partie de l'équipe prend ses décisions localement pour éviter le coût de la coordination, le problème n'est plus l'isolement d'une personne mais la fracture de l'équipe — et c'est beaucoup plus difficile à réparer.
+Et le signal à surveiller : **un site qui commence à se débrouiller sans l'autre.** Quand une partie de l'équipe prend ses décisions localement pour éviter le coût de la coordination, le problème n'est plus l'isolement d'une personne mais la fracture de l'équipe, et c'est beaucoup plus difficile à réparer.
 
 ## Ce que le servant leadership n'autorise pas
 
@@ -107,4 +107,4 @@ Trois limites, parce que l'examen propose volontiers des réponses faussement bi
 4. Compte depuis combien de temps personne ne t'a signalé de problème. Si c'est long, ce n'est pas bon signe.
 5. Si ton équipe est distribuée, vérifie qui subit l'horaire difficile. Si c'est toujours les mêmes, change la règle cette semaine.
 
-**Ressource** : l'Agile Practice Guide et le rôle de facilitateur — https://www.pmi.org/learning/exam-prep
+**Ressource** : l'Agile Practice Guide et le rôle de facilitateur : https://www.pmi.org/learning/exam-prep

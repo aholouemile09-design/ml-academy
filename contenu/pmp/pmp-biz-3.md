@@ -6,7 +6,7 @@ Cette page traite le reste : les **autres modèles** et ce que chacun apporte, l
 
 ## Changement et transition
 
-La distinction fondatrice est celle entre le **changement**, qui est un événement externe et daté — le nouvel outil est en production le 3 mars —, et la **transition**, qui est le processus intérieur par lequel les personnes passent de l'ancien état au nouveau.
+La distinction fondatrice est celle entre le **changement**, qui est un événement externe et daté (le nouvel outil est en production le 3 mars), et la **transition**, qui est le processus intérieur par lequel les personnes passent de l'ancien état au nouveau.
 
 Le changement est instantané ; la transition prend des semaines. C'est pourquoi un déploiement techniquement réussi peut échouer complètement : le changement a eu lieu, la transition n'a pas commencé.
 
@@ -42,7 +42,7 @@ Un changement ne se porte pas par une note de service. Il se porte par un résea
 
 Deux observations que l'examen exploite.
 
-**Le sponsor visible est irremplaçable.** Les personnes jugent l'importance d'un changement à l'engagement personnel de la hiérarchie, pas au contenu des communications. Un sponsor qui délègue entièrement sa communication envoie le message que le sujet est secondaire — et c'est le message qui sera retenu.
+**Le sponsor visible est irremplaçable.** Les personnes jugent l'importance d'un changement à l'engagement personnel de la hiérarchie, pas au contenu des communications. Un sponsor qui délègue entièrement sa communication envoie le message que le sujet est secondaire, et c'est le message qui sera retenu.
 
 **Le manager de proximité est le relais décisif.** C'est de lui que les équipes attendent la réponse à la seule question qui les occupe : « qu'est-ce que cela change pour moi ? ». Un manager de proximité non préparé devient le premier point de résistance, sans mauvaise volonté : il ne sait pas quoi répondre.
 
@@ -58,7 +58,7 @@ Quatre questions suffisent, posées aux personnes concernées :
 
 **Se sentent-elles capables ?** La compétence perçue compte autant que la compétence réelle. Une personne qui se croit incapable n'essaiera pas.
 
-**Qu'est-ce qui les empêcherait ?** La question qui remonte les obstacles concrets — un poste trop ancien, un processus voisin incompatible, une charge de travail qui ne laisse pas une heure pour apprendre.
+**Qu'est-ce qui les empêcherait ?** La question qui remonte les obstacles concrets : un poste trop ancien, un processus voisin incompatible, une charge de travail qui ne laisse pas une heure pour apprendre.
 
 Et l'enseignement de méthode : une **mesure de départ** prise avant le déploiement rend la progression visible. Sans elle, toute discussion sur l'adoption devient une affaire d'impressions.
 
@@ -66,7 +66,7 @@ Et l'enseignement de méthode : une **mesure de départ** prise avant le déploi
 
 L'erreur presque universelle est de concentrer l'effort sur la mise en service et d'arrêter le jour du déploiement. Or l'adoption se perd **après**.
 
-Le mécanisme : quelques semaines après le déploiement, la pression redescend, l'équipe projet se dissout, les anciennes habitudes réapparaissent — et surtout l'ancien outil reste disponible. Trois mois plus tard, la moitié des utilisateurs sont revenus à leur tableur.
+Le mécanisme : quelques semaines après le déploiement, la pression redescend, l'équipe projet se dissout, les anciennes habitudes réapparaissent, et surtout l'ancien outil reste disponible. Trois mois plus tard, la moitié des utilisateurs sont revenus à leur tableur.
 
 Quatre dispositifs d'ancrage, par ordre d'efficacité :
 
@@ -84,7 +84,7 @@ Point de rôle que l'examen teste.
 
 Le chef de projet **n'est pas** responsable de la conduite du changement dans l'organisation. Quand un responsable du changement existe, il travaille avec lui ; quand l'organisation n'en a pas, il en porte une partie par défaut.
 
-Ce qui lui revient dans tous les cas : **intégrer le changement au projet**. Les actions d'accompagnement — formation, communication, accompagnement des relais, mesure de l'adoption — sont des activités du projet. Elles ont une charge, un coût, un calendrier et un responsable, et elles figurent dans la structure de découpage du projet.
+Ce qui lui revient dans tous les cas : **intégrer le changement au projet**. Les actions d'accompagnement (formation, communication, accompagnement des relais, mesure de l'adoption) sont des activités du projet. Elles ont une charge, un coût, un calendrier et un responsable, et elles figurent dans la structure de découpage du projet.
 
 Un projet dont le périmètre s'arrête à la mise en service a **exclu de son périmètre la condition de son propre bénéfice**. C'est l'erreur de cadrage que cette leçon vise, et la bonne réponse d'examen est presque toujours d'intégrer l'accompagnement au plan plutôt que de le traiter comme une suite.
 
@@ -110,4 +110,4 @@ La règle d'examen : on **adapte le dispositif**, on ne suppose pas que ce qui a
 4. Regarde si ton projet comporte des activités d'accompagnement avec une charge et un responsable. Si non, elles ne se feront pas.
 5. Pour ton dernier déploiement, compare le nombre de comptes créés et le nombre d'utilisateurs actifs ce mois-ci. L'écart est ton taux d'adoption réel.
 
-**Ressource** : PMI Study Hall, cas de conduite du changement — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, cas de conduite du changement : https://studyhall.pmi.org/login

@@ -2,6 +2,7 @@
 
 import { useState, useRef, useEffect } from "react";
 import Markdown from "@/components/Markdown";
+import Icone from "@/components/Icone";
 
 export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
   const [open, setOpen] = useState(false);
@@ -11,7 +12,7 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
   const bottomRef = useRef(null);
   const inputRef = useRef(null);
 
-  const greeting = `Bonjour ! 👋 Tu étudies **${lessonTitle}** dans le module *${moduleTitle}*.\nPose-moi n'importe quelle question sur cette leçon, je suis là pour t'aider !`;
+  const greeting = `Bonjour ! Tu étudies **${lessonTitle}** dans le module *${moduleTitle}*.\nPose-moi n'importe quelle question sur cette leçon, je suis là pour t'aider !`;
 
   useEffect(() => {
     if (!open) return;
@@ -58,10 +59,10 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
       const data = await res.json();
       setMessages(m => [...m, {
         role: "assistant",
-        content: res.ok && data.reply ? data.reply : "⚠️ Erreur. Vérifie ta connexion ou ta clé API dans Paramètres.",
+        content: res.ok && data.reply ? data.reply : "Erreur. Vérifie ta connexion ou ta clé API dans Paramètres.",
       }]);
     } catch {
-      setMessages(m => [...m, { role: "assistant", content: "⚠️ Erreur réseau. Réessaie dans un instant." }]);
+      setMessages(m => [...m, { role: "assistant", content: "Erreur réseau. Réessaie dans un instant." }]);
     }
     setLoading(false);
   };
@@ -70,7 +71,7 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
     <>
       {/* Panneau de chat */}
       {open && (
-        <div className="fixed bottom-24 right-6 z-50 w-80 sm:w-96 flex flex-col bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl animate-lesson-chat-in"
+        <div className="fixed bottom-24 right-6 z-50 w-80 sm:w-96 flex flex-col bg-ink-900 border border-ink-700 rounded-2xl shadow-lg animate-lesson-chat-in"
           style={{ height: "420px" }}>
           {/* Header */}
           <div className="flex items-center justify-between px-4 py-3 border-b border-ink-700 shrink-0">
@@ -78,16 +79,13 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
               <p className="text-sm font-semibold text-white">Tuteur AI</p>
               <p className="text-xs text-slate-500 truncate max-w-[220px]">{lessonTitle}</p>
             </div>
-            <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-white transition-colors text-lg leading-none">✕</button>
+            <button onClick={() => setOpen(false)} className="text-slate-500 hover:text-white transition-colors text-lg leading-none"><Icone nom="croix" /></button>
           </div>
 
           {/* Messages */}
           <div className="flex-1 overflow-y-auto px-4 py-3 space-y-3">
             {messages.map((m, i) => (
               <div key={i} className={`flex gap-2 ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-                {m.role === "assistant" && (
-                  <div className="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-accent-cyan flex items-center justify-center text-xs shrink-0 mt-0.5">🤖</div>
-                )}
                 <div className={`max-w-[85%] rounded-2xl px-3 py-2 text-sm leading-relaxed ${
                   m.role === "user"
                     ? "bg-accent text-white rounded-br-sm"
@@ -99,13 +97,8 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
             ))}
             {loading && (
               <div className="flex gap-2 justify-start">
-                <div className="w-6 h-6 rounded-full bg-gradient-to-br from-accent to-accent-cyan flex items-center justify-center text-xs shrink-0">🤖</div>
                 <div className="bg-ink-800 rounded-2xl rounded-bl-sm px-3 py-2">
-                  <span className="flex gap-1">
-                    <span className="w-1.5 h-1.5 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: "0ms" }} />
-                    <span className="w-1.5 h-1.5 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: "150ms" }} />
-                    <span className="w-1.5 h-1.5 bg-slate-500 rounded-full animate-bounce" style={{ animationDelay: "300ms" }} />
-                  </span>
+                  <span className="text-sm text-slate-400">Le tuteur réfléchit…</span>
                 </div>
               </div>
             )}
@@ -125,7 +118,7 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
             />
             <button type="submit" disabled={loading || !input.trim()}
               className="btn-primary text-sm px-3 disabled:opacity-40">
-              ↑
+              <Icone nom="envoyer" />
             </button>
           </form>
         </div>
@@ -136,13 +129,13 @@ export default function LessonChat({ moduleTitle, lessonTitle, piste, lecon }) {
         onClick={() => setOpen(o => !o)}
         aria-label="Poser une question au tuteur"
         title="Poser une question au tuteur"
-        className={`fixed bottom-6 right-24 z-50 h-12 px-4 rounded-full shadow-lg flex items-center gap-2 text-sm font-medium transition-all hover:scale-105 ${
+        className={`fixed bottom-6 right-6 z-50 h-12 px-4 rounded-lg shadow-lg flex items-center gap-2 text-sm font-medium transition-colors ${
           open
             ? "bg-ink-700 border border-ink-600 text-slate-300"
-            : "bg-gradient-to-r from-accent to-accent-cyan text-white"
+            : "bg-accent text-white"
         }`}
       >
-        <span>💬</span>
+        <Icone nom={open ? "croix" : "question"} className="text-lg" />
         <span className="hidden sm:block">{open ? "Fermer" : "Demander au tuteur"}</span>
       </button>
 

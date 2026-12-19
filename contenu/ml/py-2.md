@@ -5,7 +5,7 @@ Python propose quatre structures de données intégrées, et elles ne sont pas q
 | `list` | oui | oui | oui | position |
 | `tuple` | oui | non | oui | position |
 | `dict` | oui (insertion) | oui | clés uniques | clé |
-| `set` | non | oui | non | — |
+| `set` | non | oui | non | - |
 
 La colonne qui compte le plus est la dernière. Une liste répond à « que contient la case 3 ? », un dictionnaire à « que vaut la clé `maths` ? », un ensemble à « cet élément est-il là ? ». Choisir la structure, c'est choisir la question qu'on va poser le plus souvent.
 
@@ -17,11 +17,11 @@ L'indexation part de 0, et les indices négatifs comptent depuis la fin : `liste
 
 ```python
 data = [10, 20, 30, 40, 50]
-data[1:4]     # [20, 30, 40]   — borne de fin exclue
-data[:3]      # [10, 20, 30]   — depuis le début
-data[2:]      # [30, 40, 50]   — jusqu'à la fin
-data[::2]     # [10, 30, 50]   — un élément sur deux
-data[::-1]    # [50, 40, 30, 20, 10]  — inversée
+data[1:4]     # [20, 30, 40] : borne de fin exclue
+data[:3]      # [10, 20, 30] : depuis le début
+data[2:]      # [30, 40, 50] : jusqu'à la fin
+data[::2]     # [10, 30, 50] : un élément sur deux
+data[::-1]    # [50, 40, 30, 20, 10] : inversée
 data[:]       # une copie de la liste entière
 ```
 
@@ -56,7 +56,7 @@ eleves = [("Awa", 15), ("Kofi", 8), ("Lina", 12)]
 eleves.sort(key=lambda e: e[1], reverse=True)   # par note décroissante
 ```
 
-`key` reçoit un élément et rend la valeur sur laquelle comparer. Le tri de Python est **stable** : deux éléments de même clé gardent leur ordre relatif d'origine. Cette garantie permet de trier en plusieurs passes — trier d'abord par note, puis par nom, donne un classement par nom avec les notes ordonnées à l'intérieur.
+`key` reçoit un élément et rend la valeur sur laquelle comparer. Le tri de Python est **stable** : deux éléments de même clé gardent leur ordre relatif d'origine. Cette garantie permet de trier en plusieurs passes : trier d'abord par note, puis par nom, donne un classement par nom avec les notes ordonnées à l'intérieur.
 
 ## Les tuples : l'immuabilité comme garantie
 
@@ -87,18 +87,18 @@ premier, *reste = [10, 20, 30, 40]   # premier=10, reste=[20, 30, 40]
 a, _, c = (1, 2, 3)                  # _ par convention : « je l'ignore »
 ```
 
-**La hachabilité.** Un tuple peut servir de clé de dictionnaire, une liste ne peut pas — on y revient dans un instant.
+**La hachabilité.** Un tuple peut servir de clé de dictionnaire, une liste ne peut pas : on y revient dans un instant.
 
 Une nuance à connaître : **l'immuabilité est superficielle**. Un tuple garantit que ses étiquettes ne bougent pas, pas que les objets pointés ne changent pas. `t = ([1, 2], 3)` est un tuple ; `t[0].append(9)` fonctionne parfaitement. Et un tel tuple n'est plus hachable, donc inutilisable comme clé.
 
 ## Les dictionnaires
 
-Un dictionnaire associe une clé à une valeur, et la recherche par clé est **quasi instantanée quelle que soit la taille** — c'est une table de hachage, pas un parcours.
+Un dictionnaire associe une clé à une valeur, et la recherche par clé est **quasi instantanée quelle que soit la taille** : c'est une table de hachage, pas un parcours.
 
 ```python
 notes = {"maths": 15, "python": 18}
 notes["sql"] = 12            # ajoute ou remplace
-"maths" in notes             # True — teste les CLÉS, pas les valeurs
+"maths" in notes             # True : teste les CLÉS, pas les valeurs
 len(notes)                   # 3
 ```
 
@@ -106,14 +106,14 @@ L'ordre d'insertion est **garanti depuis Python 3.7**. Tu croiseras du code et d
 
 ### Ce qui peut être une clé
 
-Une clé doit être **hachable** : Python doit pouvoir calculer un nombre stable à partir d'elle pour la ranger. Les objets immuables le sont — nombres, chaînes, tuples d'immuables. Les objets muables ne le sont pas, et la raison est logique : si une liste servait de clé et qu'on la modifiait ensuite, son empreinte changerait et la valeur deviendrait introuvable. Python refuse à l'entrée plutôt que de perdre les données.
+Une clé doit être **hachable** : Python doit pouvoir calculer un nombre stable à partir d'elle pour la ranger. Les objets immuables le sont : nombres, chaînes, tuples d'immuables. Les objets muables ne le sont pas, et la raison est logique : si une liste servait de clé et qu'on la modifiait ensuite, son empreinte changerait et la valeur deviendrait introuvable. Python refuse à l'entrée plutôt que de perdre les données.
 
 ```python
 positions = {(0, 0): "départ", (3, 4): "arrivée"}   # tuples : légal
 positions = {[0, 0]: "départ"}                       # TypeError: unhashable
 ```
 
-Une clé composite en tuple est le réflexe à prendre pour indexer par deux critères — par région *et* par mois, par exemple.
+Une clé composite en tuple est le réflexe à prendre pour indexer par deux critères, par région *et* par mois, par exemple.
 
 ### Parcourir
 
@@ -141,7 +141,7 @@ config = defaults | {"seuil": 20}       # fusion, la droite gagne (3.9+)
 
 ## Les ensembles
 
-Un ensemble ne contient que des valeurs uniques, hachables, sans ordre. Il répond à une seule question — « est-ce dedans ? » — et il y répond en temps quasi constant.
+Un ensemble ne contient que des valeurs uniques, hachables, sans ordre. Il répond à une seule question : « est-ce dedans ? », et il y répond en temps quasi constant.
 
 Son autre usage est l'algèbre des ensembles, qui remplace des boucles entières :
 
@@ -160,9 +160,9 @@ En data science, l'intersection et la différence servent constamment : comparer
 
 Deux pièges de notation et d'usage :
 
-**L'ensemble vide s'écrit `set()`.** `{}` est un dictionnaire vide — la notation en accolades est partagée, et le dictionnaire a gagné l'arbitrage.
+**L'ensemble vide s'écrit `set()`.** `{}` est un dictionnaire vide : la notation en accolades est partagée, et le dictionnaire a gagné l'arbitrage.
 
-**Dédoublonner par un ensemble perd l'ordre.** `list(set(mots))` rend les mots uniques dans un ordre arbitraire, qui peut changer d'une exécution à l'autre. Si l'ordre compte, `list(dict.fromkeys(mots))` dédoublonne en gardant la première apparition — un idiome qui exploite justement l'ordre d'insertion des dictionnaires.
+**Dédoublonner par un ensemble perd l'ordre.** `list(set(mots))` rend les mots uniques dans un ordre arbitraire, qui peut changer d'une exécution à l'autre. Si l'ordre compte, `list(dict.fromkeys(mots))` dédoublonne en gardant la première apparition : un idiome qui exploite justement l'ordre d'insertion des dictionnaires.
 
 ## Les compréhensions
 
@@ -174,7 +174,7 @@ Une compréhension construit une structure à partir d'un itérable, en une expr
 {x: x**2 for x in range(10)}                # dictionnaire
 ```
 
-L'ordre de lecture est `for` d'abord, puis `if`, puis l'expression de tête — même si l'expression s'écrit en premier. Trois précisions valent le détour.
+L'ordre de lecture est `for` d'abord, puis `if`, puis l'expression de tête, même si l'expression s'écrit en premier. Trois précisions valent le détour.
 
 **Le `if` de fin filtre ; le `if/else` de tête transforme.** Deux choses différentes, à la même ligne :
 
@@ -200,7 +200,7 @@ sum(x**2 for x in range(1_000_000))     # rien n'est stocké
 sum([x**2 for x in range(1_000_000)])   # une liste d'un million d'éléments
 ```
 
-Un générateur produit ses valeurs à la demande. Quand tu passes une compréhension directement à `sum`, `max`, `any` ou `all`, retire les crochets : le résultat est le même et la mémoire reste plate. Le prix à payer est qu'un générateur **ne se parcourt qu'une fois** — après, il est vide.
+Un générateur produit ses valeurs à la demande. Quand tu passes une compréhension directement à `sum`, `max`, `any` ou `all`, retire les crochets : le résultat est le même et la mémoire reste plate. Le prix à payer est qu'un générateur **ne se parcourt qu'une fois**, après, il est vide.
 
 Et une limite de lisibilité à poser maintenant : **si ta compréhension contient deux `for` et un `if`, écris la boucle.** Une compréhension doit se lire d'un coup d'œil ; au-delà, elle n'est plus concise, elle est seulement dense.
 
@@ -227,7 +227,7 @@ grille = [[0] * 3 for _ in range(3)]   # trois listes distinctes
 
 L'opérateur `*` sur une liste duplique les références, pas les objets. La compréhension, elle, exécute `[0] * 3` à chaque tour et fabrique trois listes séparées. C'est le piège classique de la grille initialisée, et il se présente tel quel dès qu'on manipule une matrice en Python pur.
 
-`copy.deepcopy` reconstruit tout l'arbre. Il est correct et lent — ne l'appelle pas dans une boucle sur de grosses structures.
+`copy.deepcopy` reconstruit tout l'arbre. Il est correct et lent : ne l'appelle pas dans une boucle sur de grosses structures.
 
 ## Au clavier
 

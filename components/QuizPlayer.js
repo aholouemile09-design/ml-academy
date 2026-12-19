@@ -4,9 +4,9 @@ import { useState } from "react";
 import { useUserProgress as useProgress } from "@/lib/userProgress";
 
 const CONFIDENCE_LEVELS = [
-  { value: "low", label: "Pas sûr(e)", icon: "😕", quality: (correct) => correct ? 0.5 : 0 },
-  { value: "medium", label: "Hésitant(e)", icon: "🤔", quality: (correct) => correct ? 0.75 : 0 },
-  { value: "high", label: "Certain(e)", icon: "💪", quality: (correct) => correct ? 1 : 0 },
+  { value: "low", label: "Pas sûr(e)", quality: (correct) => correct ? 0.5 : 0 },
+  { value: "medium", label: "Hésitant(e)", quality: (correct) => correct ? 0.75 : 0 },
+  { value: "high", label: "Certain(e)", quality: (correct) => correct ? 1 : 0 },
 ];
 
 export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
@@ -74,7 +74,6 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
     return (
       <div className="card p-8 space-y-5">
         <div className="text-center space-y-2">
-          <div className="text-5xl">{pct === 100 ? "🏆" : pct >= 70 ? "🎉" : "📖"}</div>
           <h3 className="text-2xl font-bold text-white">
             Score : {finalScore}/{questions.length} ({pct}%)
           </h3>
@@ -83,7 +82,7 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
               ? "Parfait ! Module validé avec brio."
               : pct >= 70
               ? "Très bien ! Tu peux relire les questions ratées puis viser le sans-faute."
-              : "Relis les leçons du module puis retente le quiz — c'est en répétant qu'on ancre les concepts."}
+              : "Relis les leçons du module puis retente le quiz : c'est en répétant qu'on ancre les concepts."}
           </p>
         </div>
 
@@ -91,10 +90,10 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
         {overconfident.length > 0 && (
           <div className="bg-amber-500/10 border border-amber-500/30 rounded-xl p-4 space-y-2">
             <p className="text-sm font-semibold text-amber-300">
-              ⚠️ {overconfident.length} question{overconfident.length > 1 ? "s" : ""} où tu étais certain(e) mais faux
+              {overconfident.length} question{overconfident.length > 1 ? "s" : ""} où tu étais certain(e) mais faux
             </p>
             <p className="text-xs text-slate-400">
-              Ces questions ont été ajoutées en priorité dans ta file de révision. Travaille-les particulièrement — c'est le signe d'une lacune cachée.
+              Ces questions ont été ajoutées en priorité dans ta file de révision. Travaille-les particulièrement : c'est le signe d'une lacune cachée.
             </p>
             <ul className="space-y-1 mt-2">
               {overconfident.map((r, i) => (
@@ -122,7 +121,7 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
 
       <div className="w-full h-1.5 bg-ink-800 rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-accent to-accent-cyan transition-all"
+          className="h-full bg-accent transition-colors"
           style={{ width: `${((current + (validated ? 1 : 0)) / questions.length) * 100}%` }}
         />
       </div>
@@ -138,12 +137,12 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
           <div className="flex gap-2">
             {CONFIDENCE_LEVELS.map(c => (
               <button key={c.value} onClick={() => setConfidence(c.value)}
-                className={`flex-1 py-2 rounded-xl border text-xs font-medium transition-all ${
+                className={`flex-1 py-2 rounded-xl border text-xs font-medium transition-colors ${
                   confidence === c.value
                     ? "border-accent bg-accent/15 text-white"
                     : "border-ink-700 bg-ink-800 text-slate-400 hover:border-accent/40"
                 }`}>
-                {c.icon} {c.label}
+                {c.label}
               </button>
             ))}
           </div>
@@ -171,7 +170,7 @@ export default function QuizPlayer({ moduleId, questions, track = "ml" }) {
 
       {validated && (
         <div className="text-sm text-slate-400 bg-ink-800/60 rounded-xl p-4">
-          💡 {q.explain}
+          {q.explain}
         </div>
       )}
 

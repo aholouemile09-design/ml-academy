@@ -51,7 +51,7 @@ Une PDU correspond à peu près à une heure d'activité professionnelle qualifi
 
 **Le retour à la profession**, au maximum 25 PDU : exercer son métier de chef de projet, écrire, enseigner, animer un chapitre local, bénévoler pour le PMI.
 
-Le volume est raisonnable — 20 heures par an — mais il faut le savoir avant de s'engager, et surtout savoir que **les PDU se déclarent**. Beaucoup de certifiés les accumulent sans les enregistrer et se retrouvent à courir les trois derniers mois du cycle.
+Le volume est raisonnable (20 heures par an) mais il faut le savoir avant de s'engager, et surtout savoir que **les PDU se déclarent**. Beaucoup de certifiés les accumulent sans les enregistrer et se retrouvent à courir les trois derniers mois du cycle.
 
 ## Ce que la certification apporte réellement
 
@@ -61,7 +61,7 @@ Deux bénéfices sont solides, un troisième demande de la prudence.
 
 **Le langage commun est le bénéfice le plus sous-estimé.** Après la préparation, tu dis « registre des risques », « demande de changement », « parties prenantes », « valeur acquise » avec le même sens que tes interlocuteurs. Dans une réunion avec un client international ou un cabinet de conseil, cela change la vitesse à laquelle on se comprend.
 
-**L'écart salarial demande une réserve de méthode.** Le PMI publie régulièrement des enquêtes qui rapportent un écart de l'ordre de 20 à 25 % entre certifiés et non-certifiés. Deux limites à garder en tête : l'enquête est faite par l'organisme qui vend la certification, et la corrélation n'est pas la causalité — les gens qui passent le PMP sont aussi ceux qui ont de l'expérience, qui investissent dans leur carrière et qui travaillent souvent dans de grandes organisations mieux payées. L'écart est réel, son attribution au seul diplôme est douteuse.
+**L'écart salarial demande une réserve de méthode.** Le PMI publie régulièrement des enquêtes qui rapportent un écart de l'ordre de 20 à 25 % entre certifiés et non-certifiés. Deux limites à garder en tête : l'enquête est faite par l'organisme qui vend la certification, et la corrélation n'est pas la causalité ; les gens qui passent le PMP sont aussi ceux qui ont de l'expérience, qui investissent dans leur carrière et qui travaillent souvent dans de grandes organisations mieux payées. L'écart est réel, son attribution au seul diplôme est douteuse.
 
 ## Ce que le PMP ne valide pas
 
@@ -78,4 +78,4 @@ Et il ne remplace pas l'expérience. C'est même l'inverse : l'exigence d'éligi
 3. Regarde trois offres d'emploi qui t'intéressent et note si le PMP y figure, et à quel titre : exigé, souhaité, ou absent.
 4. Calcule ce que représentent 60 PDU sur 3 ans dans ton rythme actuel de formation. Est-ce déjà couvert ou faut-il l'organiser ?
 
-**Ressource officielle** : page certification PMI — https://www.pmi.org/certifications/project-management-pmp · le programme de maintien des certifications (CCR) — https://www.pmi.org/certifications/certification-resources/maintain
+**Ressource officielle** : page certification PMI : https://www.pmi.org/certifications/project-management-pmp · le programme de maintien des certifications (CCR) : https://www.pmi.org/certifications/certification-resources/maintain

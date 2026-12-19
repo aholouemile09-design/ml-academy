@@ -1,4 +1,4 @@
-Git fait deux choses. Il te permet de revenir en arrière sans peur, ce qui change la façon dont on écrit du code. Et il raconte l'histoire d'un projet, ce qui est la première chose qu'un recruteur regarde — avant ton CV, souvent.
+Git fait deux choses. Il te permet de revenir en arrière sans peur, ce qui change la façon dont on écrit du code. Et il raconte l'histoire d'un projet, ce qui est la première chose qu'un recruteur regarde, avant ton CV, souvent.
 
 La difficulté de Git n'est pas sa syntaxe, c'est son modèle. Tant qu'on ne voit pas où vivent les fichiers, les commandes semblent arbitraires et on les applique de mémoire en espérant. Commençons donc par là.
 
@@ -11,19 +11,19 @@ répertoire de travail  →  index (staging)  →  dépôt local  →  dépôt d
 
 **Le répertoire de travail** est ce que tu vois dans ton éditeur. Tes modifications y sont, et Git ne les connaît pas encore.
 
-**L'index**, ou zone de préparation, est le brouillon du prochain commit. `git add` y dépose une photo du fichier **à cet instant**. Si tu modifies le fichier après le `git add`, la nouvelle version n'est pas dans l'index — c'est la source de surprise la plus fréquente du débutant, et `git status` la signale en affichant le même fichier dans les deux sections.
+**L'index**, ou zone de préparation, est le brouillon du prochain commit. `git add` y dépose une photo du fichier **à cet instant**. Si tu modifies le fichier après le `git add`, la nouvelle version n'est pas dans l'index : c'est la source de surprise la plus fréquente du débutant, et `git status` la signale en affichant le même fichier dans les deux sections.
 
 **Le dépôt local** contient l'historique des commits, dans le dossier `.git`. Il est complet : tu peux consulter tout l'historique et créer des branches sans réseau.
 
 **Le dépôt distant** (GitHub) est une copie du dépôt local, synchronisée explicitement. Git est décentralisé : rien ne part tant que tu n'as pas poussé, et rien n'arrive tant que tu n'as pas tiré.
 
-L'existence de l'index déroute au début — pourquoi deux étapes ? Parce qu'elle permet de **choisir** ce qui entre dans un commit. Tu as corrigé un bug et renommé trois variables ? Tu peux faire deux commits distincts à partir du même état de ton disque.
+L'existence de l'index déroute au début : pourquoi deux étapes ? Parce qu'elle permet de **choisir** ce qui entre dans un commit. Tu as corrigé un bug et renommé trois variables ? Tu peux faire deux commits distincts à partir du même état de ton disque.
 
 ### Un commit est un instantané
 
 Contrairement à ce que suggère l'affichage des différences, Git ne stocke pas des modifications : il stocke l'**état complet** du projet à chaque commit. Les différences sont calculées à l'affichage.
 
-Chaque commit porte un identifiant de 40 caractères, l'empreinte de son contenu, de son message, de sa date et de son parent. Changer quoi que ce soit dans un commit en change l'empreinte, et celle de tous ses descendants — c'est ce qui rend un historique Git infalsifiable, et aussi ce qui rend la réécriture d'historique dangereuse quand d'autres ont déjà récupéré les commits.
+Chaque commit porte un identifiant de 40 caractères, l'empreinte de son contenu, de son message, de sa date et de son parent. Changer quoi que ce soit dans un commit en change l'empreinte, et celle de tous ses descendants : c'est ce qui rend un historique Git infalsifiable, et aussi ce qui rend la réécriture d'historique dangereuse quand d'autres ont déjà récupéré les commits.
 
 `HEAD` désigne l'endroit où tu es : le dernier commit de la branche courante. `HEAD~1` est son parent, `HEAD~3` l'arrière-arrière-grand-parent. Cette notation sert dans la plupart des commandes d'annulation.
 
@@ -60,7 +60,7 @@ Les deux dernières lignes sont de natures opposées et il faut les distinguer.
 
 D'où la seule règle de Git qu'il faut tenir sans exception : **ne réécris jamais un historique que tu as déjà poussé.** Si quelqu'un a récupéré ces commits, les empreintes ne correspondent plus et sa copie diverge de façon pénible à réparer. En local, avant le `push`, fais ce que tu veux. Après, c'est `revert`.
 
-Et `git reset --hard` supprime du travail sans corbeille. Avant de le taper, vérifie que c'est bien ce que tu veux — ou commite d'abord, quitte à annuler ensuite.
+Et `git reset --hard` supprime du travail sans corbeille. Avant de le taper, vérifie que c'est bien ce que tu veux, ou commite d'abord, quitte à annuler ensuite.
 
 Un filet de sécurité peu connu : `git reflog` garde la trace de tous les déplacements de `HEAD`, y compris ceux qu'un `reset` a effacés de l'historique visible. Un commit « perdu » est presque toujours récupérable pendant plusieurs semaines.
 
@@ -117,13 +117,13 @@ git push -u origin main          # et mémoriser le lien, une seule fois
 
 `git pull` est un raccourci pour deux opérations, et c'est utile de le savoir : quand un `pull` tourne mal, `git fetch` puis `git log origin/main` permet de **regarder** ce qui est arrivé avant de l'intégrer.
 
-Le message `rejected — non-fast-forward` sur un `push` veut dire une chose : le distant contient des commits que tu n'as pas. Quelqu'un a poussé entre-temps, ou tu as réécrit ton historique. La réponse est `git pull` puis un nouveau `push` — jamais `git push --force`, qui écrase le travail de l'autre.
+Le message `rejected, non-fast-forward` sur un `push` veut dire une chose : le distant contient des commits que tu n'as pas. Quelqu'un a poussé entre-temps, ou tu as réécrit ton historique. La réponse est `git pull` puis un nouveau `push`, jamais `git push --force`, qui écrase le travail de l'autre.
 
 ### S'authentifier
 
 **Le mot de passe GitHub ne fonctionne plus depuis 2021.** Deux options le remplacent :
 
-Un **jeton d'accès personnel** (PAT), généré dans les réglages GitHub, avec la portée `repo`, et qu'on utilise à la place du mot de passe. Il n'est affiché **qu'une fois** à la création : copie-le immédiatement. `git config --global credential.helper store` évite de le retaper, en l'écrivant en clair dans un fichier de ton dossier personnel — acceptable sur une machine personnelle, pas sur une machine partagée.
+Un **jeton d'accès personnel** (PAT), généré dans les réglages GitHub, avec la portée `repo`, et qu'on utilise à la place du mot de passe. Il n'est affiché **qu'une fois** à la création : copie-le immédiatement. `git config --global credential.helper store` évite de le retaper, en l'écrivant en clair dans un fichier de ton dossier personnel : acceptable sur une machine personnelle, pas sur une machine partagée.
 
 Une **clé SSH**, générée une fois avec `ssh-keygen -t ed25519`, dont la partie publique est déposée sur GitHub. L'adresse du dépôt change alors de forme : `git@github.com:toi/projet.git` au lieu de `https://...`. C'est plus confortable à l'usage et c'est ce que tu finiras par utiliser.
 
@@ -131,7 +131,7 @@ Une **clé SSH**, générée une fois avec `ssh-keygen -t ed25519`, dont la part
 
 Git a été conçu pour du texte. Trois types de fichiers le mettent en difficulté, et il faut le savoir avant de les versionner.
 
-**Les gros fichiers.** Chaque version d'un fichier est stockée intégralement. Un CSV de 200 Mo modifié dix fois pèse deux gigaoctets dans l'historique, pour toujours — même supprimé ensuite. GitHub refuse au-delà de 100 Mo par fichier.
+**Les gros fichiers.** Chaque version d'un fichier est stockée intégralement. Un CSV de 200 Mo modifié dix fois pèse deux gigaoctets dans l'historique, pour toujours, même supprimé ensuite. GitHub refuse au-delà de 100 Mo par fichier.
 
 **Les binaires.** Images, modèles entraînés, archives : Git ne sait pas en calculer une différence lisible, ni fusionner deux versions. Un modèle `.pkl` ou `.h5` n'a rien à faire dans un dépôt.
 
@@ -170,7 +170,7 @@ Mieux vaut trois dépôts finis et documentés que quinze dépôts abandonnés a
 ## Au clavier
 
 - **`git add .` ajoute tout, y compris ce que tu n'as pas regardé.** Prends `git status` puis `git add` par fichier tant que tu n'as pas un `.gitignore` solide. C'est deux secondes de plus et ça évite la clé poussée.
-- **Un dépôt cloné n'a pas ton identité.** `git config --global user.name` et `user.email` se règlent une fois par machine. Avec une mauvaise adresse, tes commits n'apparaissent pas sur ton profil GitHub — et la correction après coup demande de réécrire l'historique.
+- **Un dépôt cloné n'a pas ton identité.** `git config --global user.name` et `user.email` se règlent une fois par machine. Avec une mauvaise adresse, tes commits n'apparaissent pas sur ton profil GitHub, et la correction après coup demande de réécrire l'historique.
 - **`git commit` sans `-m` ouvre un éditeur**, souvent Vim, et on reste coincé dedans. `:q!` pour sortir sans valider. `git config --global core.editor "code --wait"` règle le problème pour de bon.
 - **La branche par défaut s'appelle `main`**, plus `master`, depuis 2020. Un `git push origin master` sur un dépôt récent crée une deuxième branche au lieu de pousser sur la bonne.
 - **`git log --follow fichier`** suit un fichier à travers ses renommages. Utile le jour où tu cherches quand une fonction a été écrite.

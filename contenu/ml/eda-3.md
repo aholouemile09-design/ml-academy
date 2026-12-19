@@ -4,7 +4,7 @@ On présente souvent l'analyse exploratoire comme une liste de commandes à lanc
 
 C'est la question la plus sautée de tout le métier, et elle invalide tout ce qui suit quand on y répond mal.
 
-Un tableau de 50 000 lignes — est-ce 50 000 clients ? 50 000 commandes ? 50 000 **lignes de commande**, donc bien moins de commandes ? 50 000 couples client-mois ? On appelle ça le **grain** de la table, et il faut l'établir avant le premier calcul.
+Un tableau de 50 000 lignes : est-ce 50 000 clients ? 50 000 commandes ? 50 000 **lignes de commande**, donc bien moins de commandes ? 50 000 couples client-mois ? On appelle ça le **grain** de la table, et il faut l'établir avant le premier calcul.
 
 ```python
 print(len(df))                      # 50 000 lignes
@@ -19,13 +19,13 @@ Les deux nombres diffèrent : le grain n'est **pas** le client. Conséquences im
 
 Le réflexe : **écris en une phrase ce qu'une ligne représente**, et vérifie-le avec un `nunique`. Si tu n'arrives pas à l'écrire, tu n'as pas encore commencé l'EDA.
 
-Et si le grain n'est pas celui dont parle la question métier, il faut agréger avant d'analyser — `df.groupby("client_id").agg(...)` — pas après.
+Et si le grain n'est pas celui dont parle la question métier, il faut agréger avant d'analyser, `df.groupby("client_id").agg(...)`, pas après.
 
 ## L'ordre des étapes n'est pas arbitraire
 
 **Les types d'abord**, avant toute statistique. Un type faux empoisonne silencieusement tout ce qui vient après.
 
-Une colonne numérique lue comme texte — à cause d'un séparateur de milliers, d'une virgule décimale, d'un `"N/A"` au milieu — a trois effets, tous muets :
+Une colonne numérique lue comme texte (à cause d'un séparateur de milliers, d'une virgule décimale, d'un `"N/A"` au milieu) a trois effets, tous muets :
 
 - `df.describe()` la **saute**, parce qu'il ne traite que le numérique par défaut
 - `df.corr(numeric_only=True)` l'ignore
@@ -44,7 +44,7 @@ df.describe(include="all")       # inclut les colonnes non numeriques
 
 « 19 % de manquants » ne dit pas quoi faire. Ce qui décide, c'est **pourquoi** ils manquent. La statistique distingue trois cas, et les noms sont moins importants que les exemples.
 
-**Manquant complètement au hasard.** Un capteur qui tombe en panne au hasard, une ligne perdue à l'import. L'absence ne porte aucune information. C'est le seul cas où supprimer ou imputer sans réfléchir est à peu près sans conséquence — et c'est le cas le plus rare.
+**Manquant complètement au hasard.** Un capteur qui tombe en panne au hasard, une ligne perdue à l'import. L'absence ne porte aucune information. C'est le seul cas où supprimer ou imputer sans réfléchir est à peu près sans conséquence, et c'est le cas le plus rare.
 
 **Manquant conditionnellement.** L'absence dépend d'une **autre** variable observée : le revenu est plus souvent absent chez les jeunes, parce que le formulaire ne le demandait pas aux moins de 25 ans. L'absence est explicable par les données qu'on a, donc modélisable.
 
@@ -60,7 +60,7 @@ D'où deux conséquences pratiques.
 df["revenu_absent"] = df["revenu"].isna().astype(int)
 ```
 
-Si cette colonne est corrélée à la cible, l'absence porte de l'information — et la supprimer par un `dropna()` la détruit. En crédit, en santé, en assurance, « le client n'a pas répondu » est souvent plus prédictif que la réponse.
+Si cette colonne est corrélée à la cible, l'absence porte de l'information, et la supprimer par un `dropna()` la détruit. En crédit, en santé, en assurance, « le client n'a pas répondu » est souvent plus prédictif que la réponse.
 
 **Et `dropna()` est l'otage de sa pire colonne.** Un `dropna()` sans argument supprime toute ligne ayant **au moins un** trou, n'importe où. Une seule colonne très trouée suffit donc à détruire le tableau entier, même si toutes les autres sont presque complètes.
 
@@ -70,7 +70,7 @@ print(df.shape, "->", df.dropna().shape)
 
 Sur le Titanic : `(891, 15) -> (182, 15)`. **Un `dropna()` naïf jette 80 % du jeu de données.** En regardant les manquants par colonne, la cause saute aux yeux : `deck` est à 77,2 %, `age` à 19,9 %, et tout le reste sous 0,3 %. Autrement dit, on perd 709 lignes pour une colonne dont on n'avait probablement pas besoin.
 
-La bonne forme est donc presque toujours ciblée — `df.dropna(subset=["age"])`, après avoir décidé du sort de `deck` séparément. Et quand les trous sont répartis sur beaucoup de colonnes plutôt que concentrés sur une, c'est l'**intersection** qui mord : dix colonnes à 20 % chacune ne laissent pas 80 % du tableau, parce que les trous ne sont pas aux mêmes lignes.
+La bonne forme est donc presque toujours ciblée : `df.dropna(subset=["age"])`, après avoir décidé du sort de `deck` séparément. Et quand les trous sont répartis sur beaucoup de colonnes plutôt que concentrés sur une, c'est l'**intersection** qui mord : dix colonnes à 20 % chacune ne laissent pas 80 % du tableau, parce que les trous ne sont pas aux mêmes lignes.
 
 ## Les manquants qui ne sont pas des `NaN`
 
@@ -99,19 +99,19 @@ Deux transactions identiques à la même seconde : deux cafés payés d'affilée
 df.duplicated(subset=["client_id", "date_commande"]).sum()
 ```
 
-Et un cas qui doit déclencher une alerte immédiate : **un identifiant dupliqué**. Si `client_id` apparaît deux fois alors que tu croyais une ligne par client, le grain n'est pas celui que tu pensais — retour à la première question de cette leçon.
+Et un cas qui doit déclencher une alerte immédiate : **un identifiant dupliqué**. Si `client_id` apparaît deux fois alors que tu croyais une ligne par client, le grain n'est pas celui que tu pensais : retour à la première question de cette leçon.
 
 ## Une valeur aberrante n'est pas une erreur
 
 Le mot « outlier » fait croire à un défaut. En réalité une valeur extrême a trois origines possibles, et l'action n'est pas la même :
 
-- **une erreur de mesure** — le capteur a déraillé. À corriger ou à retirer.
-- **une erreur de saisie** — un salaire à 1 000 000 au lieu de 100 000, un âge à 150. À corriger si on peut deviner, à retirer sinon.
-- **un événement rare mais réel** — la fraude, la panne, le très gros client. **À garder absolument** : c'est souvent exactement ce qu'on cherche à prédire. Supprimer les valeurs extrêmes d'un jeu de détection de fraude revient à supprimer les fraudes.
+- **une erreur de mesure** : le capteur a déraillé. À corriger ou à retirer.
+- **une erreur de saisie** : un salaire à 1 000 000 au lieu de 100 000, un âge à 150. À corriger si on peut deviner, à retirer sinon.
+- **un événement rare mais réel** : la fraude, la panne, le très gros client. **À garder absolument** : c'est souvent exactement ce qu'on cherche à prédire. Supprimer les valeurs extrêmes d'un jeu de détection de fraude revient à supprimer les fraudes.
 
 **Aucune règle statistique ne distingue ces trois cas.** Seule la connaissance du domaine le fait. C'est pour ça qu'une suppression automatique des aberrants est une mauvaise pratique, même quand elle améliore le score.
 
-Et la règle de Tukey, celle de l'écart interquartile, a une limite qu'on oublie : elle suppose une distribution **à peu près symétrique**. Sur une variable asymétrique — un revenu, une durée —, elle signale couramment 5 à 10 % des lignes. Dix pour cent de valeurs aberrantes, ce ne sont pas des aberrations : c'est la forme de la distribution. Sur ce genre de variable, passe l'axe en logarithmique avant de parler d'aberrant.
+Et la règle de Tukey, celle de l'écart interquartile, a une limite qu'on oublie : elle suppose une distribution **à peu près symétrique**. Sur une variable asymétrique (un revenu, une durée), elle signale couramment 5 à 10 % des lignes. Dix pour cent de valeurs aberrantes, ce ne sont pas des aberrations : c'est la forme de la distribution. Sur ce genre de variable, passe l'axe en logarithmique avant de parler d'aberrant.
 
 Le réflexe : **compter, regarder, décider, écrire**. Jamais supprimer en silence.
 
@@ -126,7 +126,7 @@ print(df["date"].min(), "->", df["date"].max())
 print(df.set_index("date").resample("MS").size())
 ```
 
-Un mois à zéro ligne au milieu de la série est une panne de collecte, pas une absence d'activité — et un modèle entraîné dessus apprendra un creux qui n'a jamais existé.
+Un mois à zéro ligne au milieu de la série est une panne de collecte, pas une absence d'activité, et un modèle entraîné dessus apprendra un creux qui n'a jamais existé.
 
 **La dérive.** La moyenne d'une variable, mois par mois. Si elle se déplace, les données d'il y a deux ans ne décrivent plus le même monde.
 
@@ -153,7 +153,7 @@ Le livrable d'une analyse exploratoire est une liste, et chaque entrée porte sa
 
 Un notebook de quarante graphiques sans une ligne de conclusion écrite n'est pas une EDA : c'est une galerie. La règle de métier : **un chiffre qu'on ne sait pas raconter est un chiffre qu'on n'a pas compris.**
 
-Et une discipline qui coûte peu et sauve beaucoup : **l'EDA se fait sur le jeu d'entraînement.** Les contrôles de structure — types, grain, doublons, sentinelles — portent sur tout, parce qu'ils ne concernent pas le contenu. Mais tout ce qui **informe un choix de modélisation** — distributions, corrélations avec la cible, décisions sur les aberrants, choix de transformation — se fait sur le train seul. Regarder le test puis choisir ses variables est une fuite, même si aucune ligne de code ne la trahit : c'est ta tête qui a transporté l'information.
+Et une discipline qui coûte peu et sauve beaucoup : **l'EDA se fait sur le jeu d'entraînement.** Les contrôles de structure (types, grain, doublons, sentinelles) portent sur tout, parce qu'ils ne concernent pas le contenu. Mais tout ce qui **informe un choix de modélisation** (distributions, corrélations avec la cible, décisions sur les aberrants, choix de transformation) se fait sur le train seul. Regarder le test puis choisir ses variables est une fuite, même si aucune ligne de code ne la trahit : c'est ta tête qui a transporté l'information.
 
 ## Au clavier
 

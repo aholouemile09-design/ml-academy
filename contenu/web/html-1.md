@@ -1,4 +1,4 @@
-HTML décrit la **structure** d'un document, pas son apparence. Une balise répond à la question « qu'est-ce que c'est », jamais « à quoi ça ressemble » — c'est le travail du CSS. Cette séparation est la raison pour laquelle une même page peut être lue par un navigateur, un lecteur d'écran, un robot d'indexation et un lecteur de flux.
+HTML décrit la **structure** d'un document, pas son apparence. Une balise répond à la question « qu'est-ce que c'est », jamais « à quoi ça ressemble » : c'est le travail du CSS. Cette séparation est la raison pour laquelle une même page peut être lue par un navigateur, un lecteur d'écran, un robot d'indexation et un lecteur de flux.
 
 ```html
 <!DOCTYPE html>
@@ -6,7 +6,7 @@ HTML décrit la **structure** d'un document, pas son apparence. Une balise répo
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Détection de fraude — CodeGraft</title>
+  <title>Détection de fraude : CodeGraft</title>
 </head>
 <body>
   <header><nav aria-label="Navigation principale">…</nav></header>
@@ -23,7 +23,7 @@ HTML décrit la **structure** d'un document, pas son apparence. Une balise répo
 
 ## Ce que le navigateur fait réellement de ton HTML
 
-Le navigateur ne lit pas ton fichier : il le transforme en **DOM**, un arbre d'objets en mémoire. Tout le reste — le CSS, le JavaScript, le lecteur d'écran — travaille sur cet arbre, jamais sur ton texte. Comprendre ça explique une bonne part des bugs HTML.
+Le navigateur ne lit pas ton fichier : il le transforme en **DOM**, un arbre d'objets en mémoire. Tout le reste (le CSS, le JavaScript, le lecteur d'écran) travaille sur cet arbre, jamais sur ton texte. Comprendre ça explique une bonne part des bugs HTML.
 
 Deux conséquences immédiates.
 
@@ -41,7 +41,7 @@ Deux conséquences immédiates.
 
 Un `<p>` ne peut pas contenir de contenu de type bloc : rencontrant `<div>`, le parseur **ferme le paragraphe tout seul**. Ton CSS `p > div` ne s'appliquera jamais, et tu chercheras longtemps pourquoi. Même famille de pièges : un `<li>` hors de `<ul>`, un `<td>` hors de `<tr>`, un `<form>` imbriqué dans un autre `<form>` (le second est purement supprimé).
 
-**C'est pour ça que le validateur du W3C sert à quelque chose.** Ce n'est pas un contrôle qualité cosmétique : c'est le seul moyen de voir l'écart entre ce que tu as écrit et ce que le navigateur a construit. Les exercices te font valider la page sans erreur — ce n'est pas un caprice.
+**C'est pour ça que le validateur du W3C sert à quelque chose.** Ce n'est pas un contrôle qualité cosmétique : c'est le seul moyen de voir l'écart entre ce que tu as écrit et ce que le navigateur a construit. Les exercices te font valider la page sans erreur : ce n'est pas un caprice.
 
 Pour inspecter le DOM réel, ouvre les outils de développement (F12), onglet **Elements**. Ce que tu y vois n'est pas ton fichier, c'est l'arbre. Le menu contextuel « Afficher le code source de la page », lui, montre le fichier brut : la différence entre les deux est exactement ce que le parseur a réparé.
 
@@ -51,9 +51,9 @@ Le `<head>` ne s'affiche pas, et c'est précisément pour ça qu'on le bâcle. C
 
 | Ligne | Ce qu'elle fait réellement |
 | --- | --- |
-| `<!DOCTYPE html>` | Active le mode standard. Sans elle, le navigateur bascule en *quirks mode* et imite les bugs de 1999 — dont un modèle de boîte différent |
+| `<!DOCTYPE html>` | Active le mode standard. Sans elle, le navigateur bascule en *quirks mode* et imite les bugs de 1999, dont un modèle de boîte différent |
 | `lang="fr"` | Choisit la prononciation du synthétiseur vocal, la langue de la correction orthographique et les règles de coupure de mots |
-| `charset="UTF-8"` | Doit apparaître dans le **premier kilooctet** du fichier, sinon le navigateur a déjà commencé à décoder autrement — d'où les « Ã© » à la place des « é » |
+| `charset="UTF-8"` | Doit apparaître dans le **premier kilooctet** du fichier, sinon le navigateur a déjà commencé à décoder autrement, d'où les « Ã© » à la place des « é » |
 | `viewport` | Sans elle, un mobile fait le rendu dans une fenêtre virtuelle de 980 px puis dézoome : tout est minuscule et illisible |
 | `<title>` | Onglet, favori, résultat de recherche, historique. Ce que Google affiche en bleu |
 | `<meta name="description">` | Non pris en compte dans le classement, mais c'est le texte affiché sous le lien dans les résultats. Il décide du clic |
@@ -109,14 +109,14 @@ L'attribut utile est surtout `aria-label`, pour **nommer** ce que le texte visib
 <button aria-label="Fermer">×</button>
 ```
 
-**Pour les images, l'attribut `alt` est obligatoire — y compris vide.**
+**Pour les images, l'attribut `alt` est obligatoire, y compris vide.**
 
 ```html
 <img src="graphique-auc.png" alt="Courbe ROC du modèle, AUC de 0,912">
 <img src="separateur.svg" alt="">
 ```
 
-`alt=""` signifie « décoratif, à ignorer » : le lecteur d'écran passe sans rien dire. Un `alt` **absent**, lui, pousse certains lecteurs à lire le nom du fichier à voix haute — « graphique tiret a u c point p n g ». Le vide est une information, l'absence est un oubli.
+`alt=""` signifie « décoratif, à ignorer » : le lecteur d'écran passe sans rien dire. Un `alt` **absent**, lui, pousse certains lecteurs à lire le nom du fichier à voix haute : « graphique tiret a u c point p n g ». Le vide est une information, l'absence est un oubli.
 
 Et `alt` n'est pas une infobulle : l'infobulle est `title`, qui n'apparaît qu'au survol de la souris, donc jamais au clavier ni au doigt. Ne mets jamais dans `title` une information nécessaire.
 
@@ -124,7 +124,7 @@ Et `alt` n'est pas une infobulle : l'infobulle est `title`, qui n'apparaît qu'a
 
 C'est l'endroit où l'on perd le plus de temps en débogage, pour une raison simple : ce qui est envoyé ne dépend pas de ce qui est affiché.
 
-**La règle unique : seul un champ avec un attribut `name` est envoyé.** Pas de `name`, pas de donnée — le champ s'affiche, se remplit, et disparaît à la soumission. L'`id` sert à relier le `label` et à cibler en CSS ou en JavaScript ; il ne part jamais au serveur. Les deux attributs ont des rôles disjoints, même quand on leur donne la même valeur.
+**La règle unique : seul un champ avec un attribut `name` est envoyé.** Pas de `name`, pas de donnée : le champ s'affiche, se remplit, et disparaît à la soumission. L'`id` sert à relier le `label` et à cibler en CSS ou en JavaScript ; il ne part jamais au serveur. Les deux attributs ont des rôles disjoints, même quand on leur donne la même valeur.
 
 Le reste des règles, en bloc :
 
@@ -172,7 +172,7 @@ Sur mobile, `type` décide du clavier affiché. C'est le gain d'ergonomie le moi
 | `date`, `time` | Sélecteur natif du système, traduit et accessible gratuitement |
 | `number` | Pavé numérique, mais voir l'avertissement ci-dessous |
 
-`type="number"` a trois pièges réels : la molette de la souris modifie la valeur quand le champ a le focus, les zéros de tête sont perdus, et un champ vide renvoie une chaîne vide et non zéro. Pour un code postal, un numéro de carte ou un identifiant — qui ne sont pas des quantités — préfère :
+`type="number"` a trois pièges réels : la molette de la souris modifie la valeur quand le champ a le focus, les zéros de tête sont perdus, et un champ vide renvoie une chaîne vide et non zéro. Pour un code postal, un numéro de carte ou un identifiant, qui ne sont pas des quantités, préfère :
 
 ```html
 <input type="text" inputmode="numeric" autocomplete="postal-code" name="cp">
@@ -192,7 +192,7 @@ HTML sait valider tout seul, et c'est très utile :
 
 Mais **cette validation est une aide à la saisie, rien de plus.** N'importe qui ouvre les outils de développement, supprime l'attribut `required`, et soumet. Ou envoie la requête directement, sans jamais charger ta page. Le navigateur appartient à l'utilisateur : rien de ce qui s'y exécute n'est une protection.
 
-La règle qui en découle vaut pour toute ta carrière : **toute entrée est revalidée côté serveur, par un schéma, avant d'être utilisée.** La validation HTML évite un aller-retour inutile, elle ne remplace jamais le contrôle serveur. Tu verras cette règle réapparaître en Node, puis avec Zod — c'est la même, à chaque étage.
+La règle qui en découle vaut pour toute ta carrière : **toute entrée est revalidée côté serveur, par un schéma, avant d'être utilisée.** La validation HTML évite un aller-retour inutile, elle ne remplace jamais le contrôle serveur. Tu verras cette règle réapparaître en Node, puis avec Zod : c'est la même, à chaque étage.
 
 Deux finesses de style sur la validation :
 
@@ -202,7 +202,7 @@ Deux finesses de style sur la validation :
 input:user-invalid { border-color: #f87171; }
 ```
 
-Et `novalidate` sur le `<form>` désactive la validation native quand tu gères les messages toi-même — ce qui est souvent le cas, les bulles natives n'étant ni stylables ni traduisibles par toi.
+Et `novalidate` sur le `<form>` désactive la validation native quand tu gères les messages toi-même, ce qui est souvent le cas, les bulles natives n'étant ni stylables ni traduisibles par toi.
 
 ### `placeholder` n'est pas une étiquette
 
@@ -231,7 +231,7 @@ La distinction `current-password` / `new-password` est celle qui change tout : e
 
 ## Les tableaux de données
 
-Un tableau HTML sert aux **données tabulaires** — pas à la mise en page, c'était la pratique d'avant 2005. Et un tableau de données a besoin de deux choses que presque personne n'écrit :
+Un tableau HTML sert aux **données tabulaires**, pas à la mise en page, c'était la pratique d'avant 2005. Et un tableau de données a besoin de deux choses que presque personne n'écrit :
 
 ```html
 <table>
@@ -267,7 +267,7 @@ Trois caractères ne peuvent pas apparaître tels quels dans du HTML, parce qu'i
 
 Ça paraît anecdotique jusqu'au moment où le texte vient d'un utilisateur. Si quelqu'un saisit `<script>…</script>` dans un champ commentaire et que tu réaffiches la valeur sans l'échapper, le navigateur ne voit pas du texte : il voit une balise, et il l'exécute. C'est une faille **XSS**, et elle reste l'une des plus répandues du web.
 
-React et les moteurs de gabarit modernes échappent par défaut, ce qui règle le cas courant. Mais ils offrent tous une porte de sortie — `dangerouslySetInnerHTML` en React, `v-html` en Vue — dont le nom est un avertissement. Tu la retrouveras dans la leçon sur la sécurité du parcours ; retiens pour l'instant qu'**afficher du texte utilisateur n'est jamais neutre**.
+React et les moteurs de gabarit modernes échappent par défaut, ce qui règle le cas courant. Mais ils offrent tous une porte de sortie (`dangerouslySetInnerHTML` en React, `v-html` en Vue) dont le nom est un avertissement. Tu la retrouveras dans la leçon sur la sécurité du parcours ; retiens pour l'instant qu'**afficher du texte utilisateur n'est jamais neutre**.
 
 ## Les liens et les images, trois détails qui se voient
 
@@ -280,9 +280,9 @@ React et les moteurs de gabarit modernes échappent par défaut, ce qui règle l
      width="800" height="450" loading="lazy">
 ```
 
-**`target="_blank"` exige `rel="noopener"`.** Sans lui, la page ouverte reçoit une référence vers la tienne via `window.opener` et peut la rediriger ailleurs — c'est la base du *tabnabbing*. Les navigateurs récents l'appliquent d'office, mais l'écrire reste la bonne habitude, et `noreferrer` ajoute de ne pas transmettre l'URL d'origine.
+**`target="_blank"` exige `rel="noopener"`.** Sans lui, la page ouverte reçoit une référence vers la tienne via `window.opener` et peut la rediriger ailleurs : c'est la base du *tabnabbing*. Les navigateurs récents l'appliquent d'office, mais l'écrire reste la bonne habitude, et `noreferrer` ajoute de ne pas transmettre l'URL d'origine.
 
-**`width` et `height` sur les images ne fixent pas la taille affichée** quand le CSS dit autre chose : ils donnent le **ratio**, ce qui permet au navigateur de réserver la place avant que l'image arrive. Sans eux, le texte saute vers le bas au chargement — c'est le *Cumulative Layout Shift*, pénalisé par Google et détesté par tout le monde.
+**`width` et `height` sur les images ne fixent pas la taille affichée** quand le CSS dit autre chose : ils donnent le **ratio**, ce qui permet au navigateur de réserver la place avant que l'image arrive. Sans eux, le texte saute vers le bas au chargement : c'est le *Cumulative Layout Shift*, pénalisé par Google et détesté par tout le monde.
 
 **`loading="lazy"`** diffère le chargement des images hors écran. À ne pas mettre sur l'image principale, visible d'emblée : la différer retarde l'affichage que l'utilisateur attend.
 
@@ -296,4 +296,4 @@ Trois manipulations courtes, à faire maintenant.
 
 Et prends cinq minutes pour parcourir une page que tu connais bien avec la touche Tab uniquement. C'est le test le plus rentable de cette leçon.
 
-**Ressources** : MDN Web Docs, référence absolue — https://developer.mozilla.org/fr/docs/Web/HTML · le validateur — https://validator.w3.org · la liste complète des valeurs d'`autocomplete` — https://developer.mozilla.org/fr/docs/Web/HTML/Attributes/autocomplete
+**Ressources** : MDN Web Docs, référence absolue : https://developer.mozilla.org/fr/docs/Web/HTML · le validateur : https://validator.w3.org · la liste complète des valeurs d'`autocomplete` : https://developer.mozilla.org/fr/docs/Web/HTML/Attributes/autocomplete

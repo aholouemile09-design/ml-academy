@@ -8,7 +8,7 @@ C'est la propriété la plus importante et la moins intuitive : l'attention est 
 ecart entre attention(melangee) et attention(originale)[melangee] : 3,58e-07
 ```
 
-Autrement dit, mélanger la séquence ne fait que mélanger les sorties : **c'est exactement zéro, à la précision flottante près**. Pour l'attention, « le chien mord l'homme » et « l'homme mord le chien » sont le même objet — un *sac* de vecteurs.
+Autrement dit, mélanger la séquence ne fait que mélanger les sorties : **c'est exactement zéro, à la précision flottante près**. Pour l'attention, « le chien mord l'homme » et « l'homme mord le chien » sont le même objet : un *sac* de vecteurs.
 
 C'est la raison d'être de l'**encodage positionnel** : on ajoute à chaque vecteur un vecteur qui dépend de sa position. Avec un encodage sinusoïdal :
 
@@ -32,7 +32,7 @@ n_positions = 1024 -> table d'embeddings positionnels de forme (1024, 768)
 
 **Ce n'est pas une dégradation progressive, c'est une erreur.** Il n'existe aucun vecteur pour la position 1024, donc la recherche dans la table sort du tableau. On ne peut pas « étirer un peu » le contexte d'un modèle à position apprise.
 
-C'est pourquoi les modèles récents utilisent **RoPE** ou **ALiBi**, qui encodent la position *relative* — « combien de tokens séparent ces deux-là » — par une rotation ou un biais calculé, sans table de taille fixe. Un modèle à RoPE peut être étendu au-delà de sa longueur d'entraînement, avec une perte de qualité progressive plutôt qu'un plantage.
+C'est pourquoi les modèles récents utilisent **RoPE** ou **ALiBi**, qui encodent la position *relative* (« combien de tokens séparent ces deux-là ») par une rotation ou un biais calculé, sans table de taille fixe. Un modèle à RoPE peut être étendu au-delà de sa longueur d'entraînement, avec une perte de qualité progressive plutôt qu'un plantage.
 
 **En pratique** : quand on choisit un modèle pour des documents longs, la question n'est pas « quelle est sa fenêtre » mais « que se passe-t-il quand je la dépasse ». Table apprise : erreur. RoPE : dégradation. Les deux demandent une découpe, mais pas le même code.
 
@@ -73,9 +73,9 @@ La matrice d'attention est de taille *n × n*. Mesuré sur une tête, d=64, CPU 
 | 2 048 | 13,51 | 118,3 | 16,00 | 256,0 |
 | 4 096 | **62,82** | **549,9** | **64,00** | **1 024,0** |
 
-**La mémoire est exactement quadratique** (32 fois plus de tokens, 1 024 fois plus de mémoire). **Le temps croît un peu moins vite** — 550× au lieu de 1 024× — parce que les projections Q, K, V sont linéaires en *n* et dominent encore aux petites longueurs. À partir de 2 048, la pente est bien celle du carré.
+**La mémoire est exactement quadratique** (32 fois plus de tokens, 1 024 fois plus de mémoire). **Le temps croît un peu moins vite** (550× au lieu de 1 024×) parce que les projections Q, K, V sont linéaires en *n* et dominent encore aux petites longueurs. À partir de 2 048, la pente est bien celle du carré.
 
-Et à l'échelle d'un modèle réel — 12 couches × 12 têtes, float32 :
+Et à l'échelle d'un modèle réel : 12 couches × 12 têtes, float32 :
 
 | Contexte | Mémoire des seules matrices d'attention |
 |---|---|
@@ -100,9 +100,9 @@ Intuition naturelle : plus de têtes, plus de paramètres. Mesuré sur `nn.Multi
 | 12 | 64 | 2 362 368 |
 | 64 | 12 | 2 362 368 |
 
-**Exactement le même nombre, toujours.** Les têtes ne sont pas des copies ajoutées côte à côte : on découpe les mêmes 768 dimensions en *h* tranches. Le compte est `4 d² + 4 d` quelle que soit la découpe — les quatre matrices Q, K, V et sortie.
+**Exactement le même nombre, toujours.** Les têtes ne sont pas des copies ajoutées côte à côte : on découpe les mêmes 768 dimensions en *h* tranches. Le compte est `4 d² + 4 d` quelle que soit la découpe : les quatre matrices Q, K, V et sortie.
 
-Donc le choix du nombre de têtes est gratuit en mémoire, et c'est un arbitrage de **résolution** : 12 têtes de 64 dimensions peuvent apprendre 12 relations différentes, chacune dans un sous-espace de 64 dimensions ; 1 tête de 768 n'apprend qu'une relation mais très finement. En pratique on descend rarement sous 64 dimensions par tête — en dessous, le sous-espace devient trop pauvre pour porter une relation utile.
+Donc le choix du nombre de têtes est gratuit en mémoire, et c'est un arbitrage de **résolution** : 12 têtes de 64 dimensions peuvent apprendre 12 relations différentes, chacune dans un sous-espace de 64 dimensions ; 1 tête de 768 n'apprend qu'une relation mais très finement. En pratique on descend rarement sous 64 dimensions par tête, en dessous, le sous-espace devient trop pauvre pour porter une relation utile.
 
 ## Les paramètres ne sont pas où on croit
 
@@ -124,13 +124,13 @@ gpt2             d_model=768  d_ff=3072  (4,0 x)  12 couches  12 tetes
 camembert-base   d_model=768  d_ff=3072  (4,0 x)  12 couches  12 tetes
 ```
 
-Et une dernière surprise de comptabilité : sur les 124 439 808 paramètres de GPT-2, **39 383 808 — soit 31,6 % — sont dans les tables d'embeddings** (tokens et positions), qui ne font aucun calcul. Un tiers du modèle est une table de correspondance.
+Et une dernière surprise de comptabilité : sur les 124 439 808 paramètres de GPT-2, **39 383 808 (soit 31,6 %) sont dans les tables d'embeddings** (tokens et positions), qui ne font aucun calcul. Un tiers du modèle est une table de correspondance.
 
 **La conséquence pratique** : quand on lit « ce modèle fait 7 milliards de paramètres », le chiffre ne dit presque rien de sa capacité de raisonnement. Il faut savoir combien sont dans l'attention, combien dans le FFN, et combien dans un vocabulaire qu'on n'utilisera jamais entièrement.
 
 ## Le cache KV : ce qui rend la génération tenable
 
-À chaque nouveau token généré, le modèle refait l'attention sur tout le contexte. Mais les clés et les valeurs des tokens déjà traités **ne changent pas** — le masque causal garantit qu'ils n'ont pas vu les tokens suivants. On les garde donc en mémoire.
+À chaque nouveau token généré, le modèle refait l'attention sur tout le contexte. Mais les clés et les valeurs des tokens déjà traités **ne changent pas** : le masque causal garantit qu'ils n'ont pas vu les tokens suivants. On les garde donc en mémoire.
 
 Mesuré, génération de 40 tokens avec GPT-2 :
 
@@ -139,7 +139,7 @@ Mesuré, génération de 40 tokens avec GPT-2 :
 | Avec cache | 703,9 ms | **17,60 ms** |
 | Sans cache | 3 236,1 ms | **80,90 ms** |
 
-**4,6 fois plus rapide — et l'écart grandit avec la longueur**, puisque sans cache le coût par token est proportionnel à la longueur déjà écrite.
+**4,6 fois plus rapide, et l'écart grandit avec la longueur**, puisque sans cache le coût par token est proportionnel à la longueur déjà écrite.
 
 Le cache a un prix en mémoire, et il est facile à calculer : `2 × couches × tokens × d_model × octets` (le 2 pour K et V).
 
@@ -149,7 +149,7 @@ Le cache a un prix en mémoire, et il est facile à calculer : `2 × couches × 
 | 1 000 tokens | 70,3 Mo |
 | 8 192 tokens | **576,0 Mo** |
 
-Pour un modèle de production — plus de couches, plus large — ce chiffre devient des gigaoctets **par conversation simultanée**. C'est la contrainte qui dicte combien d'utilisateurs un serveur d'inférence peut tenir en parallèle, et la raison des techniques comme la *grouped-query attention*, qui partage les clés et les valeurs entre plusieurs têtes pour diviser le cache.
+Pour un modèle de production (plus de couches, plus large) ce chiffre devient des gigaoctets **par conversation simultanée**. C'est la contrainte qui dicte combien d'utilisateurs un serveur d'inférence peut tenir en parallèle, et la raison des techniques comme la *grouped-query attention*, qui partage les clés et les valeurs entre plusieurs têtes pour diviser le cache.
 
 ## Pré-norm contre post-norm : un résultat qui ne se reproduit pas
 
@@ -184,7 +184,7 @@ Ce qui se reproduit, en revanche, c'est la **sensibilité au pas d'apprentissage
 
 À 24 blocs, multiplier le pas par 10 fait **perdre deux ordres de grandeur au post-norm** (0,0234 → 0,9939, à peine mieux que sa perte de départ de 2,04) tandis que le pré-norm est inchangé (0,0008 → 0,0012). **C'est ça, la vraie raison du changement** : le post-norm exige un pas prudent et un rodage (*warmup*) long, le pré-norm tolère un pas agressif dès le premier pas.
 
-Une honnêteté sur cette mesure : la sortie d'un réseau post-norm traverse un dernier LayerNorm, donc sa variance par ligne est fixée à 1 par construction et il ne peut pas atteindre une cible d'échelle arbitraire. Son plancher de 0,023 est probablement ce plafond-là, pas un échec d'optimisation. Seule la ligne à 0,9939 — bien au-dessus de son propre plancher — démontre quelque chose.
+Une honnêteté sur cette mesure : la sortie d'un réseau post-norm traverse un dernier LayerNorm, donc sa variance par ligne est fixée à 1 par construction et il ne peut pas atteindre une cible d'échelle arbitraire. Son plancher de 0,023 est probablement ce plafond-là, pas un échec d'optimisation. Seule la ligne à 0,9939, bien au-dessus de son propre plancher, démontre quelque chose.
 
 ## Au clavier
 

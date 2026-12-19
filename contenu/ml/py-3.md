@@ -5,7 +5,7 @@ import numpy as np
 
 a = np.array([1, 2, 3])
 M = np.array([[1., 2.], [3., 4.]])
-a * 2            # [2 4 6]  — l'opération s'applique à tous les éléments
+a * 2            # [2 4 6] : l'opération s'applique à tous les éléments
 M @ a[:2]        # produit matriciel
 ```
 
@@ -17,7 +17,7 @@ La vectorisation n'est pas une astuce d'écriture, c'est un changement de struct
 
 Une **liste** Python est un tableau de pointeurs. Chaque élément est un objet complet, rangé ailleurs en mémoire, avec son type, son compteur de références et sa valeur. Additionner deux listes élément par élément oblige l'interpréteur, à chaque tour, à déréférencer deux pointeurs, vérifier les types, chercher la bonne méthode d'addition, créer un objet résultat.
 
-Un **ndarray** est un bloc de mémoire contigu, d'éléments de taille fixe et de type identique. L'addition de deux tableaux est alors une boucle en C sur deux plages d'octets adjacentes : pas de vérification de type, pas d'allocation par élément, et les données entrent dans le cache du processeur par paquets. Le facteur d'accélération se mesure habituellement entre 10 et 200 selon l'opération — l'exercice final du module te fera mesurer le tien.
+Un **ndarray** est un bloc de mémoire contigu, d'éléments de taille fixe et de type identique. L'addition de deux tableaux est alors une boucle en C sur deux plages d'octets adjacentes : pas de vérification de type, pas d'allocation par élément, et les données entrent dans le cache du processeur par paquets. Le facteur d'accélération se mesure habituellement entre 10 et 200 selon l'opération : l'exercice final du module te fera mesurer le tien.
 
 Le corollaire est important : **le gain vient de l'absence de boucle Python, pas de NumPy en soi.** Écrire `for i in range(len(a)): a[i] = a[i] * 2` sur un ndarray est *plus lent* que sur une liste, parce que chaque accès indexé doit reconstruire un objet Python à partir des octets bruts. Si tu vois une boucle `for` sur un tableau NumPy, c'est presque toujours le signe qu'il manque une opération vectorisée.
 
@@ -28,8 +28,8 @@ Tous les éléments d'un tableau partagent un type unique, le `dtype`, choisi à
 ```python
 np.array([1, 2, 3]).dtype          # int64   (int32 sous Windows)
 np.array([1., 2., 3.]).dtype       # float64
-np.array([1, 2.5]).dtype           # float64 — tout est promu
-np.array([1, "a"]).dtype           # <U21  — tout devient chaîne
+np.array([1, 2.5]).dtype           # float64 : tout est promu
+np.array([1, "a"]).dtype           # <U21 : tout devient chaîne
 ```
 
 Trois conséquences à connaître avant de perdre une journée dessus.
@@ -40,9 +40,9 @@ Trois conséquences à connaître avant de perdre une journée dessus.
 np.array([2**62], dtype=np.int64) * 4    # résultat négatif, aucun avertissement
 ```
 
-Rien ne prévient. Sur des compteurs ou des produits de grands entiers, passe en `float64` ou en `object` — ou vérifie tes ordres de grandeur.
+Rien ne prévient. Sur des compteurs ou des produits de grands entiers, passe en `float64` ou en `object`, ou vérifie tes ordres de grandeur.
 
-**`NaN` n'existe que dans les flottants.** `np.nan` est une valeur flottante spéciale. Un tableau d'entiers ne peut donc pas porter de valeur manquante, et c'est la raison pour laquelle une colonne d'entiers devient `float64` dès qu'elle contient un trou — tu reverras ce comportement en Pandas à la leçon suivante.
+**`NaN` n'existe que dans les flottants.** `np.nan` est une valeur flottante spéciale. Un tableau d'entiers ne peut donc pas porter de valeur manquante, et c'est la raison pour laquelle une colonne d'entiers devient `float64` dès qu'elle contient un trou : tu reverras ce comportement en Pandas à la leçon suivante.
 
 **Le type gouverne la mémoire.** Un `float64` prend 8 octets, un `float32` en prend 4. Sur un million de lignes la différence est de 4 Mo ; sur une image de 10 millions de pixels en trois canaux, elle décide si le calcul tient dans la mémoire du GPU. En apprentissage profond, `float32` est le défaut, pas `float64`.
 
@@ -54,9 +54,9 @@ a.astype(np.float32)    # rend un NOUVEAU tableau converti
 
 ```python
 M = np.zeros((3, 4))
-M.shape     # (3, 4)   — 3 lignes, 4 colonnes
-M.ndim      # 2        — nombre de dimensions
-M.size      # 12       — nombre d'éléments
+M.shape     # (3, 4) : 3 lignes, 4 colonnes
+M.ndim      # 2 : nombre de dimensions
+M.size      # 12 : nombre d'éléments
 ```
 
 La distinction suivante est la cause de plus de messages d'erreur que tout le reste réuni :
@@ -117,7 +117,7 @@ Voici le point où NumPy ne se comporte pas comme les listes de la leçon 2, et 
 a = np.array([1, 2, 3, 4, 5])
 tranche = a[1:4]      # une VUE : les mêmes octets, vus autrement
 tranche[0] = 99
-print(a)              # [ 1 99  3  4  5]  — a est modifié
+print(a)              # [ 1 99  3  4  5] : a est modifié
 ```
 
 C'est un choix de performance : sur un tableau d'un gigaoctet, découper sans copier est la seule façon de travailler. Mais cela veut dire qu'une fonction qui reçoit une tranche peut altérer les données d'origine sans le savoir.
@@ -141,11 +141,11 @@ C'est l'outil le plus utilisé de tout NumPy, et le fondement du filtrage que tu
 ages = np.array([12, 45, 8, 67, 33])
 masque = ages >= 18            # [False True False True True]
 ages[masque]                   # [45 67 33]
-masque.sum()                   # 3  — un booléen vaut 1 ou 0
-masque.mean()                  # 0.6 — donc la proportion
+masque.sum()                   # 3 : un booléen vaut 1 ou 0
+masque.mean()                  # 0.6 : donc la proportion
 ```
 
-Une comparaison sur un tableau rend un tableau de booléens de la même forme, pas un seul booléen. Et comme un booléen vaut 1 ou 0, `.sum()` compte et `.mean()` donne une proportion — la technique annoncée à la leçon 1 sur le sous-typage de `bool`.
+Une comparaison sur un tableau rend un tableau de booléens de la même forme, pas un seul booléen. Et comme un booléen vaut 1 ou 0, `.sum()` compte et `.mean()` donne une proportion : la technique annoncée à la leçon 1 sur le sous-typage de `bool`.
 
 Attention à la combinaison : **ce sont `&`, `|` et `~`, pas `and`, `or` et `not`.**
 
@@ -170,7 +170,7 @@ np.where(ages >= 18)                          # les indices où c'est vrai
 `np.nan` se propage et ne s'égale pas à lui-même.
 
 ```python
-np.nan == np.nan          # False — toujours
+np.nan == np.nan          # False : toujours
 np.array([1, np.nan]).mean()     # nan : une seule valeur manquante contamine
 ```
 
@@ -181,7 +181,7 @@ np.nanmean(x), np.nansum(x), np.nanstd(x)
 np.isnan(x).sum()         # combien de valeurs manquantes
 ```
 
-`np.isnan` est la seule façon correcte de tester un `NaN` — `x == np.nan` rend toujours `False`.
+`np.isnan` est la seule façon correcte de tester un `NaN` : `x == np.nan` rend toujours `False`.
 
 Et pour comparer des résultats de calcul, la leçon 1 sur l'approximation des flottants s'applique avec un outil dédié :
 
@@ -208,12 +208,12 @@ La graine n'est pas une coquetterie. Sans elle, deux exécutions du même entra�
 ```python
 A * B      # produit élément par élément (avec broadcasting)
 A @ B      # produit matriciel
-A.T        # transposée — c'est une vue, pas une copie
+A.T        # transposée : c'est une vue, pas une copie
 ```
 
 `*` et `@` n'ont rien à voir. `A * B` exige des formes compatibles au sens du broadcasting ; `A @ B` exige que le nombre de **colonnes de A égale le nombre de lignes de B**, et rend une matrice `(lignes de A, colonnes de B)`.
 
-Un réseau de neurones n'est qu'une suite de `@` entrecoupés de fonctions non linéaires. Quand une erreur de forme tombe dans du code d'apprentissage profond, elle vient à peu près toujours d'un `@` dont les dimensions intérieures ne se correspondent pas — et la lire consiste à aligner les `shape` de part et d'autre.
+Un réseau de neurones n'est qu'une suite de `@` entrecoupés de fonctions non linéaires. Quand une erreur de forme tombe dans du code d'apprentissage profond, elle vient à peu près toujours d'un `@` dont les dimensions intérieures ne se correspondent pas, et la lire consiste à aligner les `shape` de part et d'autre.
 
 ## Ce que NumPy ne fait pas
 

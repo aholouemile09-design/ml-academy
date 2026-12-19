@@ -17,7 +17,7 @@ CPI indice de cout      = EV / AC
 SPI indice de delai     = EV / PV
 ```
 
-La règle de lecture qui évite toutes les confusions : **un écart est bon s'il est positif, un indice est bon s'il est supérieur à 1.** Et dans les deux familles, la valeur acquise vient en premier dans la formule — c'est le seul point à mémoriser, le reste se reconstruit.
+La règle de lecture qui évite toutes les confusions : **un écart est bon s'il est positif, un indice est bon s'il est supérieur à 1.** Et dans les deux familles, la valeur acquise vient en premier dans la formule : c'est le seul point à mémoriser, le reste se reconstruit.
 
 ### Les prévisions
 
@@ -35,7 +35,7 @@ Les trois formules de l'EAC, et ce qu'elles supposent :
 | `AC + (BAC − EV)` | La dérive était ponctuelle, le reste se fera au coût prévu |
 | `AC + (BAC − EV) / (CPI × SPI)` | Les dérives de coût **et** de délai continuent |
 
-Le point que l'examen teste réellement : **la vraie question est le choix de la formule**, pas le calcul. L'énoncé contient toujours l'indice — « cette dérive est exceptionnelle », « la tendance devrait se maintenir », « les deux écarts se dégradent ».
+Le point que l'examen teste réellement : **la vraie question est le choix de la formule**, pas le calcul. L'énoncé contient toujours l'indice : « cette dérive est exceptionnelle », « la tendance devrait se maintenir », « les deux écarts se dégradent ».
 
 Et le seuil d'honnêteté du TCPI : au-delà de **1,10**, le rendement exigé pour tenir le budget n'a pratiquement jamais été atteint par un projet qui ne l'atteignait pas déjà. Annoncer qu'on va y arriver n'est plus une prévision.
 
@@ -47,7 +47,7 @@ beta (PERT)   = (O + 4M + P) / 6
 ecart-type    = (P - O) / 6
 ```
 
-`O` optimiste, `M` le plus probable, `P` pessimiste. La version beta pondère le plus probable par quatre ; la triangulaire traite les trois également. Et l'écart entre `O` et `P` **mesure l'incertitude** — c'est l'information utile, souvent plus que la moyenne elle-même.
+`O` optimiste, `M` le plus probable, `P` pessimiste. La version beta pondère le plus probable par quatre ; la triangulaire traite les trois également. Et l'écart entre `O` et `P` **mesure l'incertitude** : c'est l'information utile, souvent plus que la moyenne elle-même.
 
 ### Les marges
 
@@ -65,7 +65,7 @@ valeur monetaire attendue = probabilite x impact
 travail en cours = debit x temps de traversee
 ```
 
-Et pour les contrats à incitation, le **point de prise en charge totale** — le coût au-delà duquel le fournisseur assume seul chaque euro supplémentaire :
+Et pour les contrats à incitation, le **point de prise en charge totale** : le coût au-delà duquel le fournisseur assume seul chaque euro supplémentaire :
 
 ```text
 PTA = cout cible + (plafond - prix cible) / part acheteur
@@ -79,7 +79,7 @@ Le critère n'est pas l'importance, c'est le **risque d'oubli sous pression**. L
 
 Ce qui ne mérite pas d'y être : `CV = EV − AC`, qui se reconstruit en deux secondes dès qu'on a retenu la règle de lecture. Les définitions, qui ne se calculent pas. Tout ce que tu as réussi trois fois de suite.
 
-Ce qui mérite d'y être : les trois formules de l'EAC avec leur hypothèse, le TCPI, le choix entre triangulaire et beta, les pondérations de l'ECO, et l'ordre des étapes du circuit de changement. Plus, pour chacun, ce qui s'oublie le plus facilement — l'ordre des termes.
+Ce qui mérite d'y être : les trois formules de l'EAC avec leur hypothèse, le TCPI, le choix entre triangulaire et beta, les pondérations de l'ECO, et l'ordre des étapes du circuit de changement. Plus, pour chacun, ce qui s'oublie le plus facilement : l'ordre des termes.
 
 Une page. Si elle tient sur deux, elle ne sera pas mémorisée, et elle ne sert pas pendant l'examen puisqu'elle reste dehors.
 
@@ -97,7 +97,7 @@ bloc 3 : 60 questions -> 80 minutes -> il reste   0
 
 Le chronomètre est suspendu pendant les pauses, donc les 240 minutes sont du temps de questions pur.
 
-Trois points de contrôle suffisent, et un seul chiffre à retenir pour chacun : **160 à la fin du premier bloc, 80 à la fin du deuxième.** Si à la question 60 il reste moins de 150 minutes, le rythme est en retard et la correction doit être immédiate — pas au bloc suivant.
+Trois points de contrôle suffisent, et un seul chiffre à retenir pour chacun : **160 à la fin du premier bloc, 80 à la fin du deuxième.** Si à la question 60 il reste moins de 150 minutes, le rythme est en retard et la correction doit être immédiate, pas au bloc suivant.
 
 Et la répartition réelle du temps n'est jamais uniforme :
 
@@ -118,7 +118,7 @@ Quatre règles, et elles comptent plus que la connaissance des formules.
 
 **Une question chiffrée s'identifie et se diffère.** Si le calcul ne vient pas en trente secondes, marque et reviens. Les calculs se font bien mieux quand les questions faciles du bloc sont derrière.
 
-**La pause se décide à l'avance, pas sur le moment.** Dix minutes de pause avec le chronomètre suspendu sont rentables : elles restaurent l'attention pour soixante questions. La seule raison de les refuser est d'avoir des questions non traitées dans le bloc — et dans ce cas le problème est le rythme, pas la pause.
+**La pause se décide à l'avance, pas sur le moment.** Dix minutes de pause avec le chronomètre suspendu sont rentables : elles restaurent l'attention pour soixante questions. La seule raison de les refuser est d'avoir des questions non traitées dans le bloc, et dans ce cas le problème est le rythme, pas la pause.
 
 **Le dernier bloc se termine avec cinq minutes de réserve.** Pas pour réviser, pour vérifier qu'aucune question n'est vide. C'est le dernier endroit où quelques points se gagnent sans rien savoir.
 
@@ -132,4 +132,4 @@ Et une remarque sur la mesure : un examen blanc terminé avec quatre minutes de 
 4. Chronomètre-toi sur cinq questions de connaissance pure. Si tu dépasses 30 secondes, c'est là que ton temps part.
 5. Fixe maintenant ta règle de pause, et écris-la. Le jour J n'est pas le moment de la décider.
 
-**Ressource** : Andrew Ramdayal, les formules de l'examen — https://www.youtube.com/AndrewRamdayal
+**Ressource** : Andrew Ramdayal, les formules de l'examen : https://www.youtube.com/AndrewRamdayal

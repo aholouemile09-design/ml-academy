@@ -17,16 +17,16 @@ const DOMAIN_MODULE_LINKS = {
 };
 
 function gaugeColor(index) {
-  if (index >= 70) return "from-emerald-500 to-emerald-400";
-  if (index >= 50) return "from-amber-500 to-amber-400";
-  return "from-rose-500 to-rose-400";
+  if (index >= 70) return "bg-emerald-500";
+  if (index >= 50) return "bg-amber-500";
+  return "bg-rose-500";
 }
 
 function gaugeText(index) {
-  if (index >= 75) return "Excellent — tu approches du niveau requis.";
-  if (index >= 70) return "Bien — vise 70 %+ stable sur 2–3 examens blancs avant de réserver.";
-  if (index >= 50) return "En progrès — renforce les domaines faibles avant de t'inscrire.";
-  return "Début — continue les modules et passe les quiz régulièrement.";
+  if (index >= 75) return "Excellent : tu approches du niveau requis.";
+  if (index >= 70) return "Bien : vise 70 %+ stable sur 2 ou 3 examens blancs avant de réserver.";
+  if (index >= 50) return "En progrès : renforce les domaines faibles avant de t'inscrire.";
+  return "Début : continue les modules et passe les quiz régulièrement.";
 }
 
 export default function PmpReadiness({ readiness }) {
@@ -54,12 +54,12 @@ export default function PmpReadiness({ readiness }) {
 
       {/* Jauge principale */}
       <div className="flex items-end gap-4 mb-4">
-        <div className="text-5xl font-extrabold gradient-text">{index}%</div>
+        <div className="text-5xl font-bold text-white">{index}%</div>
         <p className="text-sm text-slate-400 pb-1">{gaugeText(index)}</p>
       </div>
       <div className="w-full h-3 bg-ink-800 rounded-full overflow-hidden mb-6">
         <div
-          className={`h-full rounded-full bg-gradient-to-r transition-all ${gaugeColor(index)}`}
+          className={`h-full rounded-full ${gaugeColor(index)}`}
           style={{ width: `${index}%` }}
         />
       </div>
@@ -72,7 +72,7 @@ export default function PmpReadiness({ readiness }) {
             <div key={key} className="bg-ink-800 rounded-xl p-3 text-center">
               <div className="text-xs text-slate-500 mb-1">{label}</div>
               <div className={`text-lg font-bold ${s === null ? "text-slate-600" : s >= 70 ? "text-emerald-400" : s >= 50 ? "text-amber-400" : "text-rose-400"}`}>
-                {s !== null ? `${s}%` : "—"}
+                {s !== null ? `${s}%` : "-"}
               </div>
             </div>
           );
@@ -82,24 +82,24 @@ export default function PmpReadiness({ readiness }) {
       {examScore !== null && (
         <div className="text-sm text-slate-400 mb-4">
           Dernier examen blanc : <span className={`font-semibold ${examScore >= 70 ? "text-emerald-400" : examScore >= 50 ? "text-amber-400" : "text-rose-400"}`}>{examScore}%</span>
-          {examScore < 70 && " — vise 70%+ sur 2–3 examens avant de réserver."}
+          {examScore < 70 && " Vise 70 % ou plus sur 2 ou 3 examens avant de réserver."}
         </div>
       )}
 
       {/* Recommandations */}
       {weakDomains.length > 0 && (
         <div className="border-t border-ink-700 pt-4">
-          <p className="text-xs text-slate-500 mb-2 font-semibold uppercase tracking-wide">Domaines prioritaires</p>
+          <p className="text-sm text-slate-500 mb-2 font-semibold">Domaines prioritaires</p>
           <div className="flex flex-wrap gap-2">
             {weakDomains.map(([key]) => (
               <Link key={key} href={DOMAIN_MODULE_LINKS[key]}
                 className="text-xs px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 text-rose-300 hover:bg-rose-500/20 transition-colors">
-                {DOMAIN_LABELS[key].label} →
+                {DOMAIN_LABELS[key].label}
               </Link>
             ))}
             <Link href="/reviser"
               className="text-xs px-3 py-1.5 rounded-lg bg-accent/10 border border-accent/30 text-accent-light hover:bg-accent/20 transition-colors">
-              Réviser →
+              Réviser
             </Link>
           </div>
         </div>

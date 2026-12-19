@@ -5,6 +5,7 @@ import { useParams } from "next/navigation";
 import { useUserProgress } from "@/lib/userProgress";
 import { getProject } from "@/lib/projects";
 import Link from "next/link";
+import Icone from "@/components/Icone";
 
 const RUBRIC_ITEMS = [
   { key: "correction", label: "Correction", desc: "Mon code fonctionne sans erreurs" },
@@ -67,7 +68,7 @@ export default function ProjectFeedbackPage() {
   if (!user) return (
     <div className="max-w-md mx-auto px-6 py-20 text-center">
       <p className="text-slate-400 mb-4">Connecte-toi pour soumettre ton code pour feedback.</p>
-      <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+      <Link href="/connexion" className="btn-primary">Se connecter</Link>
     </div>
   );
 
@@ -87,7 +88,7 @@ export default function ProjectFeedbackPage() {
         project_id: projectId,
         project_title: project.title,
         code_or_url: codeOrUrl,
-        rubric: Object.fromEntries(RUBRIC_ITEMS.map(i => [i.label, rubric[i.key] ?? "—"])),
+        rubric: Object.fromEntries(RUBRIC_ITEMS.map(i => [i.label, rubric[i.key] ?? "-"])),
       }),
     });
 
@@ -103,7 +104,7 @@ export default function ProjectFeedbackPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-6">
-        <Link href="/projets" className="text-xs text-slate-500 hover:text-accent-light transition-colors">← Projets</Link>
+        <Link href="/projets" className="text-xs text-slate-500 hover:text-accent-light transition-colors">Projets</Link>
         <h1 className="text-2xl font-bold text-white mt-2">{project.title}</h1>
         <p className="text-slate-400 text-sm mt-1">Soumettre pour feedback guidé</p>
       </div>
@@ -115,11 +116,11 @@ export default function ProjectFeedbackPage() {
             <p className="text-xs text-slate-500">Prends le temps de réfléchir à ton travail avant de recevoir le retour de l'IA.</p>
             {RUBRIC_ITEMS.map(item => (
               <div key={item.key}>
-                <p className="text-sm text-slate-300 mb-1">{item.label} — <span className="text-slate-500 text-xs">{item.desc}</span></p>
+                <p className="text-sm text-slate-300 mb-1">{item.label} : <span className="text-slate-500 text-xs">{item.desc}</span></p>
                 <div className="flex gap-2">
                   {SCORES.map(score => (
                     <button key={score} onClick={() => setRubricScore(item.key, score)}
-                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-all ${
+                      className={`px-3 py-1.5 rounded-lg border text-xs font-medium transition-colors ${
                         rubric[item.key] === score
                           ? "border-accent bg-accent/15 text-white"
                           : "border-ink-700 text-slate-500 hover:border-accent/40"
@@ -134,7 +135,7 @@ export default function ProjectFeedbackPage() {
 
           <button onClick={() => setStep("submit")} disabled={!rubricComplete}
             className="btn-primary w-full disabled:opacity-40">
-            Continuer → Soumettre mon code
+            Continuer et soumettre mon code
           </button>
         </div>
       )}
@@ -154,10 +155,10 @@ export default function ProjectFeedbackPage() {
             {error && <p className="text-sm text-rose-400">{error}</p>}
           </div>
           <div className="flex gap-3">
-            <button onClick={() => setStep("rubric")} className="btn-secondary text-sm">← Retour</button>
+            <button onClick={() => setStep("rubric")} className="btn-secondary text-sm">Retour</button>
             <button onClick={handleSubmit} disabled={loading || !codeOrUrl.trim()}
               className="btn-primary flex-1 disabled:opacity-40">
-              {loading ? "Analyse en cours… (10-20s)" : "Obtenir le feedback →"}
+              {loading ? "Analyse en cours… (10-20s)" : "Obtenir le feedback"}
             </button>
           </div>
         </div>
@@ -196,7 +197,7 @@ export default function ProjectFeedbackPage() {
                 <details key={s.id} className="card p-4">
                   <summary className="cursor-pointer text-sm font-medium text-slate-300 flex items-center justify-between">
                     <span>Soumission du {formatDate(s.created_at)}</span>
-                    <span className="text-xs text-slate-600">▼</span>
+                    <span className="text-xs text-slate-600"><Icone nom="bas" /></span>
                   </summary>
                   <div className="mt-4 space-y-3">
                     <div className="bg-ink-800 rounded-xl p-3">

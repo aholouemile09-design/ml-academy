@@ -8,7 +8,7 @@ Comprendre la fabrication change la lecture, parce que les règles de rédaction
 
 **Il y a une seule meilleure réponse, pas une seule réponse correcte.** C'est la règle qui explique la quasi-totalité des hésitations. Plusieurs options sont des actions défendables ; une seule est la meilleure au point précis où l'énoncé s'arrête. Chercher « la bonne » conduit à l'impasse ; chercher « la meilleure ici » conduit à la réponse.
 
-**Les distracteurs viennent de la pratique réelle.** Ils ne sont pas absurdes : ce sont des choses que des chefs de projet font effectivement, et qui sont sous-optimales. C'est pourquoi l'expérience de terrain peut desservir — une option peut décrire exactement ce que fait ton organisation, et être fausse à l'examen.
+**Les distracteurs viennent de la pratique réelle.** Ils ne sont pas absurdes : ce sont des choses que des chefs de projet font effectivement, et qui sont sous-optimales. C'est pourquoi l'expérience de terrain peut desservir : une option peut décrire exactement ce que fait ton organisation, et être fausse à l'examen.
 
 **L'énoncé contient tout ce qui est nécessaire, et rien de superflu n'est garanti utile.** On ne complète pas avec des hypothèses. Si l'énoncé ne dit pas qu'il existe un comité de changement, il ne faut ni supposer qu'il en existe un, ni supposer qu'il n'en existe pas : il faut choisir l'option qui reste correcte dans les deux cas.
 
@@ -70,7 +70,7 @@ Il restera des questions sans prise. Trois postures par défaut, dans cet ordre 
 
 **Parler à la personne concernée.** Avant d'escalader, avant de documenter, avant de décider à sa place. C'est aussi une exigence du Code d'éthique, pas seulement une préférence.
 
-**Tracer.** Enregistrer dans le registre approprié, mettre à jour le document concerné, informer selon le plan de communication. Rarement la meilleure réponse à elle seule, souvent la deuxième meilleure — donc un bon choix par défaut.
+**Tracer.** Enregistrer dans le registre approprié, mettre à jour le document concerné, informer selon le plan de communication. Rarement la meilleure réponse à elle seule, souvent la deuxième meilleure, donc un bon choix par défaut.
 
 Et la discipline qui encadre tout cela : **on ne change pas une réponse sans information nouvelle.** Relire une question et avoir un doute n'est pas une information nouvelle ; avoir compris quelque chose dans une question suivante, si.
 
@@ -82,4 +82,4 @@ Et la discipline qui encadre tout cela : **on ne change pas une réponse sans in
 4. Relis le tableau du système de valeurs et repère les lignes qui contredisent ta propre organisation. Ce sont tes pièges personnels.
 5. Compte combien de fois tu changes une réponse sur un lot, et combien de ces changements étaient bons. Le résultat te dira s'il faut arrêter.
 
-**Ressource** : David McLachlan, questions situationnelles commentées — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : David McLachlan, questions situationnelles commentées : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

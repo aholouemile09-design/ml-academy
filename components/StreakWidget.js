@@ -31,20 +31,20 @@ export default function StreakWidget({ activityDates = [], streakRecord = 0 }) {
 
   // Milestone badges
   const milestones = [
-    { days: 3,  icon: "🔥", label: "3 jours" },
-    { days: 7,  icon: "⚡", label: "1 semaine" },
-    { days: 14, icon: "💎", label: "2 semaines" },
-    { days: 30, icon: "🏆", label: "1 mois" },
+    { days: 3,  label: "3 jours" },
+    { days: 7,  label: "1 semaine" },
+    { days: 14, label: "2 semaines" },
+    { days: 30, label: "1 mois" },
   ];
 
   return (
     <div className="card p-5">
-      <p className="text-xs text-slate-500 uppercase font-semibold mb-4">🔥 Streak de régularité</p>
+      <p className="text-sm text-slate-500 font-semibold mb-4">Série de jours</p>
 
       {/* Compteurs principaux */}
       <div className="flex gap-4 mb-5">
-        <div className="flex-1 rounded-xl bg-orange-500/10 border border-orange-500/20 p-3 text-center">
-          <p className="text-3xl font-bold text-orange-400">{current}</p>
+        <div className="flex-1 rounded-xl bg-accent/10 border border-accent/20 p-3 text-center">
+          <p className="text-3xl font-bold text-accent-light">{current}</p>
           <p className="text-xs text-slate-400 mt-0.5">jour{current !== 1 ? "s" : ""} actuel</p>
         </div>
         <div className="flex-1 rounded-xl bg-ink-800 border border-ink-700 p-3 text-center">
@@ -62,9 +62,9 @@ export default function StreakWidget({ activityDates = [], streakRecord = 0 }) {
             title={dateStr}
             className={`aspect-square rounded-sm transition-colors ${
               active
-                ? "bg-orange-500"
+                ? "bg-accent"
                 : isToday
-                ? "bg-ink-700 ring-1 ring-orange-500/50"
+                ? "bg-ink-700 ring-1 ring-accent/50"
                 : "bg-ink-800"
             }`}
           />
@@ -78,14 +78,13 @@ export default function StreakWidget({ activityDates = [], streakRecord = 0 }) {
           return (
             <div
               key={m.days}
-              title={unlocked ? `Débloqué ! ${m.label} de streak` : `${m.days - current} jour${m.days - current !== 1 ? "s" : ""} restants`}
+              title={unlocked ? `Débloqué ! ${m.label} de série` : `${m.days - current} jour${m.days - current !== 1 ? "s" : ""} restants`}
               className={`flex items-center gap-1 px-2.5 py-1 rounded-full border text-xs font-medium transition-colors ${
                 unlocked
-                  ? "border-orange-500/40 bg-orange-500/10 text-orange-300"
+                  ? "border-accent/40 bg-accent/10 text-accent-light"
                   : "border-ink-700 text-slate-600"
               }`}
             >
-              <span>{m.icon}</span>
               <span>{m.label}</span>
             </div>
           );
@@ -94,7 +93,7 @@ export default function StreakWidget({ activityDates = [], streakRecord = 0 }) {
 
       {current === 0 && (
         <p className="text-xs text-slate-500 mt-3 text-center">
-          Complete une leçon aujourd'hui pour démarrer ton streak ! 🚀
+          Complete une leçon aujourd'hui pour démarrer ta série.
         </p>
       )}
     </div>

@@ -23,7 +23,7 @@ const v: Vecteur = { x: 1, y: 2 };
 const p: Point = v;        // accepté : même forme, donc compatible
 ```
 
-Aucune déclaration de parenté n'est nécessaire. Un objet est acceptable partout où sa forme suffit — c'est du « typage canard » vérifié à la compilation, et c'est ce qui rend TypeScript utilisable sur du JavaScript existant sans tout réécrire.
+Aucune déclaration de parenté n'est nécessaire. Un objet est acceptable partout où sa forme suffit : c'est du « typage canard » vérifié à la compilation, et c'est ce qui rend TypeScript utilisable sur du JavaScript existant sans tout réécrire.
 
 Le corollaire : **un objet avec des propriétés en trop reste compatible.** Sauf dans un cas, qui déroute tout le monde la première fois :
 
@@ -36,7 +36,7 @@ dessiner({ x: 1, y: 2, couleur: "rouge" });    // ERREUR
 // Object literal may only specify known properties
 ```
 
-La seconde ligne est un **littéral frais** : TypeScript applique alors une vérification supplémentaire des propriétés excédentaires, parce qu'un littéral écrit sur place avec une propriété inconnue est presque toujours une faute de frappe. Passé par une variable, l'objet n'est plus frais et la règle structurelle reprend. Ce n'est pas une incohérence, c'est une heuristique — et la connaître évite une demi-heure de perplexité.
+La seconde ligne est un **littéral frais** : TypeScript applique alors une vérification supplémentaire des propriétés excédentaires, parce qu'un littéral écrit sur place avec une propriété inconnue est presque toujours une faute de frappe. Passé par une variable, l'objet n'est plus frais et la règle structurelle reprend. Ce n'est pas une incohérence, c'est une heuristique, et la connaître évite une demi-heure de perplexité.
 
 ## L'inférence, et l'élargissement
 
@@ -105,7 +105,7 @@ const premier = lecons[0];
 premier.titre;        // avec l'option : 'premier' is possibly 'undefined'
 ```
 
-C'est l'option qui révèle le plus de vrais bugs, et elle est pénible les premiers jours. Elle n'est pas dans `strict` parce qu'elle casserait trop de code existant — ce qui en dit long. Active-la sur un projet neuf.
+C'est l'option qui révèle le plus de vrais bugs, et elle est pénible les premiers jours. Elle n'est pas dans `strict` parce qu'elle casserait trop de code existant, ce qui en dit long. Active-la sur un projet neuf.
 
 ## Le rétrécissement de type
 
@@ -113,7 +113,7 @@ Une valeur de type `string | number` ne peut rien faire d'utile tant qu'on ne sa
 
 ```typescript
 function formater(v: string | number | null): string {
-  if (v === null) return "—";          // ici v : string | number
+  if (v === null) return "-";          // ici v : string | number
   if (typeof v === "number") return v.toFixed(2);   // ici v : number
   return v.trim();                     // ici v : string
 }
@@ -124,7 +124,7 @@ Les mécanismes de rétrécissement, du plus simple au plus puissant :
 | Mécanisme | Exemple |
 | --- | --- |
 | `typeof` | `typeof v === "string"` |
-| Véracité | `if (v)` — attention, élimine aussi `0` et `""` |
+| Véracité | `if (v)` : attention, élimine aussi `0` et `""` |
 | Égalité | `v === null`, `v === "GET"` |
 | `in` | `if ("href" in props)` |
 | `instanceof` | `if (e instanceof TypeError)` |
@@ -139,7 +139,7 @@ function estUtilisateur(v: unknown): v is Utilisateur {
 }
 ```
 
-Le `v is Utilisateur` est une **promesse** que tu fais au compilateur : il te croit sur parole et rétrécit le type dans la branche. Si ta fonction ment, TypeScript ne le saura jamais — c'est un point où la sécurité repose sur toi.
+Le `v is Utilisateur` est une **promesse** que tu fais au compilateur : il te croit sur parole et rétrécit le type dans la branche. Si ta fonction ment, TypeScript ne le saura jamais : c'est un point où la sécurité repose sur toi.
 
 Et son cousin, la fonction d'assertion, qui lève au lieu de renvoyer un booléen :
 
@@ -194,7 +194,7 @@ C'est voulu, et c'est pratique. Mais c'est aussi la raison pour laquelle le comp
 const el = document.querySelector("#champ") as HTMLInputElement;
 ```
 
-`as` ne vérifie rien et ne convertit rien : il dit au compilateur « tais-toi, je sais ». Si le sélecteur ne trouve rien, `el` vaut `null` et la ligne suivante plante — TypeScript avait raison de douter.
+`as` ne vérifie rien et ne convertit rien : il dit au compilateur « tais-toi, je sais ». Si le sélecteur ne trouve rien, `el` vaut `null` et la ligne suivante plante : TypeScript avait raison de douter.
 
 Deux formes à reconnaître :
 
@@ -230,7 +230,7 @@ const fige: readonly number[] = [1, 2];
 fige.push(3);          // ERREUR : push n'existe pas sur un readonly
 ```
 
-`readonly` est purement une vérification de compilation : rien n'empêche une modification à l'exécution. Son intérêt est de documenter l'intention et d'attraper les mutations accidentelles — ce qui est précisément le bug courant en React.
+`readonly` est purement une vérification de compilation : rien n'empêche une modification à l'exécution. Son intérêt est de documenter l'intention et d'attraper les mutations accidentelles, ce qui est précisément le bug courant en React.
 
 Les tuples servent surtout à typer un retour multiple, comme `useState` : `[valeur, setValeur]` est un tuple, pas un tableau, sinon chaque élément aurait le type de l'union des deux.
 
@@ -241,7 +241,7 @@ enum Niveau { Debutant, Intermediaire, Avance }      // à éviter
 type Niveau = "debutant" | "intermediaire" | "avance";   // préférable
 ```
 
-L'union de littéraux gagne sur trois points. Elle **disparaît à la compilation**, là où un `enum` génère un objet JavaScript réel — ce qui contredit le principe « les types n'existent pas à l'exécution » et perturbe les outils de suppression du code mort. Elle se compare directement aux chaînes venues d'une API, sans conversion. Et elle s'écrit sans rien importer.
+L'union de littéraux gagne sur trois points. Elle **disparaît à la compilation**, là où un `enum` génère un objet JavaScript réel, ce qui contredit le principe « les types n'existent pas à l'exécution » et perturbe les outils de suppression du code mort. Elle se compare directement aux chaînes venues d'une API, sans conversion. Et elle s'écrit sans rien importer.
 
 L'`enum` numérique a en plus un défaut franc : `Niveau.Debutant` vaut `0`, donc il est faux dans un test de véracité, et `Niveau[0]` renvoie `"Debutant"` par un mécanisme d'indexation inverse qui surprend.
 
@@ -277,4 +277,4 @@ Et dans l'éditeur, deux raccourcis valent une heure de lecture : survoler une v
 4. Active `noUncheckedIndexedAccess` sur un projet existant et compte les erreurs. Regarde si chacune est un vrai bug possible.
 5. Remplace un `as` par `satisfies` sur un objet de configuration et compare l'autocomplétion obtenue.
 
-**Ressources** : le manuel officiel, court et bien écrit — https://www.typescriptlang.org/docs/handbook/intro.html · le bac à sable pour tester une idée sans projet — https://www.typescriptlang.org/play
+**Ressources** : le manuel officiel, court et bien écrit : https://www.typescriptlang.org/docs/handbook/intro.html · le bac à sable pour tester une idée sans projet : https://www.typescriptlang.org/play

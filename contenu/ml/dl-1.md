@@ -4,7 +4,7 @@ Un neurone calcule une somme pondérée puis applique une **fonction d'activatio
 sortie = activation(w·x + b)
 ```
 
-Tout le reste de cette leçon porte sur trois décisions qui déterminent si un réseau s'entraîne — **l'activation, l'initialisation, la forme** — et dont deux sont presque toujours traitées comme des détails de style. Elles ne le sont pas, et chacune se mesure.
+Tout le reste de cette leçon porte sur trois décisions qui déterminent si un réseau s'entraîne (**l'activation, l'initialisation, la forme**) et dont deux sont presque toujours traitées comme des détails de style. Elles ne le sont pas, et chacune se mesure.
 
 ## L'activation ne se choisit pas par habitude : c'est sa dérivée qui décide
 
@@ -47,7 +47,7 @@ Mesuré sur un réseau 2-128-128-1, SGD, 800 pas, part des neurones jamais activ
 | 2,0 | 8,6 % | **39,8 %** | 99,2 % |
 | 5,0 | 15,6 % | **68,8 %** | 98,9 % |
 
-**Lis la dernière ligne dans les deux sens.** Deux tiers de la deuxième couche sont définitivement éteints — et l'accuracy ne bouge pas. Sur ce problème, les neurones survivants suffisaient, donc **aucun score ne signale la perte**. Ce qui a disparu, c'est la capacité : on a payé 128 neurones, on en fait tourner 40.
+**Lis la dernière ligne dans les deux sens.** Deux tiers de la deuxième couche sont définitivement éteints, et l'accuracy ne bouge pas. Sur ce problème, les neurones survivants suffisaient, donc **aucun score ne signale la perte**. Ce qui a disparu, c'est la capacité : on a payé 128 neurones, on en fait tourner 40.
 
 Je n'ai pas réussi à construire une cible où cette perte dégrade visiblement le résultat, donc je m'en tiens à ce qui est mesuré : **la mort de ReLU est une fuite de capacité silencieuse, pas une panne**. Elle devient un problème quand le problème, lui, a besoin de toute la capacité.
 
@@ -59,7 +59,7 @@ with torch.no_grad():
     print("morts :", (a.max(dim=0).values == 0).float().mean().item())
 ```
 
-## À zéro, un réseau n'apprend rien — et le vrai coupable est la symétrie
+## À zéro, un réseau n'apprend rien : et le vrai coupable est la symétrie
 
 L'initialisation est le paramètre qu'on ne règle jamais, parce que PyTorch en met un par défaut. Mesuré sur deux classes en croissants entrelacés, 1 000 points, réseau 2-32-32-1 avec ReLU, Adam, 1 500 pas :
 
@@ -71,7 +71,7 @@ L'initialisation est le paramètre qu'on ne règle jamais, parce que PyTorch en 
 
 La dernière colonne est l'explication, et c'est elle qu'il faut retenir : elle mesure **l'écart-type entre les neurones d'une même couche**. À zéro comme à 0,5, il vaut exactement zéro **après 1 500 pas d'entraînement**.
 
-**Le mécanisme** : si deux neurones d'une couche partent avec les mêmes poids, ils calculent la même chose, reçoivent donc le même gradient, et sont mis à jour de la même façon. Ils restent identiques pour toujours. Une couche de 32 neurones initialisée uniformément **n'a qu'un seul neurone effectif**, répété 32 fois — et aucun entraînement ne brisera cette symétrie, parce que rien ne distingue les neurones les uns des autres.
+**Le mécanisme** : si deux neurones d'une couche partent avec les mêmes poids, ils calculent la même chose, reçoivent donc le même gradient, et sont mis à jour de la même façon. Ils restent identiques pour toujours. Une couche de 32 neurones initialisée uniformément **n'a qu'un seul neurone effectif**, répété 32 fois, et aucun entraînement ne brisera cette symétrie, parce que rien ne distingue les neurones les uns des autres.
 
 `0,6931` n'est pas un nombre quelconque : c'est `ln 2`, la perte d'un modèle qui répond 0,5 à tout. Et 86,8 % avec des poids à 0,5 est le piège : un score qui a l'air de marcher, produit par un réseau dont 31 neurones sur 32 sont décoratifs à chaque couche.
 
@@ -90,7 +90,7 @@ Reste à choisir l'amplitude du tirage, et elle se mesure. Variance des activati
 
 Les deux premières lignes sont les deux façons de se tromper, et elles sont symétriques : **trop grand, les activations explosent de seize ordres de grandeur en huit couches ; trop petit, elles s'écrasent d'autant.** Dans les deux cas le réseau est inutilisable avant même le premier pas d'optimisation.
 
-**Xavier perd la moitié de la variance à chaque couche** — 0,34 puis 0,16 puis 0,040. Ce n'est pas un défaut : Xavier a été dérivé pour des activations symétriques comme tanh, où la sortie moyenne est nulle. ReLU, elle, met la moitié des valeurs à zéro, donc divise la variance par deux à chaque passage. **He corrige exactement ce facteur 2** (`Var = 2/n` au lieu de `1/n`), et la mesure le confirme : la variance reste autour de 0,5 à 0,7 sur les huit couches.
+**Xavier perd la moitié de la variance à chaque couche** : 0,34 puis 0,16 puis 0,040. Ce n'est pas un défaut : Xavier a été dérivé pour des activations symétriques comme tanh, où la sortie moyenne est nulle. ReLU, elle, met la moitié des valeurs à zéro, donc divise la variance par deux à chaque passage. **He corrige exactement ce facteur 2** (`Var = 2/n` au lieu de `1/n`), et la mesure le confirme : la variance reste autour de 0,5 à 0,7 sur les huit couches.
 
 ```python
 nn.init.kaiming_normal_(couche.weight, nonlinearity="relu")   # pour ReLU
@@ -101,18 +101,18 @@ nn.init.xavier_normal_(couche.weight)                          # pour tanh, sigm
 
 | tanh, 8 couches | c1 | c2 | c4 | c6 | c8 |
 |---|---|---|---|---|---|
-| `N(0 ; 1)` — variance | 0,95 | 0,95 | 0,95 | 0,95 | 0,95 |
-| `N(0 ; 1)` — part de `\|a\| > 0,99` | **87 %** | 87 % | 87 % | 87 % | 87 % |
-| Xavier — variance | 0,39 | 0,24 | 0,13 | 0,07 | 0,07 |
-| Xavier — part de `\|a\| > 0,99` | 1 % | 0 % | 0 % | 0 % | 0 % |
+| `N(0 ; 1)` : variance | 0,95 | 0,95 | 0,95 | 0,95 | 0,95 |
+| `N(0 ; 1)` : part de `\|a\| > 0,99` | **87 %** | 87 % | 87 % | 87 % | 87 % |
+| Xavier : variance | 0,39 | 0,24 | 0,13 | 0,07 | 0,07 |
+| Xavier : part de `\|a\| > 0,99` | 1 % | 0 % | 0 % | 0 % | 0 % |
 
-**La variance est stable parce que 87 % des activations sont saturées à ±1.** C'est le pire cas possible, déguisé en stabilité : une activation saturée a une dérivée quasi nulle, donc ne transmet rien. Une seule statistique ne suffit pas à juger une initialisation — **il faut regarder la variance et la saturation ensemble.**
+**La variance est stable parce que 87 % des activations sont saturées à ±1.** C'est le pire cas possible, déguisé en stabilité : une activation saturée a une dérivée quasi nulle, donc ne transmet rien. Une seule statistique ne suffit pas à juger une initialisation : **il faut regarder la variance et la saturation ensemble.**
 
 ## Le théorème d'approximation universelle est vrai, et il ne sert à rien
 
 **Théorème d'approximation universelle** : un réseau à une seule couche cachée suffisamment large peut approximer n'importe quelle fonction continue sur un compact, à la précision qu'on veut.
 
-Ce qu'on en déduit d'habitude — « donc une couche suffit » — est faux, et pour trois raisons.
+Ce qu'on en déduit d'habitude, « donc une couche suffit », est faux, et pour trois raisons.
 
 **Le théorème est non constructif.** Il affirme qu'il *existe* un jeu de poids qui approxime la fonction. Il ne dit pas comment le trouver, et la descente de gradient n'est pas garantie d'y arriver.
 
@@ -120,11 +120,11 @@ Ce qu'on en déduit d'habitude — « donc une couche suffit » — est faux, et
 
 **Il ne parle pas d'apprentissage.** Approximer une fonction qu'on connaît et l'apprendre depuis un échantillon fini sont deux problèmes différents ; le théorème ne traite que le premier.
 
-C'est un résultat d'existence, utile pour savoir qu'on ne se heurte pas à une impossibilité théorique — et sans aucune portée sur le choix d'architecture.
+C'est un résultat d'existence, utile pour savoir qu'on ne se heurte pas à une impossibilité théorique, et sans aucune portée sur le choix d'architecture.
 
 ## Profondeur contre largeur, à budget de paramètres égal
 
-L'affirmation « la profondeur est plus efficace que la largeur » se vérifie, à condition de comparer à **budget de paramètres constant** — sinon on mesure seulement que les gros modèles font mieux.
+L'affirmation « la profondeur est plus efficace que la largeur » se vérifie, à condition de comparer à **budget de paramètres constant** : sinon on mesure seulement que les gros modèles font mieux.
 
 Cible : une fonction en dents de scie à 4 dents sur [0,1], Adam, 6 000 pas, quatre architectures d'environ 2 300 paramètres chacune :
 
@@ -137,7 +137,7 @@ Cible : une fonction en dents de scie à 4 dents sur [0,1], Adam, 6 000 pas, qua
 
 **Trois couches étroites font trente-deux fois mieux qu'une seule large, à budget identique.** La raison est géométrique : chaque couche ReLU plie l'espace d'entrée, et les plis se **composent** d'une couche à l'autre. Une couche unique doit construire chaque dent avec ses propres neurones ; trois couches construisent un motif et le répliquent.
 
-**Et la limite, honnêtement.** Avec la même cible portée à 32 dents et le même budget, **les quatre architectures échouent pareillement** (MSE entre 5,9·10⁻² et 6,9·10⁻²). L'avantage de la profondeur est réel mais il ne remplace pas la capacité : à budget fixé, il existe une complexité de cible au-delà de laquelle aucune forme ne sauve le réseau. Et on le voit, ici encore, en comparant à une référence — la variance de la cible — plutôt qu'en lisant une perte dans le vide.
+**Et la limite, honnêtement.** Avec la même cible portée à 32 dents et le même budget, **les quatre architectures échouent pareillement** (MSE entre 5,9·10⁻² et 6,9·10⁻²). L'avantage de la profondeur est réel mais il ne remplace pas la capacité : à budget fixé, il existe une complexité de cible au-delà de laquelle aucune forme ne sauve le réseau. Et on le voit, ici encore, en comparant à une référence (la variance de la cible) plutôt qu'en lisant une perte dans le vide.
 
 ## Au clavier
 
@@ -169,6 +169,6 @@ with torch.no_grad():
 
 Trois réflexes :
 
-1. **ReLU ou GELU dans les couches cachées, jamais sigmoïde.** La dérivée de la sigmoïde plafonne à 0,25, donc douze couches divisent le gradient par sept millions entre la dernière et la première — mesuré.
+1. **ReLU ou GELU dans les couches cachées, jamais sigmoïde.** La dérivée de la sigmoïde plafonne à 0,25, donc douze couches divisent le gradient par sept millions entre la dernière et la première : mesuré.
 2. **He pour ReLU, Xavier pour tanh, et jamais une initialisation constante.** Des neurones identiques au départ restent identiques pour toujours : une couche de 32 neurones initialisée uniformément n'en a qu'un seul d'effectif, et le score peut rester trompeusement correct.
 3. **Imprime la variance des activations et la part de neurones morts avant d'entraîner.** Une variance qui explose ou s'écrase d'un facteur 10¹⁶ en huit couches se voit en deux lignes, et une variance stable peut cacher 87 % d'activations saturées.

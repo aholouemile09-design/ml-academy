@@ -43,7 +43,7 @@ C'est la distinction qui coûte le plus de temps, parce que le symptôme est tro
 | **Construction** | Tout `NEXT_PUBLIC_*`, toute valeur lue dans un composant rendu au build | Il faut **reconstruire**. Modifier le tableau de bord ne suffit pas |
 | **Exécution** | Les secrets lus côté serveur dans une route ou un composant serveur | Prise en compte au prochain démarrage |
 
-Une variable `NEXT_PUBLIC_` est **inscrite littéralement** dans le JavaScript envoyé au navigateur, au moment de la construction. La changer dans l'interface de la plateforme et recharger la page ne produit rien tant qu'un nouveau déploiement n'a pas eu lieu — et on cherche longtemps pourquoi.
+Une variable `NEXT_PUBLIC_` est **inscrite littéralement** dans le JavaScript envoyé au navigateur, au moment de la construction. La changer dans l'interface de la plateforme et recharger la page ne produit rien tant qu'un nouveau déploiement n'a pas eu lieu, et on cherche longtemps pourquoi.
 
 Et le préfixe n'est pas une autorisation : il est une **exposition**. Une clé d'API secrète préfixée ainsi est lisible par n'importe qui dans les outils de développement. Réserve-le à ce qui est publiable : l'URL de ton API, un identifiant de mesure d'audience.
 
@@ -51,7 +51,7 @@ Trois règles pour le reste :
 
 **Les secrets vivent dans la plateforme, jamais dans le dépôt.** Le `.env` est dans `.gitignore`, point.
 
-**Le `.env.example` se versionne.** Il liste les clés attendues, sans les valeurs. C'est la documentation qui permet à quelqu'un — ou à toi dans six mois — de faire tourner le projet.
+**Le `.env.example` se versionne.** Il liste les clés attendues, sans les valeurs. C'est la documentation qui permet à quelqu'un, ou à toi dans six mois, de faire tourner le projet.
 
 **Préversion et production ont des secrets différents.** Si la préversion partage la base de production, un script de peuplement ou une migration destructrice lancés pour essayer effacent les vraies données. C'est l'erreur qu'on n'apprend qu'une fois.
 
@@ -102,7 +102,7 @@ Quatre détails font la différence entre une chaîne utile et un badge décorat
 
 **Un test rouge doit bloquer la mise en ligne.** Une chaîne qui signale sans empêcher ne sert qu'à produire des notifications qu'on apprend à ignorer.
 
-Côté branches : une préversion par branche et par demande de fusion, la production sur `main`, et `main` protégée — pas de poussée directe, la chaîne doit être verte avant fusion. C'est trois clics dans les réglages du dépôt, et c'est ce qui empêche le déploiement accidentel du vendredi soir.
+Côté branches : une préversion par branche et par demande de fusion, la production sur `main`, et `main` protégée, pas de poussée directe, la chaîne doit être verte avant fusion. C'est trois clics dans les réglages du dépôt, et c'est ce qui empêche le déploiement accidentel du vendredi soir.
 
 ## Pourquoi ça casse sur la plateforme et pas chez toi
 
@@ -118,7 +118,7 @@ git ls-files | grep -i bouton
 
 **Une version de Node différente.** Fixe-la dans `.nvmrc` et dans le champ `engines` du manifeste.
 
-**Un fichier ignoré par Git.** Il existe chez toi, il n'existe nulle part ailleurs. Le `.gitignore` est parfois trop large — un dossier `lib/` ignoré pour de mauvaises raisons.
+**Un fichier ignoré par Git.** Il existe chez toi, il n'existe nulle part ailleurs. Le `.gitignore` est parfois trop large : un dossier `lib/` ignoré pour de mauvaises raisons.
 
 **Une variable absente au moment de la construction**, pour un code qui la lit à ce moment-là.
 
@@ -132,7 +132,7 @@ npm run build
 
 Le clone neuf supprime en une commande les fichiers ignorés, les dépendances installées à la main, les `.env` locaux et les caches. Si ça passe là, ça passera sur la plateforme.
 
-Quand le build réussit mais que l'application renvoie 500, les causes changent : une variable d'**exécution** absente, une base inaccessible depuis la plateforme — liste d'adresses autorisées, exigence de TLS —, des migrations non appliquées, ou un port codé en dur au lieu de `process.env.PORT`.
+Quand le build réussit mais que l'application renvoie 500, les causes changent : une variable d'**exécution** absente, une base inaccessible depuis la plateforme (liste d'adresses autorisées, exigence de TLS), des migrations non appliquées, ou un port codé en dur au lieu de `process.env.PORT`.
 
 ## Les migrations dans le déploiement
 
@@ -149,7 +149,7 @@ Une migration n'est pas du code : elle ne se défait pas en revenant à la versi
 
 `prisma migrate deploy` applique les migrations existantes sans en créer et sans rien demander. `migrate dev` et `migrate reset` n'ont rien à faire en production.
 
-**Un retour arrière ne défait pas une migration.** Si la version N+1 a supprimé une colonne, revenir à la version N remet un code qui lit une colonne absente. D'où deux principes : les migrations destructrices se font en deux déploiements — ajouter, migrer les données, puis seulement supprimer — et la réparation en production se fait le plus souvent **en avant**, par un correctif, pas par un retour en arrière.
+**Un retour arrière ne défait pas une migration.** Si la version N+1 a supprimé une colonne, revenir à la version N remet un code qui lit une colonne absente. D'où deux principes : les migrations destructrices se font en deux déploiements (ajouter, migrer les données, puis seulement supprimer) et la réparation en production se fait le plus souvent **en avant**, par un correctif, pas par un retour en arrière.
 
 Et avant toute migration sur des données réelles : une sauvegarde dont on a **vérifié la restauration**. Une sauvegarde jamais restaurée n'est pas une sauvegarde, c'est une hypothèse.
 
@@ -162,11 +162,11 @@ Et avant toute migration sur des données réelles : une sauvegarde dont on a **
 | `CNAME` | Pointe un nom vers un autre nom. Pour `www` et les sous-domaines |
 | `TXT` | Vérification de propriété, SPF, DKIM |
 
-Le domaine racine ne peut pas porter de `CNAME` — contrainte du protocole. Les hébergeurs contournent avec un enregistrement spécial, ou en demandant un `A` vers une adresse fixe.
+Le domaine racine ne peut pas porter de `CNAME` : contrainte du protocole. Les hébergeurs contournent avec un enregistrement spécial, ou en demandant un `A` vers une adresse fixe.
 
 La propagation DNS prend de quelques minutes à quelques heures selon la durée de vie configurée. Avant une migration de domaine, abaisser cette durée à 300 secondes quelques jours à l'avance permet de basculer vite.
 
-Les certificats TLS sont automatiques chez Vercel, Railway et leurs équivalents. Sur une machine à toi, Let's Encrypt et un renouvellement automatique — qu'il faut tester, car un certificat expiré rend le site inaccessible, pas seulement moins sûr.
+Les certificats TLS sont automatiques chez Vercel, Railway et leurs équivalents. Sur une machine à toi, Let's Encrypt et un renouvellement automatique, qu'il faut tester, car un certificat expiré rend le site inaccessible, pas seulement moins sûr.
 
 Et une fois HTTPS en place, `Strict-Transport-Security` indique au navigateur de ne plus jamais tenter le HTTP. À activer après avoir vérifié que tout fonctionne : l'en-tête est mémorisé par le navigateur pour la durée annoncée, et il est difficile à annuler.
 
@@ -195,4 +195,4 @@ La première ligne mérite une vérification automatique : un outil d'analyse de
 4. Renomme un fichier en changeant seulement la casse, commite, et regarde ce que `git ls-files` enregistre réellement.
 5. Écris la chaîne d'intégration, casse volontairement un test, et vérifie que le déploiement est bloqué.
 
-**Ressources** : les douze facteurs, court et toujours juste — https://12factor.net/fr · la documentation Vercel sur les variables d'environnement — https://vercel.com/docs/environment-variables
+**Ressources** : les douze facteurs, court et toujours juste : https://12factor.net/fr · la documentation Vercel sur les variables d'environnement : https://vercel.com/docs/environment-variables

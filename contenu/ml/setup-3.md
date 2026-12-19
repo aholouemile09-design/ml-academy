@@ -55,7 +55,7 @@ python -m pip list
 python -m pip show pandas
 ```
 
-La commande `pip` est un exécutable à part, et rien ne garantit qu'elle appartienne au Python que tu crois. Sur une machine avec plusieurs versions installées, `pip install` peut parfaitement déposer le paquet dans un interpréteur, pendant que `python` en lance un autre — d'où le `ModuleNotFoundError` juste après une installation réussie.
+La commande `pip` est un exécutable à part, et rien ne garantit qu'elle appartienne au Python que tu crois. Sur une machine avec plusieurs versions installées, `pip install` peut parfaitement déposer le paquet dans un interpréteur, pendant que `python` en lance un autre, d'où le `ModuleNotFoundError` juste après une installation réussie.
 
 `python -m pip` élimine la question : il lance le pip **de l'interpréteur nommé `python`**, celui-là même qui exécutera ton code. Prends-le comme forme par défaut ; c'est trois caractères de plus et une classe entière de problèmes en moins.
 
@@ -75,7 +75,7 @@ scikit-learn==1.5.2
 pytest==8.3.3
 ```
 
-**Le fichier d'état**, produit par `pip freeze`, liste **tout** ce qui est installé, dépendances transitives comprises — souvent quarante lignes pour trois paquets demandés.
+**Le fichier d'état**, produit par `pip freeze`, liste **tout** ce qui est installé, dépendances transitives comprises, souvent quarante lignes pour trois paquets demandés.
 
 Les deux servent, à des moments différents : le fichier d'intention se lit et s'entretient, le fichier d'état garantit une reconstitution à l'identique. Pour un projet d'apprentissage, le premier suffit largement.
 
@@ -107,7 +107,7 @@ Un conseil qui évite des heures : **ne mélange pas conda et pip dans le même 
 
 ### Installer les paquets lourds
 
-`pip install torch` ou `pip install tensorflow` télécharge plusieurs gigaoctets. Ces paquets sont livrés en **wheels**, des archives déjà compilées pour ton système et ta version de Python — rien ne se compile chez toi tant qu'une wheel existe pour ta plateforme. Si tu vois une compilation démarrer, c'est qu'il n'y en a pas : ta version de Python est probablement trop récente de quelques semaines.
+`pip install torch` ou `pip install tensorflow` télécharge plusieurs gigaoctets. Ces paquets sont livrés en **wheels**, des archives déjà compilées pour ton système et ta version de Python : rien ne se compile chez toi tant qu'une wheel existe pour ta plateforme. Si tu vois une compilation démarrer, c'est qu'il n'y en a pas : ta version de Python est probablement trop récente de quelques semaines.
 
 Pour PyTorch, la commande dépend de ton matériel : la version processeur et les versions CUDA viennent d'index différents, et le site officiel génère la ligne exacte. Ne copie pas une commande `pip install torch` trouvée dans un tutoriel de 2023, elle installera la mauvaise.
 
@@ -133,7 +133,7 @@ import sys
 print(sys.executable)
 ```
 
-Ce chemin doit contenir `.venv`. S'il ne le contient pas, aucune installation faite dans ton terminal ne sera visible — et tu peux relancer `pip install` autant de fois que tu veux, cela ne changera rien.
+Ce chemin doit contenir `.venv`. S'il ne le contient pas, aucune installation faite dans ton terminal ne sera visible, et tu peux relancer `pip install` autant de fois que tu veux, cela ne changera rien.
 
 ## Structurer le projet
 
@@ -170,7 +170,7 @@ Un fichier `.env` à la racine, **ignoré par Git**, et `python-dotenv` pour le 
 
 ## Configurer l'éditeur
 
-**PyCharm** : Settings, puis Python Interpreter, Add Local Interpreter, Existing, et tu désignes `.venv/bin/python` (ou `.venv\Scripts\python.exe`). PyCharm détecte souvent le venv tout seul à l'ouverture du dossier et propose de l'utiliser — accepte.
+**PyCharm** : Settings, puis Python Interpreter, Add Local Interpreter, Existing, et tu désignes `.venv/bin/python` (ou `.venv\Scripts\python.exe`). PyCharm détecte souvent le venv tout seul à l'ouverture du dossier et propose de l'utiliser : accepte.
 
 **VS Code** : `Ctrl+Shift+P`, « Python: Select Interpreter », et choisis celui du `.venv`. L'interpréteur sélectionné s'affiche dans la barre d'état en bas, et c'est l'endroit à regarder quand un import est souligné en rouge alors que le paquet est installé.
 

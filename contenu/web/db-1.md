@@ -1,4 +1,4 @@
-Un ORM comme Prisma écrit le SQL à ta place, il ne t'en dispense pas. Les trois choses qui décident de la tenue d'une application en production — le schéma, les contraintes et les index — sont des décisions de base de données, et aucun ORM ne les prend pour toi.
+Un ORM comme Prisma écrit le SQL à ta place, il ne t'en dispense pas. Les trois choses qui décident de la tenue d'une application en production (le schéma, les contraintes et les index) sont des décisions de base de données, et aucun ORM ne les prend pour toi.
 
 ```prisma
 model Lecon {
@@ -19,7 +19,7 @@ model Lecon {
 | Un à plusieurs | Toujours du côté « plusieurs ». Une leçon porte son `moduleId` |
 | Plusieurs à plusieurs | Dans une **table de liaison** qui porte les deux clés |
 
-La table de liaison est celle qu'on bâcle. Dès qu'une relation plusieurs-à-plusieurs porte une information propre — une date, un rôle, un statut — elle n'est plus une simple jonction : c'est une entité à part entière.
+La table de liaison est celle qu'on bâcle. Dès qu'une relation plusieurs-à-plusieurs porte une information propre (une date, un rôle, un statut) elle n'est plus une simple jonction : c'est une entité à part entière.
 
 ```prisma
 model LeconTerminee {
@@ -47,9 +47,9 @@ Modéliser avec parcimonie vaut mieux que normaliser à outrance : une table par
 | Décimal exact | `numeric` | `double precision`, même problème |
 | Identifiant | `cuid`, `uuid` v7, ou un entier séquentiel | Un `uuid` v4 est aléatoire, donc mauvais pour la localité d'index |
 
-La ligne sur l'argent n'est pas théorique : un centime perdu par transaction sur un million de transactions est une anomalie comptable que personne ne sait expliquer six mois plus tard. **Un montant est un entier de centimes, et la devise est stockée à côté** — sans elle, « 1500 » ne veut rien dire.
+La ligne sur l'argent n'est pas théorique : un centime perdu par transaction sur un million de transactions est une anomalie comptable que personne ne sait expliquer six mois plus tard. **Un montant est un entier de centimes, et la devise est stockée à côté**, sans elle, « 1500 » ne veut rien dire.
 
-Et le choix de l'identifiant a un effet mesurable : un `uuid` v4 étant aléatoire, chaque insertion atterrit à un endroit différent de l'index, ce qui le fragmente. Un `cuid` ou un `uuid` v7 commence par un horodatage, donc les insertions se suivent — comme un entier séquentiel, mais sans révéler le nombre de lignes de ta table dans une URL.
+Et le choix de l'identifiant a un effet mesurable : un `uuid` v4 étant aléatoire, chaque insertion atterrit à un endroit différent de l'index, ce qui le fragmente. Un `cuid` ou un `uuid` v7 commence par un horodatage, donc les insertions se suivent, comme un entier séquentiel, mais sans révéler le nombre de lignes de ta table dans une URL.
 
 ## `NULL` n'est pas une valeur
 
@@ -60,11 +60,11 @@ SELECT * FROM utilisateur WHERE pays != 'FR';
 -- n'inclut PAS les lignes où pays est NULL
 ```
 
-« Inconnu est différent de FR » n'est pas vrai, c'est inconnu — donc la ligne est exclue. Pour les inclure : `WHERE pays IS DISTINCT FROM 'FR'`.
+« Inconnu est différent de FR » n'est pas vrai, c'est inconnu, donc la ligne est exclue. Pour les inclure : `WHERE pays IS DISTINCT FROM 'FR'`.
 
 Le piège le plus coûteux est `NOT IN` avec une sous-requête pouvant contenir un `NULL` : le résultat est **vide**, toujours, sans erreur. `NOT EXISTS` n'a pas ce défaut, et c'est la raison de le préférer systématiquement.
 
-À l'inverse, `UNIQUE` autorise plusieurs `NULL`, puisque deux inconnus ne sont pas réputés égaux. Une colonne « numéro de facture unique mais optionnel » acceptera donc autant de lignes sans numéro qu'on veut, ce qui est généralement le comportement voulu — mais il faut le savoir.
+À l'inverse, `UNIQUE` autorise plusieurs `NULL`, puisque deux inconnus ne sont pas réputés égaux. Une colonne « numéro de facture unique mais optionnel » acceptera donc autant de lignes sans numéro qu'on veut, ce qui est généralement le comportement voulu, mais il faut le savoir.
 
 ## Les contraintes sont la dernière ligne de défense
 
@@ -87,7 +87,7 @@ await prisma.leconTerminee.upsert({
 });
 ```
 
-Les quatre contraintes à poser dès la conception : `NOT NULL` sur tout ce qui est obligatoire, `UNIQUE` sur toute unicité métier, `FOREIGN KEY` sur toute référence, et `CHECK` pour les invariants simples — un montant positif, une note entre 0 et 20, une date de fin après la date de début. Une base sans contraintes finit toujours par contenir des lignes impossibles.
+Les quatre contraintes à poser dès la conception : `NOT NULL` sur tout ce qui est obligatoire, `UNIQUE` sur toute unicité métier, `FOREIGN KEY` sur toute référence, et `CHECK` pour les invariants simples (un montant positif, une note entre 0 et 20, une date de fin après la date de début). Une base sans contraintes finit toujours par contenir des lignes impossibles.
 
 ## Les index, et ce qu'ils ne font pas
 
@@ -115,7 +115,7 @@ Trois choses à regarder, et elles suffisent.
 
 **Le type de parcours.** `Seq Scan` lit toute la table : acceptable sur mille lignes, catastrophique sur un million. `Index Scan` ou `Bitmap Index Scan` indiquent que l'index sert.
 
-**L'écart entre estimé et réel.** La sortie affiche `rows=100` attendu contre `actual rows=85000`. Un écart d'un facteur dix signifie que les statistiques sont périmées — `ANALYZE` les recalcule — et que le planificateur a choisi une mauvaise stratégie sur de mauvaises informations.
+**L'écart entre estimé et réel.** La sortie affiche `rows=100` attendu contre `actual rows=85000`. Un écart d'un facteur dix signifie que les statistiques sont périmées (`ANALYZE` les recalcule) et que le planificateur a choisi une mauvaise stratégie sur de mauvaises informations.
 
 **Le nœud le plus coûteux**, pas le total. Un plan est un arbre ; le problème est presque toujours dans une seule de ses branches.
 
@@ -145,7 +145,7 @@ Chaque requête prend moins d'une milliseconde côté base. Ce qui coûte, ce so
 const lecons = await prisma.lecon.findMany({ take: 200, include: { module: true } });
 ```
 
-La forme la plus difficile à repérer n'a **aucune boucle visible** : chaque composant d'une liste charge lui-même sa donnée. Pris isolément, chacun est raisonnable. Affichés deux cents fois, ils déclenchent deux cents requêtes HTTP, chacune rouvrant une connexion — pire qu'un N+1 SQL.
+La forme la plus difficile à repérer n'a **aucune boucle visible** : chaque composant d'une liste charge lui-même sa donnée. Pris isolément, chacun est raisonnable. Affichés deux cents fois, ils déclenchent deux cents requêtes HTTP, chacune rouvrant une connexion : pire qu'un N+1 SQL.
 
 Le réflexe : **une requête à l'intérieur d'une boucle, d'un `map`, ou d'un composant rendu en liste est un N+1**, jusqu'à preuve du contraire. Et le garde-fou durable est de journaliser le nombre de requêtes par appel d'API : un seuil dépassé devient visible sans relecture.
 
@@ -160,7 +160,7 @@ await prisma.$transaction(async (tx) => {
 });
 ```
 
-Les opérations `increment` et `decrement` comptent autant que la transaction : elles sont **atomiques côté base**. La forme naïve — lire le solde, calculer, écrire — est une condition de concurrence classique :
+Les opérations `increment` et `decrement` comptent autant que la transaction : elles sont **atomiques côté base**. La forme naïve (lire le solde, calculer, écrire) est une condition de concurrence classique :
 
 ```js
 const c = await prisma.compte.findUnique({ where: { id } });
@@ -168,18 +168,18 @@ await prisma.compte.update({ where: { id }, data: { soldeCents: c.soldeCents - 5
 // Deux requêtes simultanées lisent le même solde : un seul débit est appliqué
 ```
 
-Lire, modifier, écrire est sûr seulement sous verrou ou dans une transaction au bon niveau d'isolation. Quand l'opération est exprimable en une seule instruction SQL, elle est sûre gratuitement — préfère-la.
+Lire, modifier, écrire est sûr seulement sous verrou ou dans une transaction au bon niveau d'isolation. Quand l'opération est exprimable en une seule instruction SQL, elle est sûre gratuitement : préfère-la.
 
 ## Les connexions, et le piège du serverless
 
-Une base PostgreSQL accepte un nombre limité de connexions simultanées — souvent une centaine. Un serveur classique en ouvre quelques-unes et les réutilise.
+Une base PostgreSQL accepte un nombre limité de connexions simultanées, souvent une centaine. Un serveur classique en ouvre quelques-unes et les réutilise.
 
 En environnement **serverless**, chaque instance de fonction crée son propre client, donc son propre groupe de connexions. Une montée en charge instancie cinquante fonctions, qui ouvrent cinquante groupes, et la base refuse les suivantes avec `too many connections`. Le symptôme : tout fonctionne en développement et casse au premier pic de trafic.
 
-Trois parades, cumulables : limiter le groupe par instance avec `?connection_limit=1` dans l'URL, passer par un **routeur de connexions** comme PgBouncer — c'est ce que propose Supabase sur son port dédié — et réutiliser le client entre les invocations à chaud :
+Trois parades, cumulables : limiter le groupe par instance avec `?connection_limit=1` dans l'URL, passer par un **routeur de connexions** comme PgBouncer (c'est ce que propose Supabase sur son port dédié) et réutiliser le client entre les invocations à chaud :
 
 ```js
-// lib/db.js — un seul client, même en rechargement à chaud
+// lib/db.js : un seul client, même en rechargement à chaud
 const globalForPrisma = globalThis;
 export const prisma = globalForPrisma.prisma ?? new PrismaClient();
 if (process.env.NODE_ENV !== "production") globalForPrisma.prisma = prisma;
@@ -222,7 +222,7 @@ const commande = await prisma.commande.findFirst({
 if (!commande) return reponse404();
 ```
 
-Deux points dans ces quatre lignes. **La condition de propriété est dans le `where`**, pas dans un `if` qui suit — un test après coup finit toujours par être oublié dans une route. Et la réponse est **404, pas 403** : un 403 confirme que la ressource existe, ce qui permet d'énumérer les identifiants des autres.
+Deux points dans ces quatre lignes. **La condition de propriété est dans le `where`**, pas dans un `if` qui suit : un test après coup finit toujours par être oublié dans une route. Et la réponse est **404, pas 403** : un 403 confirme que la ressource existe, ce qui permet d'énumérer les identifiants des autres.
 
 PostgreSQL sait aussi appliquer cette règle au niveau de la base, avec la sécurité au niveau des lignes. C'est le mécanisme sur lequel repose Supabase, et il a l'avantage de s'appliquer même quand une route oublie son filtre.
 
@@ -234,4 +234,4 @@ PostgreSQL sait aussi appliquer cette règle au niveau de la base, avec la sécu
 4. Écris `WHERE pays != 'FR'` sur une table contenant des `NULL` et compte les lignes manquantes.
 5. Écris un débit en lisant puis écrivant, lance deux appels simultanés, et vérifie le solde. Recommence avec `decrement`.
 
-**Ressources** : la documentation Prisma — https://www.prisma.io/docs · « Use the Index, Luke », le meilleur texte sur les index — https://use-the-index-luke.com
+**Ressources** : la documentation Prisma : https://www.prisma.io/docs · « Use the Index, Luke », le meilleur texte sur les index : https://use-the-index-luke.com

@@ -1,6 +1,6 @@
 Une partie prenante mal gérée fait échouer un projet techniquement réussi. La grille pouvoir/intérêt et ses quatre quadrants sont construits dans l'exercice d'application de cette leçon, et le cas situationnel travaille la résistance passive d'une personne influente.
 
-Cette page traite le reste de la démarche : comment on **identifie** sans oublier personne, les autres grilles de classement, la matrice d'engagement — l'outil le plus testé du sujet —, et la question de l'influence quand on n'a pas d'autorité.
+Cette page traite le reste de la démarche : comment on **identifie** sans oublier personne, les autres grilles de classement, la matrice d'engagement (l'outil le plus testé du sujet), et la question de l'influence quand on n'a pas d'autorité.
 
 ## Identifier : l'erreur se commet ici
 
@@ -14,7 +14,7 @@ L'identification se fait tôt, largement, et de façon répétée. Quatre techni
 
 **Consulter les actifs organisationnels.** Le registre des parties prenantes d'un projet similaire, les leçons apprises.
 
-**Parcourir systématiquement les catégories.** Interne et externe. Décideurs, utilisateurs, exécutants. Et les catégories qu'on néglige : les **régulateurs**, les équipes **support et exploitation** qui vivront avec le livrable, les **syndicats** et représentants du personnel, les **clients finaux** qui ne sont pas le client contractuel, et les **opposants** — ceux dont le projet dégrade la situation.
+**Parcourir systématiquement les catégories.** Interne et externe. Décideurs, utilisateurs, exécutants. Et les catégories qu'on néglige : les **régulateurs**, les équipes **support et exploitation** qui vivront avec le livrable, les **syndicats** et représentants du personnel, les **clients finaux** qui ne sont pas le client contractuel, et les **opposants**, ceux dont le projet dégrade la situation.
 
 Les deux oublis les plus coûteux sont les mêmes partout : **ceux qui exploiteront le résultat**, découverts à la mise en production avec des exigences qu'il est trop tard pour satisfaire ; et **ceux qui perdent quelque chose**, dont la résistance apparaît quand le projet est trop avancé pour les intégrer.
 
@@ -49,7 +49,7 @@ Le **modèle de saillance** mérite l'attention parce qu'il introduit deux crit�
 
 **L'urgence** : la demande exige-t-elle une réponse immédiate ?
 
-Une partie prenante qui réunit les trois — pouvoir, légitimité, urgence — doit être traitée en premier, sans discussion. Une qui n'en a qu'un seul peut attendre. C'est l'outil de priorisation quand plusieurs sollicitations arrivent ensemble, situation ordinaire sur un projet.
+Une partie prenante qui réunit les trois (pouvoir, légitimité, urgence) doit être traitée en premier, sans discussion. Une qui n'en a qu'un seul peut attendre. C'est l'outil de priorisation quand plusieurs sollicitations arrivent ensemble, situation ordinaire sur un projet.
 
 ## La matrice d'engagement : l'outil le plus testé
 
@@ -79,7 +79,7 @@ Trois enseignements que cette présentation rend visibles.
 
 **Le niveau souhaité n'est pas « leader » pour tout le monde.** Essayer de transformer chaque partie prenante en sponsor enthousiaste est une perte d'énergie. Pour beaucoup, « neutre » ou « informé » suffit parfaitement, et c'est une décision explicite à prendre.
 
-**Un résistant n'est pas un ennemi.** Le passage du niveau résistant au niveau neutre est souvent plus facile et plus rentable que le passage de neutre à soutien, parce qu'un résistant a une raison — et qu'une raison se traite.
+**Un résistant n'est pas un ennemi.** Le passage du niveau résistant au niveau neutre est souvent plus facile et plus rentable que le passage de neutre à soutien, parce qu'un résistant a une raison, et qu'une raison se traite.
 
 ## Traiter une résistance
 
@@ -95,7 +95,7 @@ La résistance a presque toujours une cause rationnelle du point de vue de celui
 
 D'où l'ordre d'action : **comprendre la cause avant de convaincre.** Un argumentaire adressé à quelqu'un dont le problème est de ne pas avoir été consulté aggrave la situation.
 
-Et la forme la plus difficile est la **résistance passive** : accepter en public, bloquer en pratique. Elle ne s'affronte pas de front, parce qu'il n'y a officiellement aucun désaccord. Ce qui fonctionne : rendre les engagements explicites et datés, faire décider en présence de témoins, et chercher l'intérêt que la personne protège sans le dire — ce qui est le sujet du cas situationnel de cette leçon.
+Et la forme la plus difficile est la **résistance passive** : accepter en public, bloquer en pratique. Elle ne s'affronte pas de front, parce qu'il n'y a officiellement aucun désaccord. Ce qui fonctionne : rendre les engagements explicites et datés, faire décider en présence de témoins, et chercher l'intérêt que la personne protège sans le dire, ce qui est le sujet du cas situationnel de cette leçon.
 
 ## Communiquer : pourquoi ça prend tout le temps
 
@@ -111,9 +111,9 @@ n (n - 1) / 2
 20 personnes  -> 190 canaux
 ```
 
-La croissance est quadratique. Doubler la taille d'un groupe quadruple à peu près le nombre de relations à entretenir — et c'est la raison pour laquelle ajouter des personnes à un projet en retard le retarde davantage, et pourquoi le référentiel recommande des équipes réduites.
+La croissance est quadratique. Doubler la taille d'un groupe quadruple à peu près le nombre de relations à entretenir, et c'est la raison pour laquelle ajouter des personnes à un projet en retard le retarde davantage, et pourquoi le référentiel recommande des équipes réduites.
 
-Deux conséquences pratiques. **La communication doit être planifiée**, pas improvisée : qui reçoit quoi, par quel canal, à quelle fréquence, à quel niveau de détail. Et **au-delà d'une certaine taille, on structure** : des représentants, des points de synchronisation entre sous-groupes, des canaux dédiés — sinon la charge de coordination absorbe la capacité de production.
+Deux conséquences pratiques. **La communication doit être planifiée**, pas improvisée : qui reçoit quoi, par quel canal, à quelle fréquence, à quel niveau de détail. Et **au-delà d'une certaine taille, on structure** : des représentants, des points de synchronisation entre sous-groupes, des canaux dédiés, sinon la charge de coordination absorbe la capacité de production.
 
 ## Influencer sans autorité
 
@@ -137,4 +137,4 @@ C'est la compétence centrale du rôle, et elle se décompose.
 4. Calcule le nombre de canaux dans ton projet. Compare avec le temps que tu passes réellement à communiquer.
 5. Liste trois personnes dont tu as besoin et sur qui tu n'as aucune autorité. Pour chacune, note lequel des cinq leviers d'influence tu utilises.
 
-**Ressource** : David McLachlan, parties prenantes — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : David McLachlan, parties prenantes : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

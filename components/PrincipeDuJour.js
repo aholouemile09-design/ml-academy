@@ -42,8 +42,8 @@ export default function PrincipeDuJour({ compact = false }) {
     <div className="card p-6">
       <div className="flex items-start justify-between gap-4 mb-3 flex-wrap">
         <div className="flex items-center gap-2">
-          <span className={`text-xs font-bold uppercase tracking-wider ${cat.couleur}`}>
-            Principe du jour · {cat.label}
+          <span className={`text-sm font-bold ${cat.couleur}`}>
+            Principe du jour : {cat.label}
           </span>
         </div>
         <button
@@ -63,7 +63,7 @@ export default function PrincipeDuJour({ compact = false }) {
             onClick={() => setOuvert((v) => !v)}
             className="mt-4 text-xs px-3 py-1.5 rounded-lg border border-ink-700 text-slate-400 hover:border-accent/50 hover:text-slate-200 transition-colors"
           >
-            {ouvert ? "Replier" : "Pourquoi ça compte →"}
+            {ouvert ? "Replier" : "Pourquoi ça compte"}
           </button>
 
           {ouvert && (
@@ -80,7 +80,7 @@ export default function PrincipeDuJour({ compact = false }) {
           href="/principes"
           className="text-xs text-accent-light hover:underline underline-offset-4"
         >
-          Lire les {PRINCIPES.length} principes →
+          Lire les {PRINCIPES.length} principes
         </Link>
         {principe.source && (
           <span className="text-xs text-slate-600">rencontré dans « {principe.source} »</span>

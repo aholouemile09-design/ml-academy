@@ -13,9 +13,9 @@ bonnes reponses attendues =
   + 0,26 x 170 x taux Business
 ```
 
-Le résultat se compare au seuil estimé — autour de 70 % des 170 questions notées, soit environ 119 bonnes réponses. Ce n'est pas un seuil officiel, et la marge compte : viser 119 pile revient à parier sur le calibrage de sa banque.
+Le résultat se compare au seuil estimé : autour de 70 % des 170 questions notées, soit environ 119 bonnes réponses. Ce n'est pas un seuil officiel, et la marge compte : viser 119 pile revient à parier sur le calibrage de sa banque.
 
-Ce que le calcul révèle, et qui n'est pas intuitif : **un domaine faible ne coule pas forcément le score global**, et un domaine fort ne le sauve pas toujours. Business Environment à 52 % coûte environ vingt et une questions ; les récupérer intégralement est hors de portée en cinq jours, mais passer ce domaine de 52 % à 65 % en récupère six — ce qui peut suffire quand les deux autres sont solides.
+Ce que le calcul révèle, et qui n'est pas intuitif : **un domaine faible ne coule pas forcément le score global**, et un domaine fort ne le sauve pas toujours. Business Environment à 52 % coûte environ vingt et une questions ; les récupérer intégralement est hors de portée en cinq jours, mais passer ce domaine de 52 % à 65 % en récupère six, ce qui peut suffire quand les deux autres sont solides.
 
 L'intérêt de poser le calcul est là : il transforme « je suis faible en Business » en « il me manque six questions », ce qui est une cible atteignable et vérifiable.
 
@@ -41,7 +41,7 @@ La question se tranche sur trois faits, pas sur la confiance.
 
 **Les erreurs de connaissance dominent encore.** On reporte. C'est le signe qu'il reste du contenu à acquérir, et aucun examen blanc supplémentaire n'y changera quelque chose.
 
-**Le temps n'est pas tenu.** Un examen blanc terminé avec quatre minutes de marge — la situation de l'exercice de cette leçon — n'est pas un examen tenu en temps. Le jour J, le stress ralentit la lecture et une étude de cas inattendue suffit à basculer en retard. Mais c'est un problème de rythme, donc de rendement élevé : il se corrige en quelques lots chronométrés, sans report.
+**Le temps n'est pas tenu.** Un examen blanc terminé avec quatre minutes de marge (la situation de l'exercice de cette leçon) n'est pas un examen tenu en temps. Le jour J, le stress ralentit la lecture et une étude de cas inattendue suffit à basculer en retard. Mais c'est un problème de rythme, donc de rendement élevé : il se corrige en quelques lots chronométrés, sans report.
 
 Et le coût du report se pose honnêtement dans la balance : des frais de modification selon le délai, une date plus lointaine, et surtout la perte d'élan. Un report décidé par prudence diffuse, sans critère manquant identifié, se transforme souvent en second report.
 
@@ -71,7 +71,7 @@ Trois faits qui valent d'être posés avant d'entrer dans la salle.
 
 **Le score n'a pas à être beau, il a à passer.** Les derniers points cherchés sur un domaine déjà solide sont du temps retiré à ce qui manque.
 
-**L'examen mesure un jugement, pas une mémoire.** C'est pourquoi la correction des erreurs de lecture et de rôle rapporte plus que n'importe quelle révision de contenu à ce stade — et pourquoi la préparation s'arrête utilement la veille.
+**L'examen mesure un jugement, pas une mémoire.** C'est pourquoi la correction des erreurs de lecture et de rôle rapporte plus que n'importe quelle révision de contenu à ce stade, et pourquoi la préparation s'arrête utilement la veille.
 
 ## Au clavier
 
@@ -81,4 +81,4 @@ Trois faits qui valent d'être posés avant d'entrer dans la salle.
 4. Vérifie ton dernier critère de réservation manquant et son rendement. C'est lui qui décide du report, pas ton niveau de confiance.
 5. Bloque la journée J-1 dans ton agenda, dès maintenant, et écris ce que tu n'y feras pas.
 
-**Ressource** : PMI Study Hall, suivi de progression par domaine — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, suivi de progression par domaine : https://studyhall.pmi.org/login

@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Mentions légales — CodeGraft Academy",
+  title: "Mentions légales | CodeGraft Academy",
 };
 
 export default function MentionsLegalesPage() {

@@ -1,6 +1,6 @@
 Le PMI impose un **Code d'éthique et de conduite professionnelle** structuré autour de quatre valeurs. L'exercice d'application de cette leçon les fait reconnaître sur six situations, et le cas situationnel travaille le dilemme composite.
 
-Cette page traite ce que l'exercice ne dit pas : à qui le Code s'applique, comment il est construit — la distinction qui fait la différence à l'examen —, et les quelques cas où la réponse n'est pas évidente.
+Cette page traite ce que l'exercice ne dit pas : à qui le Code s'applique, comment il est construit (la distinction qui fait la différence à l'examen), et les quelques cas où la réponse n'est pas évidente.
 
 ## À qui il s'applique, et depuis quand
 
@@ -23,11 +23,11 @@ Les normes obligatoires sont, sans surprise, celles qui portent sur le **respect
 
 La lecture d'examen qui en découle : quand une question met en jeu une norme obligatoire, **il n'y a pas de zone grise et pas de compromis négociable**. Les réponses qui proposent d'« en discuter pour trouver un arrangement » sur un conflit d'intérêts non déclaré ou sur un chiffre faussé sont des distracteurs, quelle que soit leur formulation diplomatique.
 
-Quand la question met en jeu une norme d'aspiration — faire grandir la profession, partager ses connaissances, respecter les coutumes locales —, le jugement a sa place.
+Quand la question met en jeu une norme d'aspiration (faire grandir la profession, partager ses connaissances, respecter les coutumes locales), le jugement a sa place.
 
 ## Les quatre valeurs, et ce que chacune impose réellement
 
-**Responsabilité.** Assumer les décisions qu'on prend et celles qu'on ne prend pas, respecter les lois et les règlements, et — la partie que les candidats oublient — **signaler ses propres erreurs**. La norme ne dit pas « ne pas se tromper », elle dit que découvrir une erreur crée l'obligation de la divulguer et de la corriger. Elle impose aussi de n'accepter que les missions qu'on est en mesure de mener.
+**Responsabilité.** Assumer les décisions qu'on prend et celles qu'on ne prend pas, respecter les lois et les règlements, et (la partie que les candidats oublient) **signaler ses propres erreurs**. La norme ne dit pas « ne pas se tromper », elle dit que découvrir une erreur crée l'obligation de la divulguer et de la corriger. Elle impose aussi de n'accepter que les missions qu'on est en mesure de mener.
 
 **Respect.** Traiter chacun avec dignité, écouter avant de juger, aborder les conflits directement avec la personne concernée plutôt que par le détour de sa hiérarchie, négocier de bonne foi, et respecter les différences culturelles. Les interdits fermes sont explicites : pas d'abus de pouvoir, pas de comportement abusif, pas de harcèlement.
 
@@ -41,7 +41,7 @@ C'est la situation la plus fréquente à l'examen après la pression du sponsor,
 
 Trois gestes, dans cet ordre :
 
-**Divulguer**, auprès des parties concernées — hiérarchie, achats, client, comité de sélection. Immédiatement, par écrit de préférence.
+**Divulguer**, auprès des parties concernées : hiérarchie, achats, client, comité de sélection. Immédiatement, par écrit de préférence.
 
 **Se retirer de la décision.** Rester informé est acceptable, rester décisionnaire ne l'est pas.
 
@@ -60,7 +60,7 @@ Le second pèse plus que le premier. En période de sélection ou de négociatio
 
 ## Signaler une violation, et la limite
 
-Le Code impose de **signaler une conduite non éthique dont on a connaissance** — aux instances compétentes de son organisation, et au PMI lorsqu'il s'agit d'une violation du Code par un membre ou un certifié.
+Le Code impose de **signaler une conduite non éthique dont on a connaissance** : aux instances compétentes de son organisation, et au PMI lorsqu'il s'agit d'une violation du Code par un membre ou un certifié.
 
 Mais il pose aussi une limite que les candidats ignorent : **porter une accusation d'ordre éthique sans fondement est elle-même une violation**. On ne signale pas une suspicion, une rumeur ou un désaccord professionnel qu'on habille en question morale.
 
@@ -72,11 +72,11 @@ Le PMI dispose d'une procédure disciplinaire et publie les sanctions prononcée
 
 Trois situations où la réponse mécanique ne suffit pas.
 
-**La loi locale contre le Code.** Le Code impose de respecter les lois des pays où l'on exerce. Quand une pratique est légale localement mais contraire au Code — certaines formes de paiement de facilitation, par exemple —, le Code prévaut sur l'usage. L'inverse n'existe pas : rien dans le Code n'autorise à enfreindre une loi.
+**La loi locale contre le Code.** Le Code impose de respecter les lois des pays où l'on exerce. Quand une pratique est légale localement mais contraire au Code (certaines formes de paiement de facilitation, par exemple), le Code prévaut sur l'usage. L'inverse n'existe pas : rien dans le Code n'autorise à enfreindre une loi.
 
 **La coutume locale contre l'équité.** Respecter les coutumes est une norme d'aspiration. Mais une coutume qui conduirait à une discrimination, à un favoritisme ou à un conflit d'intérêts non déclaré cède devant les normes obligatoires. La formule du Code est utilisable telle quelle : on respecte les coutumes **sauf** si cela conduit à violer la loi ou le Code.
 
-**La confidentialité contre la transparence.** Les deux obligations existent et peuvent sembler s'opposer. La règle de résolution : l'honnêteté impose de ne pas tromper, elle n'impose pas de tout divulguer. Une information couverte par une clause de confidentialité ne se communique pas — mais on ne peut pas s'en servir pour affirmer quelque chose de faux. Et une information confidentielle utilisée au profit d'un autre projet, comme du code soumis à une clause, est une violation qui engage l'organisation, pas seulement la personne.
+**La confidentialité contre la transparence.** Les deux obligations existent et peuvent sembler s'opposer. La règle de résolution : l'honnêteté impose de ne pas tromper, elle n'impose pas de tout divulguer. Une information couverte par une clause de confidentialité ne se communique pas, mais on ne peut pas s'en servir pour affirmer quelque chose de faux. Et une information confidentielle utilisée au profit d'un autre projet, comme du code soumis à une clause, est une violation qui engage l'organisation, pas seulement la personne.
 
 ## Pourquoi ce module compte plus que son poids apparent
 
@@ -94,4 +94,4 @@ La contrepartie est que ces questions sont construites pour être inconfortables
 4. Écris la phrase par laquelle tu refuserais une demande de ton responsable, en préservant la relation. L'avoir écrite à froid change la capacité à la dire à chaud.
 5. Vérifie la politique cadeaux de ton organisation. Beaucoup de gens ignorent qu'elle existe et quel seuil elle fixe.
 
-**Ressource** : le Code d'éthique et de conduite professionnelle du PMI — https://www.pmi.org/about/ethics/code
+**Ressource** : le Code d'éthique et de conduite professionnelle du PMI : https://www.pmi.org/about/ethics/code

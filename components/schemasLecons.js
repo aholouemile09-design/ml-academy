@@ -141,11 +141,11 @@ export const SCHEMAS = {
     alt: "Une boucle Python traite les éléments un par un ; NumPy applique la même opération à tout le tableau en un seul appel compilé.",
     dessin: (
       <>
-        <Legende x={20} y={26} t="boucle Python — un élément à la fois" />
+        <Legende x={20} y={26} t="boucle Python : un élément à la fois" />
         {[0, 1, 2, 3, 4, 5].map((i) => (
           <Boite key={i} x={20 + i * 34} y={36} l={26} h={22} />
         ))}
-        <Legende x={20} y={86} t="NumPy — tout le tableau d'un coup" accent />
+        <Legende x={20} y={86} t="NumPy : tout le tableau d'un coup" accent />
         <Boite x={20} y={96} l={194} h={22} accent />
         <Legende x={250} y={52} t="6 allers-retours" fs={12} />
         <Legende x={250} y={112} t="1 appel compilé" accent fs={12} />
@@ -481,11 +481,11 @@ export const SCHEMAS = {
         {[0, 1, 2].map((i) => (
           <Fleche key={i} x1={108 + i * 108} y1={62} x2={122 + i * 108} accent />
         ))}
-        <Legende x={220} y={32} t="passe avant — on calcule la prédiction" ancre="middle" accent fs={11} />
+        <Legende x={220} y={32} t="passe avant : on calcule la prédiction" ancre="middle" accent fs={11} />
         {[0, 1, 2].map((i) => (
           <Fleche key={i} x1={122 + i * 108} y1={78} x2={108 + i * 108} />
         ))}
-        <Legende x={220} y={112} t="rétropropagation — on remonte l'erreur et on corrige les poids" ancre="middle" fs={11} />
+        <Legende x={220} y={112} t="rétropropagation : on remonte l'erreur et on corrige les poids" ancre="middle" fs={11} />
       </>
     ),
   },
@@ -540,7 +540,7 @@ export const SCHEMAS = {
             {i < 3 && <Legende x={123 + i * 96} y={58} t={`h${i + 1}`} ancre="middle" accent fs={10} mono />}
           </g>
         ))}
-        <Legende x={20} y={26} t="le même bloc, répété dans le temps — l'état caché h porte la mémoire" fs={11} />
+        <Legende x={20} y={26} t="le même bloc, répété dans le temps : l'état caché h porte la mémoire" fs={11} />
       </>
     ),
   },
@@ -587,7 +587,7 @@ export const SCHEMAS = {
     alt: "Un modèle de diffusion apprend à inverser un bruitage progressif : on ajoute du bruit pas à pas à l'entraînement, le modèle apprend à le retirer.",
     dessin: (
       <>
-        <Legende x={20} y={22} t="bruitage — connu, pas appris" fs={10} />
+        <Legende x={20} y={22} t="bruitage : connu, pas appris" fs={10} />
         {[0, 1, 2, 3, 4].map((i) => (
           <g key={i}>
             <rect x={20 + i * 82} y={32} width="56" height="40" rx="5" fill={SURFACE} stroke={TRAIT} />
@@ -607,7 +607,7 @@ export const SCHEMAS = {
         {[0, 1, 2, 3].map((i) => (
           <Fleche key={i} x1={344 - i * 82} y1={92} x2={326 - i * 82} accent />
         ))}
-        <Legende x={20} y={126} t="débruitage — c'est ça, le modèle : il apprend à remonter un pas" accent fs={11} />
+        <Legende x={20} y={126} t="débruitage, c'est ça, le modèle : il apprend à remonter un pas" accent fs={11} />
       </>
     ),
   },
@@ -641,7 +641,7 @@ export const SCHEMAS = {
             ))}
           </g>
         ))}
-        <Legende x={264} y={128} t="vecteurs — la proximité y a un sens" accent fs={10} />
+        <Legende x={264} y={128} t="vecteurs : la proximité y a un sens" accent fs={10} />
       </>
     ),
   },
@@ -678,12 +678,12 @@ export const SCHEMAS = {
     alt: "Une image Docker est un empilement de couches figées ; un conteneur est cette image en exécution, avec une couche d'écriture jetable par-dessus.",
     dessin: (
       <>
-        <Legende x={24} y={22} t="image — figée, partagée" fs={10} />
+        <Legende x={24} y={22} t="image : figée, partagée" fs={10} />
         {["python:3.11-slim", "pip install -r req.txt", "COPY ./app", "CMD uvicorn"].map((c, i) => (
           <Boite key={c} x={24} y={30 + i * 26} l={200} h={22} t={c} fs={10} />
         ))}
         <Fleche x1={234} y1={74} x2={266} accent />
-        <Legende x={276} y={22} t="conteneur — en exécution" accent fs={10} />
+        <Legende x={276} y={22} t="conteneur : en exécution" accent fs={10} />
         <Boite x={276} y={56} l={144} h={22} t="couche d'écriture" fs={10} accent />
         <Boite x={276} y={82} l={144} h={22} t="les mêmes couches" fs={10} />
         <Legende x={276} y={126} t="jeter le conteneur ne touche pas l'image" fs={10} />

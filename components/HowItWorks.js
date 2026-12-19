@@ -1,103 +1,21 @@
-"use client";
-
-import { useEffect, useRef, useState } from "react";
-
-const STEPS = [
-  {
-    title: "Crée ton compte",
-    desc: "Ta progression, tes notes et ton temps d'étude te suivent sur tous tes appareils.",
-  },
-  {
-    title: "Ouvre un module",
-    desc: "Chaque module commence par ses objectifs d'apprentissage, ses prérequis et ses lectures de référence.",
-  },
-  {
-    title: "Valide par le quiz",
-    desc: "Un quiz corrigé par module. On n'avance que sur des bases solides — comme en cours magistral.",
-  },
-  {
-    title: "Rends le problem set",
-    desc: "Une évaluation pratique notée sur 100, ancrée dans un cas réel : scoring crédit, détection de fraude, prévision retail.",
-  },
-  {
-    title: "Obtiens ton certificat",
-    desc: "Vérifiable, partageable sur LinkedIn, adossé à des projets publics sur ton GitHub.",
-  },
+const ETAPES = [
+  { titre: "Crée ton compte", texte: "Ta progression, tes notes et ton temps d'étude te suivent sur tous tes appareils." },
+  { titre: "Ouvre un module", texte: "Il commence par ses objectifs, ses prérequis et ses lectures de référence." },
+  { titre: "Valide par le quiz", texte: "Un quiz corrigé par module. On n'avance que sur des bases solides." },
+  { titre: "Rends le problem set", texte: "Une évaluation pratique notée sur 100, ancrée dans un cas réel : scoring crédit, détection de fraude, prévision retail." },
+  { titre: "Obtiens ton certificat", texte: "Partageable sur LinkedIn, adossé à des projets publics sur ton GitHub." },
 ];
 
 export default function HowItWorks() {
-  const [visible, setVisible] = useState(-1);
-  const ref = useRef(null);
-
-  useEffect(() => {
-    const el = ref.current;
-    if (!el || typeof IntersectionObserver === "undefined") {
-      setVisible(STEPS.length);
-      return;
-    }
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) {
-      setVisible(STEPS.length);
-      return;
-    }
-
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (!entry.isIntersecting) return;
-        observer.disconnect();
-        // Illumination en cascade. Filet de sécurité identique au compteur :
-        // si les timers sont bridés (onglet en arrière-plan), on force l'état final.
-        STEPS.forEach((_, i) => setTimeout(() => setVisible((v) => Math.max(v, i)), i * 260));
-        setTimeout(() => setVisible(STEPS.length), STEPS.length * 260 + 600);
-      },
-      { threshold: 0.25 }
-    );
-    observer.observe(el);
-    return () => observer.disconnect();
-  }, []);
-
   return (
-    <div ref={ref}>
-      <div className="relative">
-        {/* Ligne de liaison — masquée sur mobile où les étapes s'empilent */}
-        <div
-          className="hidden lg:block absolute top-[26px] left-[10%] right-[10%] h-px"
-          style={{
-            background:
-              "linear-gradient(90deg, transparent, rgb(var(--accent) / 0.45), rgb(var(--accent) / 0.45), transparent)",
-          }}
-        />
-
-        <ol className="grid gap-8 lg:grid-cols-5 relative">
-          {STEPS.map((s, i) => {
-            const on = i <= visible;
-            return (
-              <li key={s.title} className="text-center lg:text-left">
-                <div
-                  className={`w-13 h-13 mx-auto lg:mx-0 rounded-2xl flex items-center justify-center mb-4 border transition-all duration-700 ${
-                    on
-                      ? "border-accent/50 bg-accent/10 scale-100 opacity-100"
-                      : "border-ink-700 bg-ink-900 scale-95 opacity-40"
-                  }`}
-                  style={{ width: 52, height: 52, transitionTimingFunction: "var(--ease-soft)" }}
-                >
-                  {/* Le numéro était déjà imprimé à côté du titre, en double de
-                      l'emoji. Il remonte ici, l'emoji disparaît. */}
-                  <span className="font-mono text-sm text-accent-light">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                </div>
-                <div
-                  className={`transition-all duration-700 ${on ? "opacity-100 translate-y-0" : "opacity-40 translate-y-1"}`}
-                  style={{ transitionTimingFunction: "var(--ease-soft)" }}
-                >
-                  <h3 className="font-semibold text-white text-sm mb-1.5">{s.title}</h3>
-                  <p className="text-xs text-slate-400 leading-relaxed">{s.desc}</p>
-                </div>
-              </li>
-            );
-          })}
-        </ol>
-      </div>
-    </div>
+    <ol className="max-w-3xl">
+      {ETAPES.map((e, i) => (
+        <li key={e.titre} className="grid grid-cols-[1.75rem_minmax(0,1fr)] sm:grid-cols-[1.75rem_14rem_minmax(0,1fr)] gap-x-3 gap-y-1 py-4 border-t border-ink-700">
+          <span className="tabular-nums text-slate-500">{i + 1}</span>
+          <h3 className="font-semibold text-white">{e.titre}</h3>
+          <p className="col-start-2 sm:col-start-3 text-slate-400">{e.texte}</p>
+        </li>
+      ))}
+    </ol>
   );
 }

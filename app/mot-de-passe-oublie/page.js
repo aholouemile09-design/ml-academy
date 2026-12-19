@@ -46,7 +46,7 @@ function FormulaireOubli() {
   if (envoye) {
     return (
       <div className="text-center">
-        <h1 className="text-2xl font-bold text-white mb-3">📬 Regarde ta boîte mail</h1>
+        <h1 className="text-2xl font-bold text-white mb-3">Regarde ta boîte mail</h1>
         <p className="text-slate-400">
           Si un compte existe avec l'adresse <strong className="text-white">{email}</strong>, un lien de
           réinitialisation vient d'y être envoyé. Il est valable une heure et ne fonctionne qu'une fois.
@@ -56,7 +56,7 @@ function FormulaireOubli() {
           l'adresse utilisée à l'inscription.
         </p>
         <p className="text-sm text-slate-500 mt-6">
-          Ouvre le lien <strong className="text-slate-300">depuis ce navigateur</strong> — c'est lui qui
+          Ouvre le lien <strong className="text-slate-300">depuis ce navigateur</strong> : c'est lui qui
           détient la preuve de ta demande.
         </p>
         <Link href="/connexion" className="btn-primary inline-block mt-6">
@@ -75,7 +75,7 @@ function FormulaireOubli() {
 
       {lienInvalide && (
         <div className="rounded-xl px-4 py-3 border border-amber-500/30 bg-amber-500/10 text-amber-300 text-sm mb-5">
-          <p className="font-semibold mb-1">🔗 Ce lien n'a pas fonctionné</p>
+          <p className="font-semibold mb-1">Ce lien n'a pas fonctionné</p>
           <p className="text-amber-200/80">
             Il a peut-être expiré, déjà servi, ou été ouvert dans un autre navigateur que celui d'où
             venait la demande. Refais une demande ci-dessous.

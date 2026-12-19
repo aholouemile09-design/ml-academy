@@ -51,7 +51,7 @@ export default function InscriptionPage() {
   if (sent) {
     return (
       <div className="max-w-md mx-auto px-6 py-20 text-center">
-        <h1 className="text-2xl font-bold text-white mb-3">📬 Vérifie ta boîte mail</h1>
+        <h1 className="text-2xl font-bold text-white mb-3">Vérifie ta boîte mail</h1>
         <p className="text-slate-400">
           Un lien de confirmation a été envoyé à <strong className="text-white">{email}</strong>. Clique-le pour
           activer ton compte, puis connecte-toi.

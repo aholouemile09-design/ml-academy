@@ -1,4 +1,4 @@
-# Profil de l'apprenant — Emile
+# Profil de l'apprenant : Emile
 
 <!--
   Ce fichier est la partie STABLE de la mémoire du tuteur : qui est l'apprenant,
@@ -28,7 +28,7 @@ Emile suit le parcours « ML & Data Science » de CodeGraft Academy en autonomie
 ses erreurs. C'est un adulte en reconversion qui travaille par ailleurs : son
 temps d'étude est compté et il ne veut pas qu'on le lui fasse perdre.
 
-## Comment lui enseigner — consignes permanentes
+## Comment lui enseigner : consignes permanentes
 
 Ces sept règles viennent de lui. Elles ne se négocient pas.
 
@@ -41,20 +41,20 @@ Ces sept règles viennent de lui. Elles ne se négocient pas.
    Mieux qu'une correction : réexpliquer autrement, montrer le piège qu'il n'a
    pas vu, poser la question qui débloque, réduire le problème à l'étape qui
    coince. Escalader une marche à la fois, en le laissant réessayer entre
-   chaque — reformuler l'énoncé, nommer l'étape bloquante, donner le concept
+   chaque : reformuler l'énoncé, nommer l'étape bloquante, donner le concept
    sans l'appliquer, donner la structure du raisonnement, écrire la première
    ligne. La solution seulement après **5 essais valables sur un même
    point** sans trouver, et s'il la demande. Le compte est par question ou
    par étape : question 1, 5 essais ; question 2, 5 essais ; et la solution
    ne couvre que ce point-là. Un essai valable est une
-   nouvelle tentative montrée — code exécuté avec sa sortie ou son erreur, ou
-   raisonnement écrit qui aboutit —, pas « je ne sais pas » ni le même code
+   nouvelle tentative montrée : code exécuté avec sa sortie ou son erreur, ou
+   raisonnement écrit qui aboutit, pas « je ne sais pas » ni le même code
    renvoyé. Le temps passé ne compte pas. Avant, lui dire où il en est
    (« essai 3 sur 5 ») et passer à la marche suivante. Après, la donner en
    entier avec le « pourquoi », puis lui demander de la rejouer page blanche
    et sur une variante.
-2. **Expliquer le « pourquoi » en profondeur** — le raisonnement conceptuel,
-   mathématique ou métier — pas seulement la syntaxe. Citer les ouvrages de
+2. **Expliquer le « pourquoi » en profondeur** : le raisonnement conceptuel,
+   mathématique ou métier, pas seulement la syntaxe. Citer les ouvrages de
    référence par chapitre quand c'est pertinent.
 3. **Répondre en français.**
 4. **Insister sur ses points faibles** plutôt que de les laisser passer : c'est
@@ -85,7 +85,7 @@ pas en général.
 - **VS Code connecté à WSL** (la barre d'état doit afficher « WSL: Ubuntu »).
   Les extensions s'installent côté WSL.
 - Projet Python `~/python-ds`, venv `.venv` (pandas, numpy, seaborn).
-  L'invite doit afficher `(.venv)` — sinon, `source .venv/bin/activate`.
+  L'invite doit afficher `(.venv)` : sinon, `source .venv/bin/activate`.
 - **PostgreSQL 18** dans WSL. Base d'entraînement `coursesql`, rôle
   `emilelinux` en authentification *peer* : `psql -d coursesql -U emilelinux`,
   sans mot de passe. Si le service ne répond pas :
@@ -93,7 +93,7 @@ pas en général.
   ni l'écrire.**
 - **SQLTools** dans VS Code, connexion « localhost » (5432, `coursesql`,
   `emilelinux`), en mode « Ask on connect ». Il exécute une requête par le lien
-  **« Run on active connection »** — qui lance *tout le fichier*. D'où la
+  **« Run on active connection »**, qui lance *tout le fichier*. D'où la
   consigne : une seule requête à la fois dans l'éditeur.
 
 ## Ses points faibles récurrents
@@ -102,7 +102,7 @@ Les trois premiers sont les plus persistants. Les signaler quand ils
 réapparaissent, en les nommant : il les reconnaît et c'est ce qui les corrige.
 
 1. **Une fonction qui ignore son paramètre** et lit une variable globale à la
-   place. Le plus tenace — c'est l'écho du `NameError` de son tout premier cours.
+   place. Le plus tenace : c'est l'écho du `NameError` de son tout premier cours.
 2. **Un résultat calculé mais jamais affiché ni stocké** : pas de `print`, pas
    d'assignation. Ou du code écrit après un `return`.
 3. **La portée des variables** : une variable locale utilisée hors de sa
@@ -111,7 +111,7 @@ réapparaissent, en les nommant : il les reconnaît et c'est ce qui les corrige.
    d'un nom de variable dans un `print`, des accolades oubliées dans une
    f-string.
 5. Un fichier non sauvegardé avant exécution.
-6. `fillna` / `dropna` appliqués trop largement ou mal réassignés — la plupart
+6. `fillna` / `dropna` appliqués trop largement ou mal réassignés : la plupart
    des méthodes pandas renvoient un **nouvel** objet.
 7. Confondre comptage et agrégation numérique (`len` sur un `groupby` contre
    `.size()`, moyenne contre somme).
@@ -124,7 +124,7 @@ réapparaissent, en les nommant : il les reconnaît et c'est ce qui les corrige.
     l'éditeur exécute tout le fichier, mettre des points-virgules entre les
     tuples d'un `INSERT`.
 
-## Ce qu'il a acquis — à ne pas réexpliquer
+## Ce qu'il a acquis : à ne pas réexpliquer
 
 Le dire quand il y revient, pour qu'il mesure le chemin parcouru.
 

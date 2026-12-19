@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import Markdown from "@/components/Markdown";
 import { getSyllabus } from "@/lib/syllabus";
+import Icone from "@/components/Icone";
 
 /**
  * L'exercice global de fin de module : le seul qui oblige à choisir soi-même
@@ -63,18 +64,18 @@ export default function FinalExercise({ moduleId, finalExercise }) {
     <div className="space-y-4">
       {/* ── En-tête ─────────────────────────────────────────────────────── */}
       <div className="card p-6 sm:p-8 border-emerald-500/25">
-        <p className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-          🎯 Exercice final du module
+        <p className="text-sm font-bold text-emerald-400 mb-2">
+          Exercice final du module
         </p>
         <h2 className="text-xl sm:text-2xl font-bold text-white leading-snug">
           {finalExercise.title}
         </h2>
         <p className="text-xs text-slate-500 mt-2">
-          {finalExercise.duration && <>⏱ {finalExercise.duration}</>}
+          {finalExercise.duration && <>{finalExercise.duration}</>}
           {finalExercise.covers?.length > 0 && (
-            <> · Rassemble les {finalExercise.covers.length} leçons du module</>
+            <>. Rassemble les {finalExercise.covers.length} leçons du module</>
           )}
-          {totalPoints > 0 && <> · Noté sur {totalPoints} points</>}
+          {totalPoints > 0 && <>. Noté sur {totalPoints} points</>}
         </p>
 
         <div className="mt-5 text-sm">
@@ -85,8 +86,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       {/* ── Jeu de données ──────────────────────────────────────────────── */}
       {finalExercise.dataset && (
         <div className="card p-6">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
-            📦 Le jeu de données
+          <h3 className="text-sm font-bold text-white mb-4">
+            Le jeu de données
           </h3>
           <div className="text-sm">
             <Markdown text={finalExercise.dataset} />
@@ -97,8 +98,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       {/* ── Étapes ──────────────────────────────────────────────────────── */}
       {finalExercise.steps?.length > 0 && (
         <div className="card p-6">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-1">
-            🪜 Travail demandé
+          <h3 className="text-sm font-bold text-white mb-1">
+            Travail demandé
           </h3>
           <p className="text-xs text-slate-500 mb-4">
             Aucune fonction n'est nommée : c'est à toi de choisir. Écris chaque étape en
@@ -107,8 +108,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
           <ol className="space-y-4">
             {finalExercise.steps.map((s, i) => (
               <li key={i} className="flex gap-3">
-                <span className="text-emerald-500 font-mono text-xs mt-1 shrink-0">
-                  {String(i + 1).padStart(2, "0")}
+                <span className="text-emerald-500 tabular-nums text-xs mt-1 shrink-0">
+                  {i + 1}
                 </span>
                 <div className="text-sm min-w-0">
                   <Markdown text={s} />
@@ -122,8 +123,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       {/* ── Grille de notation (reprise du syllabus) ────────────────────── */}
       {rubric?.length > 0 && (
         <div className="card p-6">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-4">
-            📊 Grille de notation
+          <h3 className="text-sm font-bold text-white mb-4">
+            Grille de notation
           </h3>
           <div className="rounded-xl border border-ink-700 overflow-hidden">
             {rubric.map((r, i) => (
@@ -134,12 +135,12 @@ export default function FinalExercise({ moduleId, finalExercise }) {
                 }`}
               >
                 <span className="text-slate-300">{r.criterion}</span>
-                <span className="text-slate-500 font-mono text-xs shrink-0">{r.points} pts</span>
+                <span className="text-slate-500 tabular-nums text-xs shrink-0">{r.points} pts</span>
               </div>
             ))}
             <div className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm border-t border-ink-700 bg-ink-800/50">
               <span className="font-semibold text-white">Total</span>
-              <span className="font-mono text-xs font-semibold text-emerald-400">
+              <span className="tabular-nums text-xs font-semibold text-emerald-400">
                 {totalPoints} pts
               </span>
             </div>
@@ -151,8 +152,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       {items.length > 0 && (
         <div className="card p-6">
           <div className="flex items-baseline justify-between gap-3 mb-4">
-            <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-              ✅ Avant de considérer le module terminé
+            <h3 className="text-sm font-bold text-white">
+              Avant de considérer le module terminé
             </h3>
             <span className="text-xs text-slate-500 shrink-0">
               {done}/{items.length}
@@ -169,7 +170,7 @@ export default function FinalExercise({ moduleId, finalExercise }) {
                     : "border-ink-700 text-slate-400 hover:border-accent/40"
                 }`}
               >
-                <span className="shrink-0 mt-0.5">{checked[i] ? "☑️" : "⬜"}</span>
+                <span className="shrink-0 mt-0.5"><Icone nom={checked[i] ? "coche" : "cercle"} /></span>
                 <span className={checked[i] ? "line-through decoration-slate-600" : ""}>
                   {item}
                 </span>
@@ -182,8 +183,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       {/* ── Le vrai test ────────────────────────────────────────────────── */}
       {finalExercise.selfCheck && (
         <div className="card p-6 border-amber-500/25 bg-amber-500/5">
-          <h3 className="text-sm font-bold text-amber-300 uppercase tracking-wider mb-3">
-            🔒 Le vrai test
+          <h3 className="text-sm font-bold text-amber-300 mb-3">
+            Le vrai test
           </h3>
           <div className="text-sm">
             <Markdown text={finalExercise.selfCheck} />
@@ -192,8 +193,8 @@ export default function FinalExercise({ moduleId, finalExercise }) {
       )}
 
       <p className="text-xs text-slate-500 leading-relaxed px-1">
-        💡 Le tuteur AI peut t'expliquer un concept ou t'aider à débloquer une erreur, mais il ne
-        fera pas ce travail à ta place — c'est en le faisant que tu apprends.
+        Le tuteur AI peut t'expliquer un concept ou t'aider à débloquer une erreur, mais il ne
+        fera pas ce travail à ta place : c'est en le faisant que tu apprends.
       </p>
     </div>
   );

@@ -15,7 +15,7 @@ Depuis le PMBOK 7, puis 8, la norme est fondée sur des **principes**. Elle ne d
 | Ce qui mesure la réussite | Le livrable conforme | La valeur produite |
 | Le rôle du chef de projet | Exécuter correctement | Décider, adapter, servir |
 
-Toute la logique de l'examen découle de là. Si la norme jugeait la conformité, les bonnes réponses seraient celles qui appliquent la procédure. Comme elle juge le jugement, les bonnes réponses sont celles qui **comprennent le contexte avant de décider** — et c'est pour cela qu'une réponse procéduralement correcte peut être fausse si elle arrive au mauvais moment.
+Toute la logique de l'examen découle de là. Si la norme jugeait la conformité, les bonnes réponses seraient celles qui appliquent la procédure. Comme elle juge le jugement, les bonnes réponses sont celles qui **comprennent le contexte avant de décider**, et c'est pour cela qu'une réponse procéduralement correcte peut être fausse si elle arrive au mauvais moment.
 
 ## La valeur, et non le livrable
 
@@ -34,7 +34,7 @@ Deux conséquences pratiques à l'examen.
 
 **Quand une question oppose le respect du planning et la préservation de la valeur, la valeur passe devant.** Livrer à la date prévue une fonctionnalité dont on sait qu'elle ne répond plus au besoin n'est pas la bonne réponse.
 
-**La question « le projet doit-il continuer ? » est légitime.** Un projet dont les bénéfices attendus ont disparu — le marché a changé, le besoin a été couvert autrement — doit être arrêté. L'arrêt d'un projet qui ne produira plus de valeur est une décision de bonne gestion, pas un aveu d'échec. Les candidats écartent spontanément cette option ; l'examen la propose parfois comme bonne réponse.
+**La question « le projet doit-il continuer ? » est légitime.** Un projet dont les bénéfices attendus ont disparu (le marché a changé, le besoin a été couvert autrement) doit être arrêté. L'arrêt d'un projet qui ne produira plus de valeur est une décision de bonne gestion, pas un aveu d'échec. Les candidats écartent spontanément cette option ; l'examen la propose parfois comme bonne réponse.
 
 ## Le servant leadership, précisément
 
@@ -48,7 +48,7 @@ Concrètement, ce que fait un chef de projet servant leader :
 
 **Il fait grandir les gens.** Coaching, délégation réelle, droit à l'erreur. Une équipe plus compétente à la fin du projet qu'au début est un résultat du projet.
 
-**Il crée les conditions de la sécurité psychologique.** Dire qu'on est en retard, qu'on s'est trompé, qu'on ne comprend pas doit être possible sans coût. Sans cela, l'information remonte trop tard — et presque tous les désastres de projet commencent par une mauvaise nouvelle gardée.
+**Il crée les conditions de la sécurité psychologique.** Dire qu'on est en retard, qu'on s'est trompé, qu'on ne comprend pas doit être possible sans coût. Sans cela, l'information remonte trop tard, et presque tous les désastres de projet commencent par une mauvaise nouvelle gardée.
 
 Ce que le servant leadership **n'est pas**, et c'est aussi testé :
 
@@ -56,7 +56,7 @@ Ce que le servant leadership **n'est pas**, et c'est aussi testé :
 
 **Ce n'est pas la complaisance.** Rappeler une règle de fonctionnement collective, nommer un comportement qui pose problème, tenir une exigence de qualité font partie du rôle.
 
-**Ce n'est pas faire le travail à la place.** Reprendre soi-même la tâche d'un développeur bloqué n'est pas du service, c'est de la substitution — et cela prive l'équipe de l'apprentissage.
+**Ce n'est pas faire le travail à la place.** Reprendre soi-même la tâche d'un développeur bloqué n'est pas du service, c'est de la substitution, et cela prive l'équipe de l'apprentissage.
 
 ## Qui décide quoi
 
@@ -85,7 +85,7 @@ Trois erreurs classiques que ce tableau prévient :
 
 « Communiquer tôt » est facile à approuver et difficile à faire, parce que cela signifie annoncer une mauvaise nouvelle avant d'être certain, et avant d'avoir une solution.
 
-Le principe du PMI est net : **une mauvaise nouvelle communiquée tôt est une information ; communiquée tard, c'est une faute.** Attendre d'être sûr, attendre d'avoir un plan, attendre que ça se rattrape — ce sont trois formes du même réflexe, et c'est toujours la mauvaise réponse à l'examen.
+Le principe du PMI est net : **une mauvaise nouvelle communiquée tôt est une information ; communiquée tard, c'est une faute.** Attendre d'être sûr, attendre d'avoir un plan, attendre que ça se rattrape : ce sont trois formes du même réflexe, et c'est toujours la mauvaise réponse à l'examen.
 
 La forme compte en revanche beaucoup. Un signalement utile contient trois éléments :
 
@@ -117,4 +117,4 @@ La nuance à garder : **« comprendre d'abord » ne veut pas dire « attendre »
 4. Repense à la dernière mauvaise nouvelle que tu as annoncée. Combien de temps as-tu attendu, et qu'est-ce que l'attente a coûté ?
 5. Prends une décision que tu as prise rapidement et qui s'est révélée fausse. Quelle cause avais-tu supposée sans la vérifier ?
 
-**Ressource** : vidéos sur le mindset PMP de David McLachlan — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : vidéos sur le mindset PMP de David McLachlan : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

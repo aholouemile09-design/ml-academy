@@ -1,6 +1,6 @@
 La leçon précédente s'est arrêtée sur un constat : l'auto-encodeur ne sait pas décrire la forme de son nuage de codes, donc on ne peut pas y tirer au sort. Le VAE répond exactement à ça. Il ajoute un terme de perte qui **impose** la forme du nuage, et il paie ce service en qualité de reconstruction.
 
-Cette leçon traite des quatre choses qui décident si un VAE fonctionne : l'astuce qui rend l'échantillonnage dérivable, le poids du terme de régularisation — qui cache un hyperparamètre que presque personne n'écrit —, l'effondrement du posterior, et le compromis entre reconstruire et générer.
+Cette leçon traite des quatre choses qui décident si un VAE fonctionne : l'astuce qui rend l'échantillonnage dérivable, le poids du terme de régularisation, qui cache un hyperparamètre que presque personne n'écrit, l'effondrement du posterior, et le compromis entre reconstruire et générer.
 
 Même protocole que la leçon 1 : `load_digits`, 1 347 images d'entraînement, 450 de test, pixels dans [0, 1], encodeur `64 → 128`, deux têtes linéaires vers `k`, décodeur `k → 128 → 64`, Adam à 2·10⁻³, 8 000 pas. Le même classifieur logistique (96,89 % d'exactitude) sert de juge extérieur.
 
@@ -16,7 +16,7 @@ perte = Σᵢ (x̂ᵢ − xᵢ)²  +  β · KL( N(μ, σ²) ‖ N(0, I) )
 KL = −½ Σⱼ ( 1 + log σ²ⱼ − μ²ⱼ − σ²ⱼ )
 ```
 
-La somme de reconstruction porte sur les 64 pixels, le KL sur les `k` dimensions latentes. Le terme KL mesure en **nats** l'écart entre la loi produite par l'encodeur et la gaussienne standard dans laquelle on voudra tirer. Le minimiser, c'est forcer les codes à remplir cette gaussienne — précisément ce qui manquait à l'auto-encodeur.
+La somme de reconstruction porte sur les 64 pixels, le KL sur les `k` dimensions latentes. Le terme KL mesure en **nats** l'écart entre la loi produite par l'encodeur et la gaussienne standard dans laquelle on voudra tirer. Le minimiser, c'est forcer les codes à remplir cette gaussienne, précisément ce qui manquait à l'auto-encodeur.
 
 Le `β` n'est pas dans la dérivation originale de l'ELBO, qui correspond à β=1. Il y est ici parce que, comme la suite le montre, **β=1 n'est pas un choix neutre mais un choix caché**.
 
@@ -48,7 +48,7 @@ Les deux moyennes tombent bien sur −0,60. La différence est entière dans la 
 | 1,0 | 40 015 | 164 827 |
 | 2,0 | 160 060 | 619 789 |
 
-**Quatre à cinq fois plus d'échantillons pour la même précision de gradient.** Un VAE utilise *un seul* tirage par exemple et par pas — c'est ce qui rend son entraînement aussi rapide qu'un auto-encodeur. Avec l'estimateur score-function, ce tirage unique serait quatre fois plus bruité, et le facteur grandit avec la dimension du latent.
+**Quatre à cinq fois plus d'échantillons pour la même précision de gradient.** Un VAE utilise *un seul* tirage par exemple et par pas : c'est ce qui rend son entraînement aussi rapide qu'un auto-encodeur. Avec l'estimateur score-function, ce tirage unique serait quatre fois plus bruité, et le facteur grandit avec la dimension du latent.
 
 C'est pour ça que la reparamétrisation est l'idée centrale du papier de 2013 et pas une note de bas de page : elle ne rend pas le gradient *possible*, elle le rend **assez peu bruité pour qu'un seul tirage suffise**.
 
@@ -69,7 +69,7 @@ Voici le résultat le plus utile de cette leçon, et il contredit le discours co
 | **1,00** | **0,05338** | 0,66 | **3/8** | **0,469** | **0,324** |
 | 2 et au-delà | 0,07410 | 0,00 | **0/8** | 0,295 | 0,295 |
 
-**À β=1 — la valeur de l'ELBO canonique — le modèle est pire qu'un auto-encodeur ordinaire** : confiance 0,469 contre 0,595, et seulement 3 dimensions latentes sur 8 encore utilisées. À β≥2, le KL est exactement nul, la confiance tombe à 0,295, et la MSE se fige à 0,07410 — à comparer à **0,07403**, la MSE du prédicteur constant qui renverrait toujours l'image moyenne du jeu d'entraînement. Le décodeur a cessé de regarder son entrée.
+**À β=1 (la valeur de l'ELBO canonique) le modèle est pire qu'un auto-encodeur ordinaire** : confiance 0,469 contre 0,595, et seulement 3 dimensions latentes sur 8 encore utilisées. À β≥2, le KL est exactement nul, la confiance tombe à 0,295, et la MSE se fige à 0,07410, à comparer à **0,07403**, la MSE du prédicteur constant qui renverrait toujours l'image moyenne du jeu d'entraînement. Le décodeur a cessé de regarder son entrée.
 
 La cause n'est pas mystérieuse, elle est dimensionnelle. Un terme de reconstruction écrit `Σ (x̂ − x)²` suppose une vraisemblance gaussienne sur les pixels, et l'ELBO exact s'écrit alors :
 
@@ -79,7 +79,7 @@ La cause n'est pas mystérieuse, elle est dimensionnelle. Un terme de reconstruc
 donc    perte = Σ (x̂ − x)²  +  2σ² · KL        ⟹    β = 2σ²,  σ = √(β/2)
 ```
 
-**Le β que tu écris fixe implicitement l'écart-type du bruit de pixel que tu supposes.** β=1 déclare σ=0,707 sur des pixels qui vivent dans [0, 1] : un bruit si énorme que reconstruire ne vaut plus rien, et que le modèle a raison d'abandonner son latent. Le résidu réellement atteignable ici est de √0,01172 ≈ 0,108, soit β ≈ 0,023 — et c'est exactement la zone où la mesure place le meilleur compromis.
+**Le β que tu écris fixe implicitement l'écart-type du bruit de pixel que tu supposes.** β=1 déclare σ=0,707 sur des pixels qui vivent dans [0, 1] : un bruit si énorme que reconstruire ne vaut plus rien, et que le modèle a raison d'abandonner son latent. Le résidu réellement atteignable ici est de √0,01172 ≈ 0,108, soit β ≈ 0,023, et c'est exactement la zone où la mesure place le meilleur compromis.
 
 | β | σ implicite | Verdict mesuré |
 |---|---|---|
@@ -87,7 +87,7 @@ donc    perte = Σ (x̂ − x)²  +  2σ² · KL        ⟹    β = 2σ²,  σ =
 | 0,30 | 0,387 | meilleure génération, 4/8 dims actives |
 | 1,00 | 0,707 | effondrement : pire qu'un auto-encodeur |
 
-À retenir : **β n'est pas un bouton de réglage à tâtonner, c'est une hypothèse sur le bruit de tes données.** Calibre-le sur le résidu que ton modèle peut réellement atteindre, puis ajuste. Et note le détail amusant : à β=0,03 la reconstruction (0,01172) est *meilleure* qu'à β=0 (0,01344) — le KL agit aussi comme régularisation.
+À retenir : **β n'est pas un bouton de réglage à tâtonner, c'est une hypothèse sur le bruit de tes données.** Calibre-le sur le résidu que ton modèle peut réellement atteindre, puis ajuste. Et note le détail amusant : à β=0,03 la reconstruction (0,01172) est *meilleure* qu'à β=0 (0,01344), le KL agit aussi comme régularisation.
 
 ## L'effondrement du posterior n'a pas la cause qu'on lui prête
 
@@ -102,9 +102,9 @@ Le récit habituel attribue l'effondrement du posterior à un décodeur trop pui
 
 **Multiplier la largeur du décodeur par 32 ne provoque aucun effondrement** : 8 dimensions actives sur 8 d'un bout à l'autre, et la confiance monte même légèrement (0,640 → 0,693). En revanche, passer β de 0,03 à 1 fait tomber les dimensions actives de 8 à 3, quelle que soit la largeur.
 
-Sur ce jeu et à cette échelle, **c'est β qui décide de l'effondrement, pas la capacité du décodeur.** Le récit classique n'est pas faux en général — il décrit des décodeurs autorégressifs très expressifs, comme un PixelCNN ou un décodeur de texte, qui peuvent effectivement modéliser les données sans latent. Avec un décodeur à propagation avant ordinaire, le coupable est le poids du KL. Si ton VAE n'utilise que trois dimensions latentes, **regarde β avant de rétrécir ton décodeur.**
+Sur ce jeu et à cette échelle, **c'est β qui décide de l'effondrement, pas la capacité du décodeur.** Le récit classique n'est pas faux en général : il décrit des décodeurs autorégressifs très expressifs, comme un PixelCNN ou un décodeur de texte, qui peuvent effectivement modéliser les données sans latent. Avec un décodeur à propagation avant ordinaire, le coupable est le poids du KL. Si ton VAE n'utilise que trois dimensions latentes, **regarde β avant de rétrécir ton décodeur.**
 
-Le signe diagnostique à surveiller est le **KL par dimension**. À k=16 et β=1, les valeurs triées valent `0,270 ; 0,241 ; 0,145 ; 0,001 ; 0,001 ; 0 ; 0 ; …` — treize dimensions à zéro exactement. Une dimension à KL nul est une dimension où l'encodeur renvoie `μ=0, σ=1` quelle que soit l'entrée : elle ne transporte aucune information, elle coûte des paramètres et elle ment sur la taille réelle du modèle.
+Le signe diagnostique à surveiller est le **KL par dimension**. À k=16 et β=1, les valeurs triées valent `0,270 ; 0,241 ; 0,145 ; 0,001 ; 0,001 ; 0 ; 0 ; …` : treize dimensions à zéro exactement. Une dimension à KL nul est une dimension où l'encodeur renvoie `μ=0, σ=1` quelle que soit l'entrée : elle ne transporte aucune information, elle coûte des paramètres et elle ment sur la taille réelle du modèle.
 
 ## Reconstruire ou générer : il faut choisir
 
@@ -120,13 +120,13 @@ Le signe diagnostique à surveiller est le **KL par dimension**. À k=16 et β=1
 
 Les deux colonnes extrêmes vont **en sens contraire**. De k=2 à k=32, la reconstruction s'améliore d'un facteur 5 (0,03490 → 0,00690) et la qualité des échantillons se dégrade de 0,791 à 0,649. Un latent étroit force le modèle à ne garder que la structure commune, donc tout point de cet espace reste plausible ; un latent large lui laisse de la place pour des régions que la gaussienne couvre mal.
 
-Deuxième enseignement du tableau : **le VAE élague tout seul.** À k=32, seulement 15 dimensions survivent, et la MSE ne gagne que 0,00019 par rapport à k=16. Le KL total sature à 19 nats. Donner plus de dimensions qu'il n'en faut n'est pas dangereux, c'est simplement inutile — le KL par dimension te dit combien ton jeu en demande vraiment.
+Deuxième enseignement du tableau : **le VAE élague tout seul.** À k=32, seulement 15 dimensions survivent, et la MSE ne gagne que 0,00019 par rapport à k=16. Le KL total sature à 19 nats. Donner plus de dimensions qu'il n'en faut n'est pas dangereux, c'est simplement inutile : le KL par dimension te dit combien ton jeu en demande vraiment.
 
 Et pour mesurer ce que la régularisation a acheté, le test d'interpolation de la leçon 1, qui tombait à 0,626 pour l'auto-encodeur : le VAE à β=0,3 le remonte à **0,723**. Le milieu de deux codes est redevenu un chiffre. C'est, en une seule mesure, ce qu'un VAE sait faire et qu'un auto-encodeur ne sait pas.
 
 ## Le KL analytique, et le cas où il faut l'estimer
 
-Avec un posterior gaussien et un prior gaussien standard, le KL a une forme fermée — c'est l'expression donnée plus haut. Il existe aussi un estimateur Monte-Carlo, utile dès que l'une des deux lois n'est plus gaussienne (prior en mélange, flot normalisant, posterior discret). Mesuré sur le modèle β=1, dont le KL analytique vaut 0,6604 nat ; écart-type sur 20 répétitions :
+Avec un posterior gaussien et un prior gaussien standard, le KL a une forme fermée : c'est l'expression donnée plus haut. Il existe aussi un estimateur Monte-Carlo, utile dès que l'une des deux lois n'est plus gaussienne (prior en mélange, flot normalisant, posterior discret). Mesuré sur le modèle β=1, dont le KL analytique vaut 0,6604 nat ; écart-type sur 20 répétitions :
 
 | Tirages par exemple | Moyenne MC | Écart-type | Erreur relative |
 |---|---|---|---|
@@ -135,7 +135,7 @@ Avec un posterior gaussien et un prior gaussien standard, le KL a une forme ferm
 | 64 | 0,6602 | 0,0050 | 0,8 % |
 | 1 024 | 0,6603 | 0,0012 | 0,2 % |
 
-L'estimateur est sans biais dès un seul tirage — sa moyenne est déjà à 0,7 % de la valeur exacte — mais son **bruit** à un tirage est de 7,2 %. Sur un terme de perte, ce bruit s'ajoute à celui du minilot et ralentit la convergence sans jamais lever d'erreur.
+L'estimateur est sans biais dès un seul tirage (sa moyenne est déjà à 0,7 % de la valeur exacte) mais son **bruit** à un tirage est de 7,2 %. Sur un terme de perte, ce bruit s'ajoute à celui du minilot et ralentit la convergence sans jamais lever d'erreur.
 
 La règle : **quand la forme fermée existe, utilise-la.** Gratuite, exacte, aucun bruit ajouté. Garde l'estimateur Monte-Carlo pour les cas où tu n'as pas le choix, et sache alors que ton gradient porte un bruit supplémentaire qu'il faudra compenser par un lot plus grand ou un pas plus petit.
 
@@ -178,6 +178,6 @@ print("dimensions actives :", int((kl_dim > 0.01).sum()), "/", K)
 
 Trois réflexes :
 
-1. **Traite β comme une hypothèse de bruit, pas comme un bouton.** β=2σ² : à β=1 sur des pixels dans [0, 1], tu déclares σ=0,707 et le modèle s'effondre à 3 dimensions actives sur 8, en deçà d'un auto-encodeur (confiance 0,469 contre 0,595). Calibre β ≈ 2× le carré du résidu atteignable — ici 0,03 — puis monte si tu veux privilégier la génération (0,762 de confiance à β=0,3, pour une reconstruction deux fois moins bonne).
+1. **Traite β comme une hypothèse de bruit, pas comme un bouton.** β=2σ² : à β=1 sur des pixels dans [0, 1], tu déclares σ=0,707 et le modèle s'effondre à 3 dimensions actives sur 8, en deçà d'un auto-encodeur (confiance 0,469 contre 0,595). Calibre β ≈ 2× le carré du résidu atteignable (ici 0,03) puis monte si tu veux privilégier la génération (0,762 de confiance à β=0,3, pour une reconstruction deux fois moins bonne).
 2. **Affiche le KL par dimension à chaque entraînement.** Une dimension à KL nul est morte. À β=1 et k=16, treize des seize dimensions étaient à zéro, et aucune erreur ne le signalait. C'est le seul diagnostic qui distingue un VAE qui apprend d'un VAE qui a renoncé.
 3. **Ne cherche pas l'effondrement du posterior dans la taille de ton décodeur en premier.** De 16 à 512 unités, les 8 dimensions sont restées actives à β=0,03 ; c'est β qui les a tuées. Le récit du « décodeur trop puissant » vise les décodeurs autorégressifs, pas un empilement de couches denses.

@@ -31,11 +31,11 @@ export default function LessonNotes({ lessonId }) {
   return (
     <div className="mt-8 pt-6 border-t border-ink-700">
       <div className="flex items-center justify-between mb-3">
-        <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
-          📝 Mes notes personnelles
+        <h3 className="text-sm font-semibold text-slate-400">
+          Mes notes personnelles
         </h3>
         {status === "saving" && <span className="text-xs text-slate-500">Enregistrement…</span>}
-        {status === "saved"  && <span className="text-xs text-emerald-400">✓ Sauvegardé</span>}
+        {status === "saved"  && <span className="text-xs text-emerald-400">Sauvegardé</span>}
       </div>
       <textarea
         value={text}

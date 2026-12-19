@@ -26,12 +26,12 @@ export default function LessonCompleteButton({ moduleId, lessonId, isLastLesson 
     return (
       <div className="flex flex-col gap-1">
         <span className="text-emerald-400 text-sm font-semibold">
-          ✅ Leçon complétée (+50 XP)
+          Leçon complétée (+50 XP)
         </span>
         {totalSeconds > 30 && (
           <span className="text-xs text-slate-500">
-            ⏱ {formatDuration(totalSeconds)} passées sur ce module
-            {justCompleted && isLastLesson && " — module terminé, bravo !"}
+            {formatDuration(totalSeconds)} passées sur ce module
+            {justCompleted && isLastLesson && ". Module terminé."}
           </span>
         )}
       </div>
@@ -45,7 +45,7 @@ export default function LessonCompleteButton({ moduleId, lessonId, isLastLesson 
       </button>
       {totalSeconds > 30 && (
         <span className="text-xs text-slate-500">
-          ⏱ {formatDuration(totalSeconds)} sur ce module
+          {formatDuration(totalSeconds)} sur ce module
         </span>
       )}
     </div>

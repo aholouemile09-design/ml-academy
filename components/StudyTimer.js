@@ -4,6 +4,7 @@ import { useState, useEffect, useRef, useCallback } from "react";
 import { useUserProgress } from "@/lib/userProgress";
 import { usePathname } from "next/navigation";
 import { loadTimerState, saveTimerState, clearTimerState, moduleFromPath } from "@/lib/studyTime";
+import Icone from "@/components/Icone";
 
 const HIDDEN_PATHS = ["/connexion", "/inscription"];
 
@@ -217,7 +218,7 @@ export default function StudyTimer() {
   const circumference = 2 * Math.PI * radius;
   const dashOffset = circumference * (1 - progress);
 
-  const ringColor = finished ? "#f87171" : running ? "#6366f1" : "#475569";
+  const ringColor = finished ? "#C2410C" : running ? "rgb(var(--accent-light))" : "rgb(var(--ink-600))";
 
   return (
     <>
@@ -229,13 +230,12 @@ export default function StudyTimer() {
       <div className="fixed bottom-6 left-6 z-40 flex flex-col items-start gap-2">
         {/* Panneau étendu */}
         {open && (
-          <div className="bg-ink-900 border border-ink-700 rounded-2xl shadow-2xl p-5 w-64 animate-fade-in">
+          <div className="bg-ink-900 border border-ink-700 rounded-2xl shadow-lg p-5 w-64 animate-fade-in">
             {finished ? (
               <div className="text-center space-y-3">
-                <div className="text-4xl animate-bounce">🎉</div>
                 <p className="text-white font-semibold">Temps écoulé !</p>
                 <p className="text-sm text-slate-400 leading-snug">
-                  Bravo pour ta session. Prends une vraie pause — lève-toi, étire-toi, hydrate-toi. 💧
+                  Bravo pour ta session. Prends une vraie pause : lève-toi, étire-toi, hydrate-toi.
                 </p>
                 <button onClick={handleReset} className="btn-primary text-sm w-full">
                   Nouvelle session
@@ -244,9 +244,9 @@ export default function StudyTimer() {
             ) : (
               <div className="space-y-4">
                 <div className="flex items-center justify-between">
-                  <p className="text-xs text-slate-500 font-semibold uppercase tracking-wide">Minuteur d'étude</p>
+                  <p className="text-sm text-slate-500 font-semibold">Minuteur d'étude</p>
                   {planMinutes > 0 && (
-                    <span className="text-xs text-accent-light bg-accent/10 px-2 py-0.5 rounded-full">
+                    <span className="text-xs text-accent-light bg-accent/10 px-2 py-0.5 rounded-md">
                       Plan: {planMinutes} min
                     </span>
                   )}
@@ -256,7 +256,7 @@ export default function StudyTimer() {
                 <div className="flex justify-center">
                   <div className="relative w-28 h-28 flex items-center justify-center">
                     <svg className="absolute inset-0 -rotate-90" viewBox="0 0 56 56">
-                      <circle cx="28" cy="28" r={radius} fill="none" stroke="#1e293b" strokeWidth="4" />
+                      <circle cx="28" cy="28" r={radius} fill="none" stroke="rgb(var(--ink-700))" strokeWidth="4" />
                       <circle
                         cx="28" cy="28" r={radius} fill="none"
                         stroke={ringColor} strokeWidth="4"
@@ -266,7 +266,7 @@ export default function StudyTimer() {
                         style={{ transition: "stroke-dashoffset 1s linear, stroke 0.3s" }}
                       />
                     </svg>
-                    <span className={`text-2xl font-mono font-bold ${running ? "text-white" : "text-slate-400"}`}>
+                    <span className={`text-2xl tabular-nums font-bold ${running ? "text-white" : "text-slate-400"}`}>
                       {formatTime(remaining)}
                     </span>
                   </div>
@@ -276,11 +276,11 @@ export default function StudyTimer() {
                 <div className="flex gap-2 justify-center">
                   {!running ? (
                     <button onClick={handleStart} className="btn-primary text-sm flex-1">
-                      ▶ {remaining < totalSeconds ? "Reprendre" : "Démarrer"}
+                      {remaining < totalSeconds ? "Reprendre" : "Démarrer"}
                     </button>
                   ) : (
                     <button onClick={handlePause} className="btn-secondary text-sm flex-1">
-                      ⏸ Pause
+                      Pause
                     </button>
                   )}
                   <button onClick={handleReset} className="btn-secondary text-sm px-3" title="Réinitialiser">
@@ -295,7 +295,7 @@ export default function StudyTimer() {
                     <div className="flex flex-wrap gap-1.5">
                       {PRESETS.map(m => (
                         <button key={m} onClick={() => applyMinutes(m)}
-                          className={`text-xs px-2.5 py-1 rounded-lg border transition-all ${
+                          className={`text-xs px-2.5 py-1 rounded-lg border transition-colors ${
                             totalSeconds === m * 60
                               ? "border-accent bg-accent/15 text-white"
                               : "border-ink-700 text-slate-500 hover:border-accent/40"
@@ -322,11 +322,11 @@ export default function StudyTimer() {
         <button
           onClick={() => setOpen(o => !o)}
           aria-label="Minuteur d'étude"
-          className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg hover:scale-110 transition-transform relative ${
+          className={`w-14 h-14 rounded-full flex items-center justify-center shadow-lg transition-transform relative ${
             finished
-              ? "bg-gradient-to-br from-rose-500 to-orange-500 animate-pulse"
+              ? "bg-accent text-white"
               : running
-              ? "bg-accent"
+              ? "bg-accent text-white"
               : "bg-ink-800 border border-ink-700"
           }`}
         >
@@ -346,7 +346,7 @@ export default function StudyTimer() {
               />
             </svg>
           ) : null}
-          <span className="text-xl relative z-10">{finished ? "🎉" : "⏱️"}</span>
+          <span className="text-xl relative z-10"><Icone nom={finished ? "coche" : "minuteur"} /></span>
         </button>
 
         <style>{`

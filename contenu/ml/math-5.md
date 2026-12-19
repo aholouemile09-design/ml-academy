@@ -1,38 +1,38 @@
-Choisir une distribution n'est pas un geste décoratif : c'est affirmer quelque chose sur la façon dont tes données sont produites. Cette affirmation décide ensuite de ta fonction de coût, de ton initialisation et de la validité de tes tests. On la fait toujours — la seule question est de savoir si on la fait consciemment.
+Choisir une distribution n'est pas un geste décoratif : c'est affirmer quelque chose sur la façon dont tes données sont produites. Cette affirmation décide ensuite de ta fonction de coût, de ton initialisation et de la validité de tes tests. On la fait toujours : la seule question est de savoir si on la fait consciemment.
 
 ## Discret ou continu, d'abord
 
 Une variable **discrète** prend des valeurs séparées qu'on peut compter : 0, 1, 2 clients. On parle de la probabilité d'une valeur précise, P(X = 3).
 
-Une variable **continue** prend n'importe quelle valeur d'un intervalle : une durée, une température. Là, P(X = 3.000…) vaut zéro — il faut raisonner sur des intervalles, P(2.9 < X < 3.1). La courbe qu'on trace est une **densité**, et c'est l'aire sous la courbe qui est une probabilité, pas sa hauteur.
+Une variable **continue** prend n'importe quelle valeur d'un intervalle : une durée, une température. Là, P(X = 3.000…) vaut zéro : il faut raisonner sur des intervalles, P(2.9 < X < 3.1). La courbe qu'on trace est une **densité**, et c'est l'aire sous la courbe qui est une probabilité, pas sa hauteur.
 
 Confondre les deux mène à des absurdités discrètes, comme une « probabilité » supérieure à 1 lue sur une densité.
 
 ## Les lois de comptage
 
-**Bernoulli** — une épreuve, deux issues, probabilité p. Une pièce tombe sur pile. C'est l'atome dont les autres sont faites.
+**Bernoulli** : une épreuve, deux issues, probabilité p. Une pièce tombe sur pile. C'est l'atome dont les autres sont faites.
 
-**Binomiale** — le nombre de succès sur n épreuves indépendantes et identiques. Le nombre de pièces défectueuses dans un lot de 200, si chacune a la même probabilité d'être mauvaise. Espérance np, variance np(1−p).
+**Binomiale** : le nombre de succès sur n épreuves indépendantes et identiques. Le nombre de pièces défectueuses dans un lot de 200, si chacune a la même probabilité d'être mauvaise. Espérance np, variance np(1−p).
 
 Les deux hypothèses dans « indépendantes et identiques » ne sont pas de la décoration. Si les pièces sortent de la même machine qui se dérègle progressivement, elles ne sont ni l'une ni l'autre, et la binomiale sous-estimera les mauvais lots.
 
-**Poisson** — le nombre d'événements rares dans un intervalle fixe, quand il n'y a pas de nombre d'essais identifiable. Le nombre de fautes de frappe par page d'un manuscrit. Un seul paramètre, λ, qui est le taux moyen.
+**Poisson** : le nombre d'événements rares dans un intervalle fixe, quand il n'y a pas de nombre d'essais identifiable. Le nombre de fautes de frappe par page d'un manuscrit. Un seul paramètre, λ, qui est le taux moyen.
 
-Poisson a une signature que tu peux tester : **son espérance est égale à sa variance**, toutes deux valant λ. C'est un diagnostic gratuit. Calcule la moyenne et la variance de tes comptages ; si la variance est nettement plus grande, tes données sont **surdispersées** et Poisson est le mauvais modèle. En pratique c'est très fréquent, parce que le taux réel n'est pas constant — certaines pages sont plus difficiles que d'autres. La réponse habituelle est la loi binomiale négative, qui ajoute un paramètre pour absorber cet excès.
+Poisson a une signature que tu peux tester : **son espérance est égale à sa variance**, toutes deux valant λ. C'est un diagnostic gratuit. Calcule la moyenne et la variance de tes comptages ; si la variance est nettement plus grande, tes données sont **surdispersées** et Poisson est le mauvais modèle. En pratique c'est très fréquent, parce que le taux réel n'est pas constant : certaines pages sont plus difficiles que d'autres. La réponse habituelle est la loi binomiale négative, qui ajoute un paramètre pour absorber cet excès.
 
 ## Les lois de durée
 
-**Exponentielle** — le temps d'attente entre deux événements de Poisson. Un seul paramètre, le taux.
+**Exponentielle** : le temps d'attente entre deux événements de Poisson. Un seul paramètre, le taux.
 
 Sa propriété définitoire mérite qu'on s'y arrête, parce qu'elle est contre-intuitive et souvent fausse : elle est **sans mémoire**. Sachant qu'on a déjà attendu dix minutes, la loi du temps restant est exactement la même qu'au départ. Le passé n'informe pas l'avenir.
 
 C'est raisonnable pour un appel entrant dans un centre d'appels. C'est franchement faux pour une pièce mécanique : un roulement qui tourne depuis cinq ans est plus près de casser qu'un neuf. Utiliser une exponentielle pour modéliser de l'usure, c'est supposer que l'usure n'existe pas.
 
-**Weibull** — la généralisation qui règle ça, avec un paramètre de forme k :
+**Weibull** : la généralisation qui règle ça, avec un paramètre de forme k :
 
-- k < 1 — le taux de panne **décroît** : c'est la mortalité infantile, les défauts de fabrication qui se révèlent tôt. Plus ça dure, plus c'est fiable.
-- k = 1 — taux constant, on retombe exactement sur l'exponentielle.
-- k > 1 — le taux **croît** : c'est l'usure. Plus ça dure, plus ça risque de lâcher.
+- k < 1 (le taux de panne **décroît** : c'est la mortalité infantile, les défauts de fabrication qui se révèlent tôt). Plus ça dure, plus c'est fiable.
+- k = 1 : taux constant, on retombe exactement sur l'exponentielle.
+- k > 1, le taux **croît** : c'est l'usure. Plus ça dure, plus ça risque de lâcher.
 
 C'est le socle de l'analyse de survie, et donc des modèles de **churn** : « combien de temps avant que ce client parte ? » est mathématiquement le même problème que « combien de temps avant que cette pièce casse ? ».
 
@@ -50,13 +50,13 @@ Trois conséquences très concrètes :
 
 **Les anomalies détectées « à 3σ » n'ont plus de sens.** Sur une loi à queue lourde, des points à 5 ou 10σ sont parfaitement normaux. Un détecteur réglé sur la règle gaussienne crie en permanence.
 
-Le réflexe qui sauve : **passer l'axe en échelle logarithmique**. Beaucoup de ces distributions deviennent presque symétriques une fois le log pris — c'est la loi **log-normale** —, et redeviennent traitables par les outils usuels. Transformer la variable est souvent plus efficace que changer de modèle.
+Le réflexe qui sauve : **passer l'axe en échelle logarithmique**. Beaucoup de ces distributions deviennent presque symétriques une fois le log pris (c'est la loi **log-normale**), et redeviennent traitables par les outils usuels. Transformer la variable est souvent plus efficace que changer de modèle.
 
 ## Student, pour les petits échantillons
 
 La loi de Student ressemble à une normale aux queues plus épaisses. Son paramètre, le nombre de **degrés de liberté**, vaut typiquement n − 1.
 
-Elle sert quand on estime une moyenne sans connaître la vraie variance — c'est-à-dire presque toujours, puisqu'on estime aussi la variance sur l'échantillon. Cette incertitude supplémentaire doit se payer, et elle se paie en queues plus épaisses : les intervalles de confiance sont plus larges, donc plus honnêtes.
+Elle sert quand on estime une moyenne sans connaître la vraie variance, c'est-à-dire presque toujours, puisqu'on estime aussi la variance sur l'échantillon. Cette incertitude supplémentaire doit se payer, et elle se paie en queues plus épaisses : les intervalles de confiance sont plus larges, donc plus honnêtes.
 
 Quand n grandit, l'estimation de la variance devient fiable et Student converge vers la normale. Au-delà de 30 observations environ, la différence est négligeable. En dessous, l'ignorer donne des intervalles trop étroits et des conclusions trop assurées.
 
@@ -89,7 +89,7 @@ Quatre gestes, dans cet ordre.
 3. **Moyenne contre variance**, pour des comptages. Égales, Poisson tient ; variance bien plus grande, surdispersion.
 4. **L'échelle logarithmique.** Si l'histogramme du log ressemble à une cloche, tu tiens une log-normale et tu sais quoi faire.
 
-Le **QQ-plot** complète : il trace les quantiles observés contre les quantiles théoriques. Si les points suivent la diagonale, la loi supposée tient ; s'ils décrochent aux extrémités, les queues sont plus lourdes que supposé. C'est plus informatif qu'un test de normalité, qui rend un oui/non sans dire où ça cloche — et qui rejette tout dès que l'échantillon est gros.
+Le **QQ-plot** complète : il trace les quantiles observés contre les quantiles théoriques. Si les points suivent la diagonale, la loi supposée tient ; s'ils décrochent aux extrémités, les queues sont plus lourdes que supposé. C'est plus informatif qu'un test de normalité, qui rend un oui/non sans dire où ça cloche, et qui rejette tout dès que l'échantillon est gros.
 
 ## Au clavier
 

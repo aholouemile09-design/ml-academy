@@ -1,4 +1,4 @@
-Une figure Matplotlib est une image. Une figure Plotly est un programme accompagné de ses données. Presque tout ce qu'il faut savoir sur Plotly — ses forces, ses limites, et ses deux pièges sérieux — découle de cette seule différence.
+Une figure Matplotlib est une image. Une figure Plotly est un programme accompagné de ses données. Presque tout ce qu'il faut savoir sur Plotly (ses forces, ses limites, et ses deux pièges sérieux) découle de cette seule différence.
 
 ## Une figure Plotly est un objet JSON
 
@@ -13,7 +13,7 @@ print(fig)
 # })
 ```
 
-**`data`** est une liste de *traces* — une trace par série tracée. **`layout`** est tout le reste : axes, titres, légende, thème. C'est un arbre qu'on peut lire et modifier après coup, ce qui est très pratique :
+**`data`** est une liste de *traces* : une trace par série tracée. **`layout`** est tout le reste : axes, titres, légende, thème. C'est un arbre qu'on peut lire et modifier après coup, ce qui est très pratique :
 
 ```python
 fig.update_layout(height=600, template="plotly_dark")
@@ -33,7 +33,7 @@ Trois conséquences découlent directement de ce format, et ce sont elles qui co
 
 Deux portes d'entrée, et la différence entre elles provoque le blocage le plus fréquent.
 
-**`plotly.express`** prend un DataFrame et rend une figure **complète** — traces, mise en page, couleurs, légende, étiquettes d'axes déduites des noms de colonnes. Une ligne.
+**`plotly.express`** prend un DataFrame et rend une figure **complète** : traces, mise en page, couleurs, légende, étiquettes d'axes déduites des noms de colonnes. Une ligne.
 
 ```python
 fig = px.scatter(df, x="age", y="tarif", color="classe", facet_col="sexe")
@@ -46,7 +46,7 @@ fig = go.Figure()
 fig.add_trace(go.Scatter(x=df["age"], y=df["tarif"], mode="markers"))
 ```
 
-**Le blocage** : `make_subplots` attend des **traces**, et `px` rend une **figure**. On ne peut donc pas poser un `px.scatter` dans un panneau — c'est pour ça qu'un dashboard multi-panneaux s'écrit en `go`.
+**Le blocage** : `make_subplots` attend des **traces**, et `px` rend une **figure**. On ne peut donc pas poser un `px.scatter` dans un panneau : c'est pour ça qu'un dashboard multi-panneaux s'écrit en `go`.
 
 Mais il y a une sortie, et elle vaut d'être connue : une figure `px` **contient** ses traces, dans `fig.data`. On peut donc les extraire.
 
@@ -66,7 +66,7 @@ On garde la concision de `px` pour produire les traces, et le contrôle de `make
 
 `px` suppose des données **au format long** : une ligne par observation, une colonne par variable. C'est sa condition de fonctionnement, et c'est ce qui bloque quand on arrive avec un tableau de bord Excel.
 
-Un tableau large — une colonne par année — ne permet pas `color=`, parce qu'il n'existe aucune colonne contenant l'année.
+Un tableau large (une colonne par année) ne permet pas `color=`, parce qu'il n'existe aucune colonne contenant l'année.
 
 ```python
 # Large : une colonne par annee
@@ -78,7 +78,7 @@ long = large.melt(id_vars="mois", var_name="annee", value_name="ca")
 fig = px.line(long, x="mois", y="ca", color="annee")
 ```
 
-Toutes les fonctionnalités qui font l'intérêt de `px` — `color`, `facet_col`, `facet_row`, `animation_frame`, `size`, `symbol` — ont besoin d'**une colonne à faire correspondre**. `melt` est donc le passage obligé, et c'est le geste pandas le plus utile du module.
+Toutes les fonctionnalités qui font l'intérêt de `px` (`color`, `facet_col`, `facet_row`, `animation_frame`, `size`, `symbol`) ont besoin d'**une colonne à faire correspondre**. `melt` est donc le passage obligé, et c'est le geste pandas le plus utile du module.
 
 ## Le survol se conçoit, il ne s'obtient pas
 
@@ -98,7 +98,7 @@ En `go`, on écrit le gabarit :
 go.Scatter(
     x=df["age"], y=df["tarif"], mode="markers",
     customdata=df[["nom", "port"]],
-    hovertemplate="<b>%{customdata[0]}</b><br>âge %{x} — tarif %{y:.2f}<br>%{customdata[1]}<extra></extra>",
+    hovertemplate="<b>%{customdata[0]}</b><br>âge %{x} : tarif %{y:.2f}<br>%{customdata[1]}<extra></extra>",
 )
 ```
 
@@ -108,7 +108,7 @@ Et une option qui n'a aucun équivalent statique, sur une série temporelle :
 fig.update_layout(hovermode="x unified")
 ```
 
-Elle affiche, pour la date survolée, **la valeur de toutes les séries d'un coup**. Comparer cinq courbes à un instant donné est impossible sur un PNG — l'œil doit suivre cinq lignes jusqu'à une verticale imaginaire. C'est le cas où l'interactivité fait vraiment une différence de nature.
+Elle affiche, pour la date survolée, **la valeur de toutes les séries d'un coup**. Comparer cinq courbes à un instant donné est impossible sur un PNG : l'œil doit suivre cinq lignes jusqu'à une verticale imaginaire. C'est le cas où l'interactivité fait vraiment une différence de nature.
 
 **Le test qui tranche** : si le survol n'ajoute rien à ce que le graphique montre déjà, l'interactivité n'ajoute rien non plus.
 
@@ -122,7 +122,7 @@ print(pio.renderers.default)      # "notebook", "vscode", "browser", "png"...
 pio.renderers.default = "browser"
 ```
 
-`fig.show()` délègue au renderer courant, que Plotly devine d'après l'environnement — et il devine mal dans un terminal, dans certaines configurations de VS Code, ou derrière un notebook distant. Forcer `"browser"` règle la majorité des cas : la figure s'ouvre dans un onglet.
+`fig.show()` délègue au renderer courant, que Plotly devine d'après l'environnement, et il devine mal dans un terminal, dans certaines configurations de VS Code, ou derrière un notebook distant. Forcer `"browser"` règle la majorité des cas : la figure s'ouvre dans un onglet.
 
 Dans un script, préfère de toute façon écrire un fichier :
 
@@ -130,11 +130,11 @@ Dans un script, préfère de toute façon écrire un fichier :
 fig.write_html("analyse.html")
 ```
 
-Pour une **image** (`write_image`, ou un PNG dans un rapport), Plotly a besoin du paquet **kaleido**, installé séparément : il lance un navigateur sans interface pour faire le rendu. Si l'objectif final est un PNG dans un document, c'est un détour — Matplotlib le fait sans dépendance supplémentaire.
+Pour une **image** (`write_image`, ou un PNG dans un rapport), Plotly a besoin du paquet **kaleido**, installé séparément : il lance un navigateur sans interface pour faire le rendu. Si l'objectif final est un PNG dans un document, c'est un détour : Matplotlib le fait sans dépendance supplémentaire.
 
 ## La performance : `Scattergl`
 
-Par défaut, `go.Scatter` dessine en SVG : un élément par point. Ça s'écroule entre dix mille et cent mille points — l'onglet se fige, le zoom devient inutilisable.
+Par défaut, `go.Scatter` dessine en SVG : un élément par point. Ça s'écroule entre dix mille et cent mille points : l'onglet se fige, le zoom devient inutilisable.
 
 ```python
 go.Scattergl(x=x, y=y, mode="markers")          # WebGL, par le GPU
@@ -152,7 +152,7 @@ Au-delà, la bonne réponse n'est plus le mode de rendu mais l'**agrégation** :
 
 **Un mauvais graphique avec du zoom reste un mauvais graphique.** L'interactivité ne compense pas un choix de représentation inadapté, elle le rend juste plus long à constater.
 
-**L'interactivité ne cache rien, elle ajoute.** Le lecteur qui ne survole pas — c'est-à-dire la majorité — ne voit que l'**état par défaut**. Donc l'état par défaut doit déjà répondre à la question. Compter sur le survol pour faire passer l'information principale, c'est la réserver à ceux qui cherchent.
+**L'interactivité ne cache rien, elle ajoute.** Le lecteur qui ne survole pas, c'est-à-dire la majorité, ne voit que l'**état par défaut**. Donc l'état par défaut doit déjà répondre à la question. Compter sur le survol pour faire passer l'information principale, c'est la réserver à ceux qui cherchent.
 
 **Un dashboard n'est pas une analyse.** Douze panneaux sans question produisent douze graphiques que personne ne regarde. Un tableau de bord utile répond à une liste de questions écrites **avant** de l'ouvrir.
 
@@ -162,7 +162,7 @@ Au-delà, la bonne réponse n'est plus le mode de rendu mais l'**agrégation** :
 fig.write_html("rapport.html", include_plotlyjs="cdn")
 ```
 
-Par défaut, Plotly **embarque sa propre bibliothèque JavaScript** dans le fichier : environ trois mégaoctets avant même tes données. `include_plotlyjs="cdn"` la remplace par une balise `<script>` vers un CDN — le fichier tombe à quelques dizaines de kilooctets, mais exige une connexion à l'ouverture. Garde le défaut pour un fichier qui doit marcher hors ligne, passe en `"cdn"` pour tout le reste.
+Par défaut, Plotly **embarque sa propre bibliothèque JavaScript** dans le fichier : environ trois mégaoctets avant même tes données. `include_plotlyjs="cdn"` la remplace par une balise `<script>` vers un CDN : le fichier tombe à quelques dizaines de kilooctets, mais exige une connexion à l'ouverture. Garde le défaut pour un fichier qui doit marcher hors ligne, passe en `"cdn"` pour tout le reste.
 
 Et le rappel qui compte le plus : **ce fichier contient tes données**. Un HTML Plotly se transmet comme un export de table, pas comme une image.
 

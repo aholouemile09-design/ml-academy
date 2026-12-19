@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import Icone from "@/components/Icone";
 
 // ─────────────────────────────────────────────────────────────────────────────
 // DONNÉES — 3 spécialisations Master
@@ -13,15 +14,13 @@ const SPECIALIZATIONS = [
   // ══════════════════════════════════════════════════════════════════════════
   {
     id: "cloud",
-    icon: "☁️",
     title: "Cloud Computing & Architecture",
     subtitle: "Master en Cloud, Systèmes Distribués ou Cloud Engineering",
-    color: "from-sky-500 to-blue-600",
-    border: "border-sky-500/30",
-    bg: "bg-sky-500/5",
-    textColor: "text-sky-400",
+    border: "border-accent/30",
+    bg: "bg-accent/5",
+    textColor: "text-accent-light",
     tagline: "Le spécialiste qui fait tourner les infrastructures de demain.",
-    description: "Le Cloud est devenu l'épine dorsale de toute organisation tech. Un Master en Cloud t'ouvre les portes des postes de Cloud Architect, DevOps Senior ou Site Reliability Engineer — avec des salaires parmi les plus élevés du secteur tech au Canada.",
+    description: "Le Cloud est devenu l'épine dorsale de toute organisation tech. Un Master en Cloud t'ouvre les portes des postes de Cloud Architect, DevOps Senior ou Site Reliability Engineer, avec des salaires parmi les plus élevés du secteur tech au Canada.",
 
     prerequisites: [
       "Maîtrise de Linux & Shell (module Setup Pro CodeGraft Academy)",
@@ -34,7 +33,7 @@ const SPECIALIZATIONS = [
 
     roadmapAfterMLAcademy: [
       { step: "1", label: "Compléter le module Cloud/AWS de CodeGraft Academy", duration: "4 sem.", detail: "Fondations AWS, IAM, EC2, S3, Lambda, RDS" },
-      { step: "2", label: "AWS Solutions Architect Associate", duration: "2-3 mois", detail: "Certification reconnue mondialement — score minimum 720/1000" },
+      { step: "2", label: "AWS Solutions Architect Associate", duration: "2-3 mois", detail: "Certification reconnue mondialement : score minimum 720/1000" },
       { step: "3", label: "Kubernetes & Terraform", duration: "2 mois", detail: "Orchestration de conteneurs + IaC. Cours: KodeKloud ou A Cloud Guru" },
       { step: "4", label: "Projet capstone cloud", duration: "1 mois", detail: "Architecture complète (multi-tier app, CI/CD, monitoring, coûts optimisés)" },
       { step: "5", label: "Préparer le dossier Master", duration: "3-6 mois", detail: "Lettre de motivation, portfolio GitHub solide, lettre de recommandation, GRE si requis" },
@@ -42,7 +41,7 @@ const SPECIALIZATIONS = [
 
     universities: [
       {
-        country: "🇨🇦 Canada",
+        country: "Canada",
         schools: [
           {
             name: "University of Waterloo",
@@ -66,7 +65,7 @@ const SPECIALIZATIONS = [
           },
           {
             name: "University of British Columbia (UBC)",
-            program: "MEng Computer Science — Cloud & Distributed Systems",
+            program: "MEng Computer Science : Cloud & Distributed Systems",
             location: "Vancouver, Colombie-Britannique",
             duration: "1 an intensif",
             language: "Anglais",
@@ -81,12 +80,12 @@ const SPECIALIZATIONS = [
               letters: "2 lettres de recommandation",
               other: "Statement of Purpose détaillé",
             },
-            strengths: ["Vancouver — hub tech (Amazon, Microsoft, Apple offices)", "Recherche forte en systèmes distribués", "Multi-cultural, francophone bienvenu"],
+            strengths: ["Vancouver : hub tech (Amazon, Microsoft, Apple offices)", "Recherche forte en systèmes distribués", "Multi-cultural, francophone bienvenu"],
             scholarships: ["UBC Graduate Award", "NSERC (recherche)", "Bourses provinciales BC"],
           },
           {
             name: "Concordia University",
-            program: "MEng Computer Science — Cloud & Network",
+            program: "MEng Computer Science : Cloud & Network",
             location: "Montréal, Québec",
             duration: "1.5-2 ans",
             language: "Anglais (cours) / Montréal bilingue",
@@ -106,7 +105,7 @@ const SPECIALIZATIONS = [
           },
           {
             name: "Carleton University",
-            program: "MEng Systems & Computer Engineering — Cloud Infrastructure",
+            program: "MEng Systems & Computer Engineering : Cloud Infrastructure",
             location: "Ottawa, Ontario",
             duration: "1.5-2 ans",
             language: "Anglais",
@@ -119,7 +118,7 @@ const SPECIALIZATIONS = [
               english: "IELTS 6.5 / TOEFL 86+",
               portfolio: "Optionnel",
               letters: "2 lettres de recommandation",
-              other: "Partenariats gouvernement fédéral — opportunités uniques",
+              other: "Partenariats gouvernement fédéral : opportunités uniques",
             },
             strengths: ["Ottawa = capitale fédérale, emplois tech gouvernement", "Coûts raisonnables", "Spécialisation sécurité cloud disponible"],
             scholarships: ["Carleton Graduate Scholarship", "OGS Ontario"],
@@ -127,11 +126,11 @@ const SPECIALIZATIONS = [
         ],
       },
       {
-        country: "🌍 International (options)",
+        country: "International (options)",
         schools: [
           {
-            name: "Georgia Tech (USA — en ligne)",
-            program: "MSCS — Computing Systems (Cloud Track)",
+            name: "Georgia Tech (USA, en ligne)",
+            program: "MSCS : Computing Systems (Cloud Track)",
             location: "En ligne depuis le Canada",
             duration: "2-3 ans (à temps partiel)",
             language: "Anglais",
@@ -151,7 +150,7 @@ const SPECIALIZATIONS = [
           },
           {
             name: "ETH Zurich (Suisse)",
-            program: "MSc Computer Science — Distributed Systems",
+            program: "MSc Computer Science : Distributed Systems",
             location: "Zurich, Suisse",
             duration: "1.5-2 ans",
             language: "Anglais",
@@ -164,7 +163,7 @@ const SPECIALIZATIONS = [
               english: "IELTS 7.0 / TOEFL 100+",
               portfolio: "Publications ou projets exceptionnels",
               letters: "2-3 lettres académiques",
-              other: "Très sélectif — taux d'admission ~15%",
+              other: "Très sélectif : taux d'admission ~15%",
             },
             strengths: ["Presque gratuit", "Recherche world-class", "Réseau alumni exceptionnel"],
             scholarships: ["Excellence Scholarship ETH Foundation"],
@@ -188,10 +187,8 @@ const SPECIALIZATIONS = [
   // ══════════════════════════════════════════════════════════════════════════
   {
     id: "robotique",
-    icon: "🤖",
     title: "Robotique & Systèmes Autonomes",
     subtitle: "Master en Robotics, Autonomous Systems ou Mechatronics",
-    color: "from-emerald-500 to-teal-600",
     border: "border-emerald-500/30",
     bg: "bg-emerald-500/5",
     textColor: "text-emerald-400",
@@ -200,7 +197,7 @@ const SPECIALIZATIONS = [
 
     prerequisites: [
       "Deep Learning et Computer Vision (modules CodeGraft Academy)",
-      "Python solide — NumPy, OpenCV",
+      "Python solide : NumPy, OpenCV",
       "Notions de physique / mécanique (cinématique)",
       "Bases Linux et systèmes embarqués",
       "Idéalement : projet avec capteurs (Raspberry Pi, Arduino, ou simulation ROS)",
@@ -210,19 +207,19 @@ const SPECIALIZATIONS = [
     roadmapAfterMLAcademy: [
       { step: "1", label: "Maîtriser Computer Vision avancée", duration: "2-3 mois", detail: "OpenCV, détection d'objets YOLO, segmentation sémantique, depth estimation" },
       { step: "2", label: "Apprendre ROS2 (Robot Operating System)", duration: "2-3 mois", detail: "Publishers/Subscribers, navigation stack, Gazebo simulation. Tutoriels officiels ros2.org" },
-      { step: "3", label: "Reinforcement Learning basique", duration: "1-2 mois", detail: "CartPole, OpenAI Gym, DQN — les fondements des agents autonomes" },
+      { step: "3", label: "Reinforcement Learning basique", duration: "1-2 mois", detail: "CartPole, OpenAI Gym, DQN : les fondements des agents autonomes" },
       { step: "4", label: "Projet robotique concret", duration: "2-3 mois", detail: "Simulation Gazebo d'un robot mobile, ou vrai robot (TurtleBot), ou drone autonome simulé" },
-      { step: "5", label: "Maths avancées", duration: "Parallèle", detail: "Cinématique, matrices de rotation, quaternions — ressource : Modern Robotics (Northwestern, Coursera)" },
+      { step: "5", label: "Maths avancées", duration: "Parallèle", detail: "Cinématique, matrices de rotation, quaternions, ressource : Modern Robotics (Northwestern, Coursera)" },
       { step: "6", label: "Préparer le dossier", duration: "3-6 mois", detail: "Vidéo démo du robot, publications si possible, contact avec des professeurs avant l'application" },
     ],
 
     universities: [
       {
-        country: "🇨🇦 Canada",
+        country: "Canada",
         schools: [
           {
             name: "University of Toronto",
-            program: "MSc / MEng — Robotics & Computer Vision",
+            program: "MSc / MEng : Robotics & Computer Vision",
             location: "Toronto, Ontario",
             duration: "1-2 ans",
             language: "Anglais",
@@ -237,12 +234,12 @@ const SPECIALIZATIONS = [
               letters: "3 lettres de recommandation",
               other: "Contact avec un superviseur avant l'application (quasi obligatoire pour MSc)",
             },
-            strengths: ["Centre UTIAS (Institute for Aerospace Studies) — recherche robotique d'élite", "Proximity avec Autonomy Lab, Vector Institute AI", "Toronto = 2e plus grand hub tech Amérique du Nord"],
+            strengths: ["Centre UTIAS (Institute for Aerospace Studies) : recherche robotique d'élite", "Proximity avec Autonomy Lab, Vector Institute AI", "Toronto = 2e plus grand hub tech Amérique du Nord"],
             scholarships: ["NSERC (recherche)", "Ontario Graduate Scholarship", "Fellowships internes UofT"],
           },
           {
             name: "McGill University",
-            program: "MSc Electrical & Computer Engineering — Robotics",
+            program: "MSc Electrical & Computer Engineering : Robotics",
             location: "Montréal, Québec",
             duration: "1.5-2 ans",
             language: "Anglais",
@@ -262,7 +259,7 @@ const SPECIALIZATIONS = [
           },
           {
             name: "Université de Montréal / Polytechnique",
-            program: "MSc Génie Informatique — Systèmes Intelligents",
+            program: "MSc Génie Informatique : Systèmes Intelligents",
             location: "Montréal, Québec",
             duration: "2 ans",
             language: "Français (principal)",
@@ -275,14 +272,14 @@ const SPECIALIZATIONS = [
               english: "Non requis si dossier en français",
               portfolio: "Portfolio technique recommandé",
               letters: "2 lettres de recommandation",
-              other: "Option unique si tu parles français — frais drastiquement réduits",
+              other: "Option unique si tu parles français : frais drastiquement réduits",
             },
             strengths: ["Accès direct à Mila (plus grand labo IA monde francophone)", "Lien avec ETS Montréal robotique", "Frais très réduits si francophone"],
             scholarships: ["FRQNT", "Bourse d'excellence Polytechnique", "Bourses gouvernement Québec"],
           },
           {
             name: "University of Waterloo",
-            program: "MEng Systems Design Engineering — Mechatronics & Robotics",
+            program: "MEng Systems Design Engineering : Mechatronics & Robotics",
             location: "Waterloo, Ontario",
             duration: "1-1.5 ans",
             language: "Anglais",
@@ -303,7 +300,7 @@ const SPECIALIZATIONS = [
         ],
       },
       {
-        country: "🌍 International (options)",
+        country: "International (options)",
         schools: [
           {
             name: "Carnegie Mellon University (USA)",
@@ -320,9 +317,9 @@ const SPECIALIZATIONS = [
               english: "TOEFL 100+",
               portfolio: "Publications ou projets robotiques exceptionnels",
               letters: "3 lettres académiques",
-              other: "Très sélectif et cher — viser si excellence confirmée",
+              other: "Très sélectif et cher : viser si excellence confirmée",
             },
-            strengths: ["Robotics Institute — #1 mondial absolu", "Alumni: Waymo, Boston Dynamics, NASA"],
+            strengths: ["Robotics Institute : #1 mondial absolu", "Alumni: Waymo, Boston Dynamics, NASA"],
             scholarships: ["RA/TA (Research/Teaching Assistant) = frais couverts si thèse"],
           },
           {
@@ -342,7 +339,7 @@ const SPECIALIZATIONS = [
               letters: "2 lettres",
               other: "Programme entièrement en anglais, frais quasi nuls",
             },
-            strengths: ["Gratuit — exceptionnel", "BMW, Siemens, MAN juste à côté", "Recherche CV et robotique world-class"],
+            strengths: ["Gratuit : exceptionnel", "BMW, Siemens, MAN juste à côté", "Recherche CV et robotique world-class"],
             scholarships: ["DAAD (aide voyage allemand)", "Deutschlandstipendium"],
           },
         ],
@@ -353,7 +350,7 @@ const SPECIALIZATIONS = [
     roles: ["Robotics Software Engineer", "Autonomous Systems Engineer", "Computer Vision Engineer", "ROS Developer", "Drone Software Engineer"],
     certifications: [
       { name: "ROS2 Certifié (Robot Operating System)", priority: "Très valorisée" },
-      { name: "NVIDIA Deep Learning Institute — Jetson / Robotics", priority: "Pratique" },
+      { name: "NVIDIA Deep Learning Institute : Jetson / Robotics", priority: "Pratique" },
       { name: "AWS Robomaker Certification", priority: "Cloud + Robotique" },
     ],
   },
@@ -363,19 +360,17 @@ const SPECIALIZATIONS = [
   // ══════════════════════════════════════════════════════════════════════════
   {
     id: "pipelines",
-    icon: "🔁",
     title: "Data Engineering & Pipelines ML",
     subtitle: "Master en Data Engineering, Big Data ou MLOps",
-    color: "from-violet-500 to-purple-600",
-    border: "border-violet-500/30",
-    bg: "bg-violet-500/5",
-    textColor: "text-violet-400",
+    border: "border-accent/30",
+    bg: "bg-accent/5",
+    textColor: "text-accent-light",
     tagline: "Les ingénieurs qui font tourner les données à l'échelle de millions d'enregistrements par seconde.",
     description: "Le Data Engineer est l'un des rôles les plus demandés et les mieux payés du secteur tech. Il conçoit et maintient les pipelines qui alimentent les modèles ML, les dashboards et les décisions business. Un Master en Data Engineering te positionne pour des postes d'architecte données ou de Lead Data Engineer en 3-5 ans.",
 
     prerequisites: [
       "SQL avancé (module SQL de CodeGraft Academy + fenêtres, CTEs, optimisation)",
-      "Python solid — pandas, PySpark basique",
+      "Python solid : pandas, PySpark basique",
       "Docker & CI/CD (module MLOps CodeGraft Academy)",
       "Notions de bases de données (relationnelles + NoSQL)",
       "Un pipeline ETL fonctionnel sur projet portfolio",
@@ -393,7 +388,7 @@ const SPECIALIZATIONS = [
 
     universities: [
       {
-        country: "🇨🇦 Canada",
+        country: "Canada",
         schools: [
           {
             name: "University of British Columbia (UBC)",
@@ -410,7 +405,7 @@ const SPECIALIZATIONS = [
               english: "IELTS 6.5 / TOEFL 90+",
               portfolio: "Projet data / pipeline GitHub très valorisé",
               letters: "2 lettres de recommandation",
-              other: "10 mois — très dense et pratique, orienté industrie",
+              other: "10 mois : très dense et pratique, orienté industrie",
             },
             strengths: ["Programme orienté industrie #1 Canada", "Capstone project avec une vraie entreprise", "Réseau alumni très actif Vancouver", "Amazon, Microsoft, Hootsuite recrutent directement"],
             scholarships: ["Bourses d'excellence UBC MDS", "NSERC si passage en recherche", "BC Graduate Scholarship"],
@@ -430,14 +425,14 @@ const SPECIALIZATIONS = [
               english: "IELTS 6.5 / TOEFL 93+",
               portfolio: "Portfolio technique requis",
               letters: "3 lettres de recommandation",
-              other: "Programme très compétitif — mets en avant tes projets pipelines",
+              other: "Programme très compétitif : mets en avant tes projets pipelines",
             },
             strengths: ["Prestige #1 Canada", "Vector Institute (IA) à côté", "Réseau RBC, TD, Shopify, etc."],
             scholarships: ["OGS Ontario", "UofT Fellowship", "NSERC"],
           },
           {
             name: "McGill University",
-            program: "MSc Computer Science — Data Systems & Engineering",
+            program: "MSc Computer Science : Data Systems & Engineering",
             location: "Montréal, Québec",
             duration: "1.5-2 ans",
             language: "Anglais",
@@ -457,7 +452,7 @@ const SPECIALIZATIONS = [
           },
           {
             name: "Simon Fraser University (SFU)",
-            program: "MSc Computing Science — Big Data & Cloud Systems",
+            program: "MSc Computing Science : Big Data & Cloud Systems",
             location: "Burnaby / Vancouver, BC",
             duration: "2 ans",
             language: "Anglais",
@@ -470,7 +465,7 @@ const SPECIALIZATIONS = [
               english: "IELTS 6.5 / TOEFL 93+",
               portfolio: "Portfolio recommandé",
               letters: "2-3 lettres",
-              other: "Moins compétitif que UBC — bon point d'entrée",
+              other: "Moins compétitif que UBC : bon point d'entrée",
             },
             strengths: ["SFU Surrey campus = hub tech croissant", "Tarifs plus accessibles que UBC", "Programmes flexibles avec options Big Data"],
             scholarships: ["SFU Graduate Fellowship", "NSERC", "BC Graduate Scholarship"],
@@ -478,10 +473,10 @@ const SPECIALIZATIONS = [
         ],
       },
       {
-        country: "🌍 International (options)",
+        country: "International (options)",
         schools: [
           {
-            name: "Georgia Tech OMSA (USA — en ligne)",
+            name: "Georgia Tech OMSA (USA, en ligne)",
             program: "MS Analytics",
             location: "En ligne depuis le Canada",
             duration: "2-3 ans (temps partiel)",
@@ -495,14 +490,14 @@ const SPECIALIZATIONS = [
               english: "Pas de TOEFL si diplôme anglais",
               portfolio: "SQL + Python + statistiques démontrable",
               letters: "3 lettres",
-              other: "Idéal pour les gens qui travaillent — très flexible",
+              other: "Idéal pour les gens qui travaillent : très flexible",
             },
             strengths: ["Meilleur rapport qualité/prix monde pour Analytics", "Faisable en travaillant à temps plein", "Diplôme identique au présentiel"],
             scholarships: ["Non disponible international en ligne"],
           },
           {
             name: "Delft University of Technology (Pays-Bas)",
-            program: "MSc Computer Science — Data Engineering",
+            program: "MSc Computer Science : Data Engineering",
             location: "Delft, Pays-Bas",
             duration: "2 ans",
             language: "Anglais",
@@ -511,11 +506,11 @@ const SPECIALIZATIONS = [
             ranking: "Top 60 mondial Engineering",
             url: "https://www.tudelft.nl/onderwijs/opleidingen/masters/cs/msc-computer-science",
             conditions: {
-              gpa: "Bon dossier — pas de GPA minimum strict",
+              gpa: "Bon dossier : pas de GPA minimum strict",
               english: "IELTS 6.5 / TOEFL 90+",
               portfolio: "Projets data engineering requis",
               letters: "2 lettres",
-              other: "Europe + moins cher que Canada — bonne alternative",
+              other: "Europe + moins cher que Canada : bonne alternative",
             },
             strengths: ["Shell, ASML, Booking.com recrutent directement", "Moins cher qu'en Amérique du Nord", "Visa post-diplôme EU facilité"],
             scholarships: ["Holland Scholarship (~5 000 EUR)", "Erasmus+"],
@@ -529,7 +524,7 @@ const SPECIALIZATIONS = [
     certifications: [
       { name: "Databricks Certified Associate Developer (PySpark)", priority: "Indispensable" },
       { name: "Google Professional Data Engineer", priority: "Très valorisée" },
-      { name: "AWS Certified Data Analytics — Specialty", priority: "Pour environnements AWS" },
+      { name: "AWS Certified Data Analytics, Specialty", priority: "Pour environnements AWS" },
       { name: "dbt Certified Developer", priority: "Montée en puissance rapide" },
     ],
   },
@@ -558,13 +553,13 @@ function UniversityCard({ school }) {
             <h4 className="font-bold text-white">{school.name}</h4>
             <p className="text-sm text-slate-400 mt-0.5">{school.program}</p>
             <div className="flex flex-wrap gap-3 mt-2 text-xs text-slate-500">
-              <span>📍 {school.location}</span>
-              <span>⏱ {school.duration}</span>
-              <span>💰 {school.tuition}</span>
-              <span>🗣 {school.language}</span>
+              <span>{school.location}</span>
+              <span>{school.duration}</span>
+              <span>{school.tuition}</span>
+              <span>{school.language}</span>
             </div>
           </div>
-          <span className="text-slate-500 shrink-0">{open ? "▲" : "▼"}</span>
+          <span className="text-slate-500 shrink-0"><Icone nom={open ? "haut" : "bas"} /></span>
         </div>
         <p className="text-xs text-slate-500 mt-2 italic">Classement : {school.ranking}</p>
       </button>
@@ -573,7 +568,7 @@ function UniversityCard({ school }) {
         <div className="px-5 pb-5 border-t border-ink-700 pt-4 space-y-4">
           {/* Conditions d'admission */}
           <div>
-            <p className="text-xs text-slate-500 uppercase font-semibold mb-2">📋 Conditions d'admission</p>
+            <p className="text-sm text-slate-500 font-semibold mb-2">Conditions d'admission</p>
             <div className="space-y-1.5 bg-ink-950 rounded-xl p-4">
               <ConditionRow label="GPA requis" value={school.conditions.gpa} />
               <ConditionRow label="Langue" value={school.conditions.english} />
@@ -585,11 +580,11 @@ function UniversityCard({ school }) {
 
           {/* Points forts */}
           <div>
-            <p className="text-xs text-slate-500 uppercase font-semibold mb-2">⭐ Points forts</p>
+            <p className="text-sm text-slate-500 font-semibold mb-2">Points forts</p>
             <ul className="space-y-1">
               {school.strengths.map((s, i) => (
                 <li key={i} className="text-sm text-slate-300 flex gap-2">
-                  <span className="text-emerald-400 shrink-0">✓</span>{s}
+                  <span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span>{s}
                 </li>
               ))}
             </ul>
@@ -597,11 +592,11 @@ function UniversityCard({ school }) {
 
           {/* Bourses */}
           <div>
-            <p className="text-xs text-slate-500 uppercase font-semibold mb-2">🎓 Bourses & financement</p>
+            <p className="text-sm text-slate-500 font-semibold mb-2">Bourses & financement</p>
             <ul className="space-y-1">
               {school.scholarships.map((s, i) => (
-                <li key={i} className="text-sm text-slate-400 flex gap-2">
-                  <span className="text-amber-400 shrink-0">💰</span>{s}
+                <li key={i} className="text-sm text-slate-400">
+                  {s}
                 </li>
               ))}
             </ul>
@@ -609,7 +604,7 @@ function UniversityCard({ school }) {
 
           <a href={school.url} target="_blank" rel="noopener noreferrer"
             className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 border border-accent/30 text-accent-light text-sm font-semibold hover:bg-accent/20 transition-colors">
-            Voir le programme officiel ↗
+            Voir le programme officiel
           </a>
         </div>
       )}
@@ -632,22 +627,22 @@ function SpecializationTab({ spec }) {
         <p className="text-lg font-bold text-white mb-2">{spec.tagline}</p>
         <p className="text-slate-300 text-sm leading-relaxed">{spec.description}</p>
         <div className="flex flex-wrap gap-4 mt-4 text-sm">
-          <span className="text-slate-400">💰 Cible salariale post-Master : <strong className="text-white">{spec.salaryTarget}</strong></span>
+          <span className="text-slate-400">Cible salariale post-Master : <strong className="text-white">{spec.salaryTarget}</strong></span>
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
           {spec.roles.map(r => (
-            <span key={r} className="text-xs px-2 py-1 rounded-lg bg-black/20 text-slate-300">{r}</span>
+            <span key={r} className="text-xs px-2 py-1 rounded-lg bg-ink-800 text-slate-300">{r}</span>
           ))}
         </div>
       </div>
 
       {/* Prérequis */}
       <div className="card p-5 mb-6">
-        <p className="text-xs text-slate-500 uppercase font-semibold mb-3">✅ Prérequis avant de postuler</p>
+        <p className="text-sm text-slate-500 font-semibold mb-3">Prérequis avant de postuler</p>
         <div className="grid sm:grid-cols-2 gap-2">
           {spec.prerequisites.map((p, i) => (
             <div key={i} className="flex gap-2 text-sm text-slate-300">
-              <span className={`${spec.textColor} shrink-0`}>→</span>{p}
+              {p}
             </div>
           ))}
         </div>
@@ -684,7 +679,7 @@ function SpecializationTab({ spec }) {
               <div className="pb-4 flex-1">
                 <div className="flex items-center gap-3 flex-wrap">
                   <h3 className="font-semibold text-white text-sm">{step.label}</h3>
-                  <span className={`text-xs px-2 py-0.5 rounded-full border ${spec.border} ${spec.bg} ${spec.textColor}`}>
+                  <span className={`text-xs px-2 py-0.5 rounded-md border ${spec.border} ${spec.bg} ${spec.textColor}`}>
                     {step.duration}
                   </span>
                 </div>
@@ -699,7 +694,7 @@ function SpecializationTab({ spec }) {
       {section === "univs" && (
         <div className="space-y-6">
           <p className="text-xs text-slate-600 bg-ink-800 border border-ink-700 rounded-xl px-4 py-3">
-            ⚠️ Les conditions et frais de scolarité peuvent changer. Vérifie toujours sur le site officiel de l'université avant de postuler.
+            Les conditions et frais de scolarité peuvent changer. Vérifie toujours sur le site officiel de l'université avant de postuler.
           </p>
           {spec.universities.map(group => (
             <div key={group.country}>
@@ -727,7 +722,7 @@ function SpecializationTab({ spec }) {
               <div className="flex-1">
                 <p className="font-medium text-white text-sm">{c.name}</p>
               </div>
-              <span className={`text-xs px-2 py-1 rounded-full border ${spec.border} ${spec.bg} ${spec.textColor} whitespace-nowrap`}>
+              <span className={`text-xs px-2 py-1 rounded-md border ${spec.border} ${spec.bg} ${spec.textColor} whitespace-nowrap`}>
                 {c.priority}
               </span>
             </div>
@@ -748,11 +743,11 @@ export default function MastersPage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-12">
       {/* Header */}
       <div className="mb-10">
-        <Link href="/aller-plus-loin" className="text-sm text-slate-400 hover:text-white mb-4 inline-block">← Aller plus loin</Link>
-        <span className="inline-block px-3 py-1 rounded-full border border-accent/30 bg-accent/10 text-accent-light text-xs font-semibold mb-4">
-          🎓 Après le parcours CodeGraft Academy — Phase 2+
+        <Link href="/aller-plus-loin" className="text-sm text-slate-400 hover:text-white mb-4 block w-fit">Aller plus loin</Link>
+        <span className="inline-block px-3 py-1 rounded-md border border-accent/30 bg-accent/10 text-accent-light text-xs font-semibold mb-4">
+          Après le parcours CodeGraft Academy : Phase 2+
         </span>
-        <h1 className="text-3xl font-bold text-white mb-3">Se spécialiser — Master</h1>
+        <h1 className="text-3xl font-bold text-white mb-3">Se spécialiser : Master</h1>
         <p className="text-slate-400 max-w-2xl leading-relaxed">
           Une fois les fondations ML/Web maîtrisées, voici 3 voies de spécialisation vers un Master.
           Chaque spécialité inclut le chemin complet, les universités recommandées au Canada (et quelques
@@ -764,12 +759,11 @@ export default function MastersPage() {
       <div className="grid sm:grid-cols-3 gap-3 mb-8">
         {SPECIALIZATIONS.map((spec, i) => (
           <button key={spec.id} onClick={() => setActiveSpec(i)}
-            className={`p-4 rounded-2xl border text-left transition-all ${
+            className={`p-4 rounded-2xl border text-left transition-colors ${
               activeSpec === i
                 ? `${spec.border} ${spec.bg}`
                 : "border-ink-700 hover:border-ink-600 bg-ink-900"
             }`}>
-            <div className="text-3xl mb-2">{spec.icon}</div>
             <p className={`font-bold text-sm ${activeSpec === i ? "text-white" : "text-slate-300"}`}>{spec.title}</p>
             <p className="text-xs text-slate-500 mt-1">{spec.salaryTarget}</p>
           </button>
@@ -781,15 +775,15 @@ export default function MastersPage() {
 
       {/* Note finale */}
       <div className="mt-10 card p-6 border-amber-500/20 bg-amber-500/5 text-center">
-        <p className="text-amber-400 font-semibold mb-2">💡 Conseil du parcours</p>
+        <p className="text-amber-400 font-semibold mb-2">Conseil du parcours</p>
         <p className="text-slate-300 text-sm max-w-2xl mx-auto">
           Ne postule pas au Master avant d'avoir au moins 2-3 projets solides sur GitHub dans la spécialité choisie.
           Un dossier avec des projets concrets démontrables pèse souvent plus qu'une note parfaite.
           Discute avec le tuteur AI pour valider ton niveau avant de postuler.
         </p>
         <div className="flex gap-3 justify-center mt-4 flex-wrap">
-          <Link href="/tuteur" className="btn-primary text-sm">🤖 Valider mon niveau avec le tuteur</Link>
-          <Link href="/projets" className="btn-secondary text-sm">🛠 Voir les projets portfolio</Link>
+          <Link href="/tuteur" className="btn-primary text-sm">Valider mon niveau avec le tuteur</Link>
+          <Link href="/projets" className="btn-secondary text-sm">Voir les projets portfolio</Link>
         </div>
       </div>
     </div>

@@ -9,17 +9,6 @@ const levelColor = {
   avance: "text-rose-400 bg-rose-500/10 border-rose-500/30",
 };
 
-const typeIcon = {
-  Documentation: "📄",
-  Cours: "🎓",
-  "Cours interactif": "💻",
-  Livre: "📚",
-  "Livre interactif": "📖",
-  Vidéo: "🎥",
-  Certification: "🏅",
-  Référence: "🗺",
-};
-
 export default function Ressources() {
   const [search, setSearch] = useState("");
   const [category, setCategory] = useState("Tous");
@@ -32,7 +21,7 @@ export default function Ressources() {
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
       <h1 className="text-3xl font-bold text-white mb-1">Bibliothèque de Ressources</h1>
       <p className="text-slate-400 mb-8">
-        {RESOURCES.length} ressources vérifiées, gratuites et légales — toutes issues des meilleures sources de l'industrie.
+        {RESOURCES.length} ressources vérifiées, gratuites et légales : toutes issues des meilleures sources de l'industrie.
       </p>
 
       {/* Filtres */}
@@ -63,7 +52,7 @@ export default function Ressources() {
               type="checkbox"
               checked={freeOnly}
               onChange={(e) => setFreeOnly(e.target.checked)}
-              className="accent-[#D9AE5F]"
+              className="accent-accent"
             />
             Gratuit uniquement
           </label>
@@ -82,17 +71,16 @@ export default function Ressources() {
             className="card p-5 flex flex-col hover:border-accent/50 transition-colors group"
           >
             <div className="flex items-start justify-between gap-2 mb-2">
-              <span className="text-xl">{typeIcon[r.type] || "📌"}</span>
               <div className="flex gap-1.5 flex-wrap justify-end">
-                <span className={`text-xs px-2 py-0.5 rounded-full border ${levelColor[r.level]}`}>
+                <span className={`text-xs px-2 py-0.5 rounded-md border ${levelColor[r.level]}`}>
                   {r.level}
                 </span>
                 {r.free ? (
-                  <span className="text-xs px-2 py-0.5 rounded-full border border-emerald-500/30 text-emerald-400 bg-emerald-500/10">
+                  <span className="text-xs px-2 py-0.5 rounded-md border border-emerald-500/30 text-emerald-400 bg-emerald-500/10">
                     Gratuit
                   </span>
                 ) : (
-                  <span className="text-xs px-2 py-0.5 rounded-full border border-amber-500/30 text-amber-400 bg-amber-500/10">
+                  <span className="text-xs px-2 py-0.5 rounded-md border border-amber-500/30 text-amber-400 bg-amber-500/10">
                     Payant
                   </span>
                 )}
@@ -104,7 +92,7 @@ export default function Ressources() {
             <p className="text-xs text-accent-light mb-2">{r.source}</p>
             <p className="text-sm text-slate-400 flex-1">{r.description}</p>
             {r.note && (
-              <p className="text-xs text-amber-400 mt-2 italic">ℹ {r.note}</p>
+              <p className="text-xs text-amber-400 mt-2 italic">{r.note}</p>
             )}
             <div className="flex flex-wrap gap-1.5 mt-3">
               {r.tags.slice(0, 4).map((t) => (
@@ -114,7 +102,7 @@ export default function Ressources() {
               ))}
             </div>
             <div className="mt-3 text-xs text-accent-light group-hover:underline flex items-center gap-1">
-              Ouvrir la ressource →
+              Ouvrir la ressource
             </div>
           </a>
         ))}
@@ -122,13 +110,12 @@ export default function Ressources() {
 
       {results.length === 0 && (
         <div className="text-center py-16 text-slate-500">
-          <p className="text-4xl mb-4">🔍</p>
           <p>Aucune ressource trouvée pour cette recherche.</p>
         </div>
       )}
 
       <div className="mt-12 card p-6 bg-accent/5 border-accent/20">
-        <h3 className="font-bold text-white mb-2">⚖️ Mentions légales</h3>
+        <h3 className="font-bold text-white mb-2">Mentions légales</h3>
         <p className="text-sm text-slate-400">
           Toutes les ressources listées sont des ressources officielles, de la documentation libre, des livres en open access ou des plateformes pédagogiques reconnues. Aucun contenu piraté, aucun lien vers des ressources payantes obtenues illégalement. Les ressources marquées "Payant" renvoient directement vers les sites officiels des éditeurs.
         </p>

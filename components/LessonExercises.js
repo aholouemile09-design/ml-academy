@@ -24,21 +24,18 @@ const KINDS = {
   application: {
     label: "Application directe",
     hint: "Tu appliques ce que tu viens de lire.",
-    icon: "🔧",
     ring: "border-accent/30",
     text: "text-accent-light",
   },
   blanche: {
     label: "Page blanche",
     hint: "Aucun squelette : à toi de choisir la méthode.",
-    icon: "🎯",
     ring: "border-amber-500/30",
     text: "text-amber-400",
   },
   situation: {
     label: "Cas situationnel",
     hint: "Aucune grille fournie : à toi de raisonner et de justifier.",
-    icon: "🧩",
     ring: "border-amber-500/30",
     text: "text-amber-400",
   },
@@ -50,14 +47,14 @@ export default function LessonExercises({ exercises }) {
   return (
     <div className="mt-8 pt-6 border-t border-ink-700">
       <div className="flex items-baseline justify-between gap-3 mb-1">
-        <h3 className="text-sm font-semibold text-slate-400 uppercase tracking-wider">
-          ✍️ Exercices de la leçon
+        <h3 className="text-sm font-semibold text-slate-400">
+          Exercices de la leçon
         </h3>
         <span className="text-xs text-slate-600">{exercises.length} exercices</span>
       </div>
       <p className="text-xs text-slate-500 mb-4 leading-relaxed">
         Fais-les dans l'ordre, dans un vrai fichier{" "}
-        <code className="bg-ink-800 border border-ink-700 px-1.5 py-0.5 rounded-md font-mono text-accent-light text-[0.9em]">.py</code> —
+        <code className="bg-ink-800 border border-ink-700 px-1.5 py-0.5 rounded-md font-mono text-accent-light text-[0.9em]">.py</code> : 
         pas dans ta tête. Ne déplie la correction qu'après avoir écrit quelque chose, même faux.
       </p>
 
@@ -81,13 +78,12 @@ function ExerciseCard({ exercise, index }) {
     <div className={`rounded-xl border ${kind.ring} bg-ink-900/40 overflow-hidden`}>
       <div className="p-5">
         <div className="flex items-start gap-3 mb-3 flex-wrap">
-          <span className="text-xl shrink-0">{kind.icon}</span>
           <div className="min-w-0 flex-1">
             <p className="text-sm font-semibold text-white leading-snug">
-              Exercice {letter} — {exercise.title}
+              Exercice {letter} : {exercise.title}
             </p>
             <p className={`text-xs mt-0.5 ${kind.text}`}>
-              {kind.label} · <span className="text-slate-500">{kind.hint}</span>
+              {kind.label}. <span className="text-slate-500">{kind.hint}</span>
             </p>
           </div>
         </div>
@@ -102,7 +98,7 @@ function ExerciseCard({ exercise, index }) {
               onClick={() => setOpenHint((v) => !v)}
               className="text-xs px-3 py-1.5 rounded-lg border border-ink-700 text-slate-400 hover:border-accent/50 hover:text-slate-200 transition-colors"
             >
-              {openHint ? "Masquer l'indice" : "💡 Un indice"}
+              {openHint ? "Masquer l'indice" : "Un indice"}
             </button>
           )}
           {exercise.solution && (
@@ -110,21 +106,21 @@ function ExerciseCard({ exercise, index }) {
               onClick={() => setOpenSolution((v) => !v)}
               className="text-xs px-3 py-1.5 rounded-lg border border-ink-700 text-slate-400 hover:border-emerald-500/50 hover:text-slate-200 transition-colors"
             >
-              {openSolution ? "Masquer la correction" : "✅ Voir la correction"}
+              {openSolution ? "Masquer la correction" : "Voir la correction"}
             </button>
           )}
         </div>
 
         {openHint && exercise.hint && (
           <div className="mt-4 rounded-xl bg-ink-800/60 border border-ink-700 p-4 text-sm">
-            <p className="text-xs uppercase font-semibold text-slate-500 mb-2">Indice</p>
+            <p className="text-sm font-semibold text-slate-500 mb-2">Indice</p>
             <Markdown text={exercise.hint} />
           </div>
         )}
 
         {openSolution && exercise.solution && (
           <div className="mt-4 rounded-xl bg-emerald-500/5 border border-emerald-500/25 p-4 text-sm">
-            <p className="text-xs uppercase font-semibold text-emerald-400 mb-3">
+            <p className="text-sm font-semibold text-emerald-400 mb-3">
               Correction commentée
             </p>
             <Markdown text={exercise.solution} />

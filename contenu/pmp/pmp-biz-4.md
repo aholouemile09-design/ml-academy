@@ -50,13 +50,13 @@ Et un avertissement de posture : annoncer des bénéfices environnementaux non m
 
 ## Gouverner l'usage de l'IA
 
-Le PMBOK 8 ajoute une annexe sur l'intelligence artificielle, et le cas situationnel de cette leçon met en scène une équipe qui l'utilise sans règles — la situation réelle de la plupart des organisations.
+Le PMBOK 8 ajoute une annexe sur l'intelligence artificielle, et le cas situationnel de cette leçon met en scène une équipe qui l'utilise sans règles : la situation réelle de la plupart des organisations.
 
 Le dispositif attendu tient en quatre décisions, et aucune n'est technique.
 
 **Classer les données.** Quelles catégories d'information peuvent être soumises à un service externe, et lesquelles ne peuvent pas sortir : données personnelles, données clients, code propriétaire, documents contractuels. C'est la décision la plus urgente, parce que son infraction est irréversible.
 
-**Nommer les usages autorisés.** Rédiger, résumer, traduire, explorer, produire du code, analyser des données : chaque usage porte un risque différent. Une interdiction générale ne tient pas — elle produit un usage clandestin, qui est la pire situation parce qu'elle est invisible.
+**Nommer les usages autorisés.** Rédiger, résumer, traduire, explorer, produire du code, analyser des données : chaque usage porte un risque différent. Une interdiction générale ne tient pas : elle produit un usage clandestin, qui est la pire situation parce qu'elle est invisible.
 
 **Fixer le niveau de vérification.** Une sortie d'IA est une proposition, pas un résultat. Le niveau de contrôle se calibre sur la conséquence d'une erreur : une reformulation de courriel et un calcul budgétaire ne demandent pas la même relecture.
 
@@ -66,17 +66,17 @@ Trois risques spécifiques à connaître.
 
 **La fuite de données.** Ce qui est soumis à un service externe sort du périmètre de l'organisation. C'est un fait d'architecture, pas une question de confiance dans le fournisseur.
 
-**L'erreur plausible.** Une sortie fausse est présentée avec le même aplomb qu'une sortie juste. Le danger n'est pas l'erreur, c'est son absence de signal — et elle traverse les relectures rapides.
+**L'erreur plausible.** Une sortie fausse est présentée avec le même aplomb qu'une sortie juste. Le danger n'est pas l'erreur, c'est son absence de signal, et elle traverse les relectures rapides.
 
-**Le biais.** Un outil entraîné sur des données passées reproduit les régularités de ces données. Sur une décision qui concerne des personnes — recrutement, évaluation, sélection — c'est un risque juridique autant qu'éthique.
+**Le biais.** Un outil entraîné sur des données passées reproduit les régularités de ces données. Sur une décision qui concerne des personnes (recrutement, évaluation, sélection) c'est un risque juridique autant qu'éthique.
 
-Et l'effet sur le métier, qui est la question de fond du référentiel : l'IA absorbe une part du travail de production — résumés, comptes rendus, premières versions, analyses de données. Elle n'absorbe ni le jugement, ni l'arbitrage, ni la responsabilité, ni la relation. **Ce qui reste au chef de projet est exactement ce que l'examen évalue.**
+Et l'effet sur le métier, qui est la question de fond du référentiel : l'IA absorbe une part du travail de production (résumés, comptes rendus, premières versions, analyses de données). Elle n'absorbe ni le jugement, ni l'arbitrage, ni la responsabilité, ni la relation. **Ce qui reste au chef de projet est exactement ce que l'examen évalue.**
 
 ## Les autres accents de 2026
 
 Quatre thèmes complètent le domaine, et chacun apparaît dans les énoncés.
 
-**Les équipes distribuées comme norme.** Le travail à distance n'est plus une exception à gérer mais le cadre par défaut, ce qui déplace l'attention vers l'explicite, l'écrit et l'asynchrone — sujet traité côté People.
+**Les équipes distribuées comme norme.** Le travail à distance n'est plus une exception à gérer mais le cadre par défaut, ce qui déplace l'attention vers l'explicite, l'écrit et l'asynchrone : sujet traité côté People.
 
 **La maîtrise des données.** Qui possède une donnée, où elle est stockée, combien de temps elle est conservée, qui peut y accéder. Ce sont des questions de projet, pas d'exploitation.
 
@@ -87,9 +87,9 @@ Quatre thèmes complètent le domaine, et chacun apparaît dans les énoncés.
 ## Au clavier
 
 1. Prends une décision de conception de ton projet et compare les deux options sur le cycle de vie complet, pas sur le coût d'investissement.
-2. Cherche ce que ton projet produit en fin de vie — déchets, données à migrer, matériel à retirer. Si personne n'y a pensé, c'est un risque non enregistré.
+2. Cherche ce que ton projet produit en fin de vie : déchets, données à migrer, matériel à retirer. Si personne n'y a pensé, c'est un risque non enregistré.
 3. Écris la liste des catégories de données qui ne doivent pas sortir de ton organisation. Une page suffit, et elle n'existe probablement pas.
 4. Demande à ton équipe quels usages de l'IA elle a déjà. La réponse vaut plus que n'importe quelle politique écrite avant de l'avoir posée.
 5. Pour une tâche que tu délègues à un outil, écris qui vérifie le résultat et à quel niveau. C'est la seule partie du dispositif qui tient.
 
-**Ressource** : PMBOK 8, annexe sur l'intelligence artificielle — https://www.pmi.org/standards/pmbok
+**Ressource** : PMBOK 8, annexe sur l'intelligence artificielle : https://www.pmi.org/standards/pmbok

@@ -48,9 +48,9 @@ Le même jeu de données, écrit de six façons. 2 000 000 de lignes, 8 colonnes
 | Parquet gzip | **30,8 Mo** | 3,26× | 8,74 s | 0,08 s |
 | Parquet zstd | 33,2 Mo | 3,03× | 0,59 s | 0,06 s |
 
-Deux résultats méritent qu'on s'arrête. D'abord, **Parquet non compressé est déjà plus petit que du CSV compressé en gzip** — 44,1 contre 36,1 Mo, c'est presque à égalité, sans aucune compression. La raison est le stockage par colonne : une colonne de nombres entiers est encodée comme des entiers, pas comme du texte décimal, et une colonne à quatre valeurs distinctes est encodée par dictionnaire. Le CSV, lui, écrit le chiffre `7` sur un octet et la date `2026-01-01` sur dix.
+Deux résultats méritent qu'on s'arrête. D'abord, **Parquet non compressé est déjà plus petit que du CSV compressé en gzip** : 44,1 contre 36,1 Mo, c'est presque à égalité, sans aucune compression. La raison est le stockage par colonne : une colonne de nombres entiers est encodée comme des entiers, pas comme du texte décimal, et une colonne à quatre valeurs distinctes est encodée par dictionnaire. Le CSV, lui, écrit le chiffre `7` sur un octet et la date `2026-01-01` sur dix.
 
-Ensuite, **CSV gzip est le pire choix sur tous les axes à la fois** : 24,43 s à l'écriture — 47 fois plus lent que Parquet snappy — 1,66 s à la lecture, et une taille battue par Parquet gzip. Il n'a qu'un seul avantage, qui est réel : on peut l'ouvrir avec un tableur.
+Ensuite, **CSV gzip est le pire choix sur tous les axes à la fois** : 24,43 s à l'écriture (47 fois plus lent que Parquet snappy) 1,66 s à la lecture, et une taille battue par Parquet gzip. Il n'a qu'un seul avantage, qui est réel : on peut l'ouvrir avec un tableur.
 
 Traduit en facture, pour 1 To de données au tarif S3 Standard :
 
@@ -80,7 +80,7 @@ Le stockage par colonne a une seconde conséquence, plus importante que la taill
 
 La répartition est très inégale, et prévisible : une colonne de flottants aléatoires à six décimales ne se compresse pas, elle fait à elle seule 41,1 % du fichier. Une colonne à quatre valeurs distinctes sur deux millions de lignes en fait 1,3 %.
 
-Lire `montant` et `region` seules consomme 4,68 Mo, soit **12,4 % des octets**. En CSV, les deux mêmes colonnes imposent de lire les 105 258 186 octets du fichier entier — il n'y a pas d'autre moyen d'atteindre la fin d'une ligne que de la traverser. Sur ce fichier, le gain en temps n'est pas mesurable de façon fiable (0,05 s contre 0,04 s, trop court pour conclure) ; ce qui est mesuré, c'est le volume lu. Et sur S3, le volume lu est exactement ce qui est facturé en sortie.
+Lire `montant` et `region` seules consomme 4,68 Mo, soit **12,4 % des octets**. En CSV, les deux mêmes colonnes imposent de lire les 105 258 186 octets du fichier entier : il n'y a pas d'autre moyen d'atteindre la fin d'une ligne que de la traverser. Sur ce fichier, le gain en temps n'est pas mesurable de façon fiable (0,05 s contre 0,04 s, trop court pour conclure) ; ce qui est mesuré, c'est le volume lu. Et sur S3, le volume lu est exactement ce qui est facturé en sortie.
 
 Le partitionnement pousse la même idée plus loin : écrire un répertoire par valeur de `region` permet de ne jamais ouvrir les fichiers des autres régions.
 
@@ -93,7 +93,7 @@ Le partitionnement pousse la même idée plus loin : écrire un répertoire par 
 
 ## Le problème des petits fichiers
 
-Un jeu de 100 Go découpé en objets de 50 Ko, c'est 2 048 000 objets. Le stockage est identique dans les quatre cas ci-dessous — ce sont les mêmes 100 Go. C'est la colonne des requêtes qui change :
+Un jeu de 100 Go découpé en objets de 50 Ko, c'est 2 048 000 objets. Le stockage est identique dans les quatre cas ci-dessous : ce sont les mêmes 100 Go. C'est la colonne des requêtes qui change :
 
 | découpage | objets | écriture (PUT) | stockage/mois | premier mois |
 |---|---|---|---|---|
@@ -114,7 +114,7 @@ Le piège se referme une seconde fois sur les classes économiques. Standard-IA,
 
 Un million de fichiers de journal de 8 Ko archivés en Standard-IA sont facturés comme 128 Go au lieu de 8 Go. L'archivage « économique » a multiplié la facture par seize.
 
-À quoi s'ajoutent les **durées minimales de facturation** : 30 jours en Standard-IA, 90 jours en Glacier Instant et Flexible, 180 jours en Deep Archive. Un objet supprimé avant terme est facturé jusqu'au terme. Un téraoctet déposé en Standard-IA puis supprimé au bout de cinq jours coûte les 30 jours, soit 14,13 $ au lieu de 14,13 × 5/30 = 2,36 $ — six fois le prix de ce qu'on a réellement utilisé.
+À quoi s'ajoutent les **durées minimales de facturation** : 30 jours en Standard-IA, 90 jours en Glacier Instant et Flexible, 180 jours en Deep Archive. Un objet supprimé avant terme est facturé jusqu'au terme. Un téraoctet déposé en Standard-IA puis supprimé au bout de cinq jours coûte les 30 jours, soit 14,13 $ au lieu de 14,13 × 5/30 = 2,36 $ : six fois le prix de ce qu'on a réellement utilisé.
 
 ## Stocker coûte moins cher que transférer
 
@@ -139,14 +139,14 @@ La même asymétrie disqualifie certaines classes d'archivage. Pour 1 To pendant
 
 | classe | stockage | avec une relecture complète | durée minimale |
 |---|---|---|---|
-| Standard | 25,60 $ | 25,60 $ | — |
+| Standard | 25,60 $ | 25,60 $ | - |
 | Standard-IA | 14,13 $ | 24,37 $ | 30 j |
 | Glacier Instant Retrieval | **5,12 $** | **35,84 $** | 90 j |
 | Glacier Flexible (Bulk) | 4,15 $ | 9,27 $ | 90 j |
 
 Glacier Instant Retrieval stocke pour cinq fois moins cher que Standard, et coûte **40 % plus cher que Standard** dès qu'on relit le jeu une fois par mois : 0,030 $/Go de restitution contre 0,025 $/Go-mois de stockage Standard. La classe n'est pas mauvaise, elle est mal nommée : « Instant » décrit la latence, pas l'usage. Elle est faite pour ce qu'on relit une ou deux fois par an.
 
-Glacier Flexible en mode Bulk, à l'inverse, restitue à 0,005 $/Go : une relecture complète ne consomme que 2 % de l'économie annuelle. Pour des données vraiment froides, la restitution n'est pas le piège — la durée minimale de 90 jours l'est.
+Glacier Flexible en mode Bulk, à l'inverse, restitue à 0,005 $/Go : une relecture complète ne consomme que 2 % de l'économie annuelle. Pour des données vraiment froides, la restitution n'est pas le piège : la durée minimale de 90 jours l'est.
 
 ## Lambda ou une machine : la bascule dépend de la mémoire
 
@@ -157,7 +157,7 @@ Le point de bascule entre une fonction sans serveur et une machine allumée ne s
 | 200 ms, 512 Mo (modèle linéaire, scikit-learn léger) | 9 072 840 requêtes/mois |
 | 1 s, 2 Go (forêt de 800 arbres, chargement compris) | **505 048 requêtes/mois** |
 
-Un facteur 18 entre les deux lignes, pour le même tarif. Une fonction qui garde deux gigaoctets en mémoire pendant une seconde consomme 2 Go-secondes par appel ; à ce régime, un million de requêtes par mois coûte 33,53 $, soit déjà le prix d'une t3.medium allumée en permanence. La règle habituelle — « Lambda jusqu'à quelques dizaines de millions de requêtes » — n'est vraie que pour des fonctions courtes et légères, ce qu'une inférence ML n'est presque jamais.
+Un facteur 18 entre les deux lignes, pour le même tarif. Une fonction qui garde deux gigaoctets en mémoire pendant une seconde consomme 2 Go-secondes par appel ; à ce régime, un million de requêtes par mois coûte 33,53 $, soit déjà le prix d'une t3.medium allumée en permanence. La règle habituelle (« Lambda jusqu'à quelques dizaines de millions de requêtes ») n'est vraie que pour des fonctions courtes et légères, ce qu'une inférence ML n'est presque jamais.
 
 ## Au clavier
 
@@ -165,4 +165,4 @@ Un facteur 18 entre les deux lignes, pour le même tarif. Une fonction qui garde
 2. Écrire en Parquet, et compter les objets autant que les octets. Le même téraoctet coûte de 7,86 à 25,60 $ par mois selon son format, et les mêmes 100 Go coûtent de 2,50 à 13,76 $ à écrire selon leur découpage.
 3. Traiter la sortie de données comme la ligne la plus chère du devis. À 0,0900 $/Go contre 0,0250 $/Go-mois, un téléchargement vaut 3,6 mois de stockage : le calcul va vers les données, jamais l'inverse.
 
-**Ressource** : AWS Price List Query API, et les pages de tarifs S3, EC2 et Lambda — https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html
+**Ressource** : AWS Price List Query API, et les pages de tarifs S3, EC2 et Lambda : https://docs.aws.amazon.com/awsaccountbilling/latest/aboutv2/price-changes.html

@@ -10,7 +10,7 @@ Cette écriture contient deux hypothèses, et une seule des deux est ce que la p
 
 **L'additivité.** L'effet de chaque variable s'ajoute aux autres, indépendamment de leur valeur. Le modèle affirme que l'effet d'une année d'ancienneté sur le salaire est le même pour un junior et pour un cadre dirigeant. C'est l'hypothèse la plus souvent fausse, et la plus facile à lever.
 
-**La linéarité en les paramètres**, et non en les variables. C'est la nuance qui surprend : rien n'interdit d'ajouter une colonne `x²` ou `log(x)`. Le modèle reste linéaire, parce qu'il reste linéaire en `w`. Un « modèle linéaire » peut donc représenter une parabole — à condition qu'on lui ait donné la colonne au carré.
+**La linéarité en les paramètres**, et non en les variables. C'est la nuance qui surprend : rien n'interdit d'ajouter une colonne `x²` ou `log(x)`. Le modèle reste linéaire, parce qu'il reste linéaire en `w`. Un « modèle linéaire » peut donc représenter une parabole, à condition qu'on lui ait donné la colonne au carré.
 
 ### Le cas qui le met à genoux
 
@@ -28,7 +28,7 @@ logistique sur x₁, x₂              →  0,447   (pire que le hasard)
 logistique sur x₁, x₂, x₁·x₂       →  0,975
 ```
 
-Une colonne de plus — le produit des deux — et le problème devient trivial. C'est toute la différence entre un modèle linéaire et un arbre : **l'arbre trouve les interactions tout seul, le linéaire les attend de toi.** Quand un boosting écrase largement ta régression logistique, la raison est presque toujours là, et elle te dit quoi faire : chercher quelles interactions lui manquent.
+Une colonne de plus (le produit des deux) et le problème devient trivial. C'est toute la différence entre un modèle linéaire et un arbre : **l'arbre trouve les interactions tout seul, le linéaire les attend de toi.** Quand un boosting écrase largement ta régression logistique, la raison est presque toujours là, et elle te dit quoi faire : chercher quelles interactions lui manquent.
 
 `PolynomialFeatures(degree=2, interaction_only=True)` génère toutes les paires d'un coup, au prix d'une explosion combinatoire que le module Feature Engineering détaille.
 
@@ -98,15 +98,15 @@ w = (XᵀX)⁻¹ Xᵀ y          l'équation normale
 
 Un seul calcul, pas d'itération, pas de taux d'apprentissage. `LinearRegression` de scikit-learn ne fait rien d'autre (via une décomposition plus stable que l'inverse explicite).
 
-La logistique, non. Annuler la dérivée de l'entropie croisée donne un système sans solution explicite, et il faut **itérer** — descente de gradient, Newton, L-BFGS selon le `solver`. D'où un paramètre qu'on voit partout sans savoir ce qu'il fait :
+La logistique, non. Annuler la dérivée de l'entropie croisée donne un système sans solution explicite, et il faut **itérer** : descente de gradient, Newton, L-BFGS selon le `solver`. D'où un paramètre qu'on voit partout sans savoir ce qu'il fait :
 
 ```
 max_iter=   10   →  test = 0,9649   ConvergenceWarning
-max_iter=   50   →  test = 0,9825   —
-max_iter= 5000   →  test = 0,9825   —
+max_iter=   50   →  test = 0,9825 : 
+max_iter= 5000   →  test = 0,9825 : 
 ```
 
-`ConvergenceWarning` n'est pas cosmétique : il annonce que l'optimisation s'est arrêtée avant d'avoir trouvé le minimum. Le modèle fonctionne, il est juste moins bon que ce qu'il pouvait être — ici un point et demi perdu, sans aucune erreur apparente.
+`ConvergenceWarning` n'est pas cosmétique : il annonce que l'optimisation s'est arrêtée avant d'avoir trouvé le minimum. Le modèle fonctionne, il est juste moins bon que ce qu'il pouvait être, ici un point et demi perdu, sans aucune erreur apparente.
 
 Deux causes à traiter dans cet ordre : des variables non normalisées (de loin la plus fréquente), puis un `max_iter` trop bas. Augmenter `max_iter` sans normaliser, c'est payer en temps de calcul ce qu'une standardisation réglerait gratuitement.
 
@@ -134,7 +134,7 @@ Sur le jeu du cancer du sein, après standardisation :
 | worst concave points | −0,954 | 0,385 |
 | mean texture | −0,553 | 0,575 |
 
-Un écart-type de plus sur `worst texture` multiplie la cote de la classe 1 par 0,285 — donc la divise par 3,5. C'est une phrase qu'on peut dire à un médecin.
+Un écart-type de plus sur `worst texture` multiplie la cote de la classe 1 par 0,285, donc la divise par 3,5. C'est une phrase qu'on peut dire à un médecin.
 
 **Et la phrase à ne jamais dire** : « ça fait baisser la probabilité de 28,5 % ». Le même coefficient produit un effet énorme sur la probabilité quand on part de 0,5, et presque nul quand on part de 0,99. L'effet multiplicatif est constant sur la cote, jamais sur la probabilité. Les deux ne se confondent que lorsque les probabilités sont faibles.
 
@@ -149,7 +149,7 @@ class_weight=None        rappel = 0,580   précision = 0,952   accuracy = 0,985
 class_weight="balanced"  rappel = 0,787   précision = 0,236   accuracy = 0,904
 ```
 
-Le rappel gagne vingt points, la précision en perd soixante-dix. **Ce n'est pas une amélioration, c'est un déplacement le long du même compromis** — et c'est important de le voir, parce que `class_weight="balanced"` est souvent présenté comme un correctif gratuit du déséquilibre. Il ne corrige rien : il impose un arbitrage, celui où les deux classes ont la même valeur. Si ce n'est pas ton arbitrage, c'est le seuil de décision qu'il faut régler, et c'est l'objet de la leçon sur l'évaluation.
+Le rappel gagne vingt points, la précision en perd soixante-dix. **Ce n'est pas une amélioration, c'est un déplacement le long du même compromis**, et c'est important de le voir, parce que `class_weight="balanced"` est souvent présenté comme un correctif gratuit du déséquilibre. Il ne corrige rien : il impose un arbitrage, celui où les deux classes ont la même valeur. Si ce n'est pas ton arbitrage, c'est le seuil de décision qu'il faut régler, et c'est l'objet de la leçon sur l'évaluation.
 
 ## Plus de deux classes
 
@@ -157,13 +157,13 @@ Deux stratégies, et scikit-learn choisit pour toi sans le dire.
 
 **Un contre tous** : un classifieur binaire par classe, « celle-ci ou les autres », et on garde le score le plus élevé. Simple, parallélisable, mais les scores viennent de modèles entraînés séparément et ne sont pas comparables entre eux de façon rigoureuse.
 
-**Multinomiale** (softmax) : un seul modèle, une sortie par classe, normalisées pour sommer à 1 par la fonction softmax. C'est la généralisation propre de la logistique, et c'est désormais le comportement de `LogisticRegression` — l'ancien paramètre `multi_class`, qui permettait de choisir, a été retiré de scikit-learn.
+**Multinomiale** (softmax) : un seul modèle, une sortie par classe, normalisées pour sommer à 1 par la fonction softmax. C'est la généralisation propre de la logistique, et c'est désormais le comportement de `LogisticRegression` : l'ancien paramètre `multi_class`, qui permettait de choisir, a été retiré de scikit-learn.
 
 ```
 softmax(z)ₖ = e^(zₖ) / Σⱼ e^(zⱼ)
 ```
 
-La différence pratique : la multinomiale donne des probabilités cohérentes, l'un-contre-tous donne des scores qu'il faut renormaliser à la main. Pour des probabilités qu'on exploite ensuite — un seuil, un coût, un classement —, la multinomiale est le bon défaut.
+La différence pratique : la multinomiale donne des probabilités cohérentes, l'un-contre-tous donne des scores qu'il faut renormaliser à la main. Pour des probabilités qu'on exploite ensuite (un seuil, un coût, un classement), la multinomiale est le bon défaut.
 
 ## Au clavier
 

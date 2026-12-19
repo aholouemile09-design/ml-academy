@@ -1,6 +1,6 @@
 Le domaine People pèse **33 %** de l'examen. Il ne concerne pas la gentillesse mais la capacité à constituer une équipe, lui donner un cadre et la conduire.
 
-Les cinq phases de Tuckman — et le style de leadership adapté à chacune — sont construites dans l'exercice d'application de cette leçon. Cette page traite ce qui vient avant et autour : comment on **obtient** une équipe, les documents qui l'encadrent, et la confusion de vocabulaire qui coûte le plus de points dans ce module.
+Les cinq phases de Tuckman, et le style de leadership adapté à chacune, sont construites dans l'exercice d'application de cette leçon. Cette page traite ce qui vient avant et autour : comment on **obtient** une équipe, les documents qui l'encadrent, et la confusion de vocabulaire qui coûte le plus de points dans ce module.
 
 ## Obtenir une équipe : quatre voies
 
@@ -45,13 +45,13 @@ Ce qu'une charte d'équipe contient utilement :
 
 **Les règles de réunion** : ponctualité, préparation, prise de notes, décisions tracées.
 
-**Le mode de décision** : qui décide quoi, et comment on tranche quand l'équipe ne s'accorde pas — consensus, majorité, décision du rôle compétent.
+**Le mode de décision** : qui décide quoi, et comment on tranche quand l'équipe ne s'accorde pas (consensus, majorité, décision du rôle compétent).
 
 **Le traitement des désaccords** : on en parle directement à la personne, on ne laisse pas un conflit s'installer, on ne règle pas un désaccord par un tiers sans avoir essayé en direct.
 
 **Les attentes de disponibilité** : horaires de recouvrement pour une équipe distribuée, droit à la déconnexion, délais d'alerte.
 
-Une charte d'équipe utile fait une page et sert vraiment. Quand elle fait cinq pages, personne ne s'en souvient — et une règle oubliée ne régule rien.
+Une charte d'équipe utile fait une page et sert vraiment. Quand elle fait cinq pages, personne ne s'en souvient, et une règle oubliée ne régule rien.
 
 ## Les règles de fonctionnement, et à quoi elles servent vraiment
 
@@ -67,10 +67,10 @@ Le RACI est l'outil le plus utilisé pour clarifier qui fait quoi, et le plus so
 
 | Lettre | Rôle | Combien par tâche |
 | --- | --- | --- |
-| **R** — Réalise | Fait le travail | Un ou plusieurs |
-| **A** — Approuve | **Rend des comptes** sur le résultat, valide | **Un seul, toujours** |
-| **C** — Consulté | Donne un avis avant la décision | Autant que nécessaire |
-| **I** — Informé | Reçoit l'information après coup | Autant que nécessaire |
+| **R** : Réalise | Fait le travail | Un ou plusieurs |
+| **A** : Approuve | **Rend des comptes** sur le résultat, valide | **Un seul, toujours** |
+| **C** : Consulté | Donne un avis avant la décision | Autant que nécessaire |
+| **I** : Informé | Reçoit l'information après coup | Autant que nécessaire |
 
 Trois règles de lecture font toute la valeur de l'outil :
 
@@ -78,7 +78,7 @@ Trois règles de lecture font toute la valeur de l'outil :
 
 **Une ligne sans A est une tâche orpheline.** Elle sera faite mal ou pas du tout.
 
-**Une colonne saturée de R signale une surcharge** — et probablement un point de défaillance unique dans l'équipe.
+**Une colonne saturée de R signale une surcharge**, et probablement un point de défaillance unique dans l'équipe.
 
 Le RACI ne vaut pas par le tableau mais par la **conversation qu'il force**. Le remplir seul dans son bureau produit un document ; le remplir avec les intéressés produit un accord.
 
@@ -98,13 +98,13 @@ Un chef de projet fait les deux, et le dosage dépend du contexte. Mais la direc
 
 **L'évaluation de la performance de l'équipe** regarde le collectif : amélioration des compétences, réduction du taux de rotation, cohésion, capacité à résoudre ses problèmes sans intervention extérieure. Elle sert à **décider des actions de développement**, pas à juger des personnes.
 
-**L'évaluation individuelle** relève du responsable fonctionnel dans la plupart des structures. Un chef de projet y contribue par un retour, il ne la conduit pas — sauf en organisation projetisée.
+**L'évaluation individuelle** relève du responsable fonctionnel dans la plupart des structures. Un chef de projet y contribue par un retour, il ne la conduit pas, sauf en organisation projetisée.
 
 Les indicateurs utiles sont souvent indirects : la vitesse à laquelle un problème remonte, le nombre de décisions prises sans le chef de projet, la proportion de membres qui osent exprimer un désaccord en réunion. Une équipe où personne ne contredit jamais n'est pas alignée, elle est silencieuse.
 
 ## Co-localisation et distribution
 
-La co-localisation — mettre physiquement l'équipe au même endroit — est une pratique explicitement valorisée par le référentiel, parce qu'elle restaure la communication informelle. Dans un même espace, la moitié des problèmes se résolvent sans réunion.
+La co-localisation (mettre physiquement l'équipe au même endroit) est une pratique explicitement valorisée par le référentiel, parce qu'elle restaure la communication informelle. Dans un même espace, la moitié des problèmes se résolvent sans réunion.
 
 Quand elle est impossible, le principe directeur tient en une phrase : **tout ce qui était implicite doit devenir explicite.** Les horaires de recouvrement, les canaux, les délais de réponse, le compte rendu des décisions, les moments informels : ce qui se produisait naturellement doit être organisé. Le cas situationnel de cette leçon travaille précisément ce lancement.
 
@@ -118,4 +118,4 @@ Et une pratique à connaître pour l'examen : une **rencontre physique au démar
 4. Liste trois signes mesurables que ton équipe fonctionne : vitesse de remontée des problèmes, décisions prises sans toi, désaccords exprimés.
 5. Si ton équipe est distribuée, liste cinq choses qui étaient implicites en présentiel et que tu n'as pas rendues explicites.
 
-**Ressource** : Andrew Ramdayal, domaine People — https://www.youtube.com/AndrewRamdayal
+**Ressource** : Andrew Ramdayal, domaine People : https://www.youtube.com/AndrewRamdayal

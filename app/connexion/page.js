@@ -71,7 +71,7 @@ function FormulaireConnexion() {
 
       {lienInvalide && (
         <div className="rounded-xl px-4 py-3 border border-amber-500/30 bg-amber-500/10 text-amber-300 text-sm mb-5">
-          🔗 Ce lien n'est plus valide — il a expiré ou a déjà servi. Connecte-toi normalement, ou
+          Ce lien n'est plus valide : il a expiré ou a déjà servi. Connecte-toi normalement, ou
           demande un nouveau lien.
         </div>
       )}
@@ -93,12 +93,11 @@ function FormulaireConnexion() {
               ? "border-amber-500/30 bg-amber-500/10 text-amber-300"
               : "border-rose-500/30 bg-rose-500/10 text-rose-300"
           }`}>
-            {locked && <span className="mr-1">🔒</span>}
             {error}
           </div>
         )}
         {warning && !locked && (
-          <p className="text-xs text-amber-400">⚠️ {warning}</p>
+          <p className="text-xs text-amber-400">{warning}</p>
         )}
         <button type="submit" disabled={loading || locked} className="btn-primary w-full disabled:opacity-50">
           {loading ? "Connexion…" : locked ? "Temporairement bloqué" : "Se connecter"}

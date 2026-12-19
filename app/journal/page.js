@@ -35,7 +35,7 @@ export default function JournalPage() {
     return (
       <div className="max-w-md mx-auto px-6 py-20 text-center">
         <p className="text-slate-400 mb-4">Connecte-toi pour accéder à ton journal.</p>
-        <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+        <Link href="/connexion" className="btn-primary">Se connecter</Link>
       </div>
     );
   }
@@ -43,7 +43,7 @@ export default function JournalPage() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">📓 Mon journal d'apprentissage</h1>
+        <h1 className="text-3xl font-bold text-white mb-2">Mon journal d'apprentissage</h1>
         <p className="text-slate-400">Tes réflexions de fin de module, classées par date.</p>
       </div>
 
@@ -54,7 +54,7 @@ export default function JournalPage() {
             Complète un module et réponds aux questions de réflexion pour alimenter ton journal.
           </p>
           <Link href="/parcours" className="btn-secondary text-sm inline-block mt-2">
-            Aller au parcours →
+            Aller au parcours
           </Link>
         </div>
       ) : (
@@ -62,7 +62,7 @@ export default function JournalPage() {
           {reflections.map(r => (
             <div key={r.id} className="card p-5 space-y-2">
               <div className="flex items-center justify-between">
-                <span className="text-xs px-2 py-0.5 rounded-full bg-accent/10 border border-accent/20 text-accent-light font-medium">
+                <span className="text-xs px-2 py-0.5 rounded-md bg-accent/10 border border-accent/20 text-accent-light font-medium">
                   {TRACK_LABELS[r.track] ?? r.track}
                 </span>
                 <span className="text-xs text-slate-600">{formatDate(r.created_at)}</span>

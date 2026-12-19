@@ -24,17 +24,16 @@ export default function MasteryMap({ modules, title = "Carte de maîtrise" }) {
       <div className="space-y-2">
         {modules.map(m => (
           <div key={m.id} className="flex items-center gap-3">
-            <span className="text-base w-6 text-center shrink-0">{m.icon}</span>
             <div className="flex-1 min-w-0">
               <div className="flex items-center justify-between mb-0.5">
                 <span className="text-xs text-slate-300 truncate">{m.title}</span>
                 <span className={`text-xs font-semibold ml-2 shrink-0 ${m.textColor}`}>
-                  {m.pct !== null ? `${m.pct}%` : "—"}
+                  {m.pct !== null ? `${m.pct}%` : "-"}
                 </span>
               </div>
               <div className="w-full h-1.5 bg-ink-800 rounded-full overflow-hidden">
                 <div
-                  className={`h-full rounded-full transition-all ${m.color}`}
+                  className={`h-full rounded-full transition-colors ${m.color}`}
                   style={{ width: `${m.pct ?? 0}%` }}
                 />
               </div>

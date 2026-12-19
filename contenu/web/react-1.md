@@ -1,4 +1,4 @@
-React tient en une équation : **l'interface est une fonction de l'état.** Tu ne décris pas comment passer d'un écran à l'autre, tu décris à quoi ressemble l'écran pour un état donné, et React se charge de la transition. Tout le reste — le rendu, la réconciliation, les clés — n'est que la mécanique qui rend cette promesse tenable.
+React tient en une équation : **l'interface est une fonction de l'état.** Tu ne décris pas comment passer d'un écran à l'autre, tu décris à quoi ressemble l'écran pour un état donné, et React se charge de la transition. Tout le reste (le rendu, la réconciliation, les clés) n'est que la mécanique qui rend cette promesse tenable.
 
 ```jsx
 function Compteur() {
@@ -13,11 +13,11 @@ Le mot est trompeur. Un **rendu**, c'est simplement React qui appelle ta fonctio
 
 Le cycle complet a trois temps :
 
-1. **Déclenchement** — un `setState`, ou le rendu d'un parent.
-2. **Rendu** — React appelle les composants concernés et obtient un arbre d'éléments. C'est du calcul pur, aucun effet visible.
-3. **Validation** — React compare ce nouvel arbre au précédent et applique au DOM **uniquement les différences**.
+1. **Déclenchement** : un `setState`, ou le rendu d'un parent.
+2. **Rendu** : React appelle les composants concernés et obtient un arbre d'éléments. C'est du calcul pur, aucun effet visible.
+3. **Validation** : React compare ce nouvel arbre au précédent et applique au DOM **uniquement les différences**.
 
-La conséquence est importante et contre-intuitive : **un nouveau rendu qui produit le même résultat ne modifie rien à l'écran.** Un champ de saisie conserve son curseur, une vidéo continue de jouer, le défilement ne bouge pas. « Trop de rendus » n'est donc pas un problème en soi — c'est un problème seulement si le calcul est coûteux ou s'il produit des différences inutiles.
+La conséquence est importante et contre-intuitive : **un nouveau rendu qui produit le même résultat ne modifie rien à l'écran.** Un champ de saisie conserve son curseur, une vidéo continue de jouer, le défilement ne bouge pas. « Trop de rendus » n'est donc pas un problème en soi : c'est un problème seulement si le calcul est coûteux ou s'il produit des différences inutiles.
 
 C'est aussi pourquoi un composant doit être une **fonction pure** : appelé deux fois avec les mêmes props et le même état, il doit renvoyer la même chose. Modifier une variable extérieure, muter un objet reçu en props, écrire dans le DOM pendant le rendu : tout cela casse l'hypothèse sur laquelle React s'appuie pour optimiser.
 
@@ -54,7 +54,7 @@ Et le **regroupement** s'applique à tout depuis React 18 : plusieurs `setState`
 
 ## Pourquoi muter l'état ne change rien à l'écran
 
-React ne compare pas le contenu de l'état — ce serait coûteux. Il compare la **référence**.
+React ne compare pas le contenu de l'état : ce serait coûteux. Il compare la **référence**.
 
 ```jsx
 taches.push(nouvelle);
@@ -69,7 +69,7 @@ setTaches((prev) => prev.map((t) => (t.id === id ? { ...t, faite: !t.faite } : t
 setTaches((prev) => prev.filter((t) => t.id !== id));
 ```
 
-Deux méthodes sont particulièrement traîtresses : **`sort` et `reverse` renvoient le tableau tout en l'ayant modifié sur place.** Le code paraît correct — on affecte bien le retour — et pourtant la référence est inchangée. D'où `[...liste].sort(…)`, ou les méthodes récentes `toSorted()` et `toReversed()` qui renvoient une copie.
+Deux méthodes sont particulièrement traîtresses : **`sort` et `reverse` renvoient le tableau tout en l'ayant modifié sur place.** Le code paraît correct (on affecte bien le retour) et pourtant la référence est inchangée. D'où `[...liste].sort(…)`, ou les méthodes récentes `toSorted()` et `toReversed()` qui renvoient une copie.
 
 Pour un objet imbriqué, la copie par décomposition est superficielle et il faut descendre à chaque niveau :
 
@@ -83,7 +83,7 @@ Quand la structure devient profonde, c'est le signal qu'il faut soit l'aplatir, 
 
 C'est le mécanisme que personne n'explique, et il règle trois questions d'un coup.
 
-React n'associe pas l'état à un composant, mais à **sa position dans l'arbre de rendu**. Tant qu'un composant du même type reste à la même place, son état survit — même si ses props changent du tout au tout.
+React n'associe pas l'état à un composant, mais à **sa position dans l'arbre de rendu**. Tant qu'un composant du même type reste à la même place, son état survit, même si ses props changent du tout au tout.
 
 ```jsx
 {estConnecte ? <Formulaire titre="Profil" /> : <Formulaire titre="Connexion" />}
@@ -99,7 +99,7 @@ Le levier explicite est l'attribut `key` :
 <QuestionQuiz key={indexQuestion} question={q} />
 ```
 
-Changer la `key` dit à React « ce n'est plus le même composant » : il démonte l'ancien, en monte un neuf, et l'état repart de zéro. **C'est l'usage de `key` qu'on n'enseigne presque jamais** — il ne sert pas qu'aux listes, c'est la façon canonique de réinitialiser un sous-arbre.
+Changer la `key` dit à React « ce n'est plus le même composant » : il démonte l'ancien, en monte un neuf, et l'état repart de zéro. **C'est l'usage de `key` qu'on n'enseigne presque jamais** : il ne sert pas qu'aux listes, c'est la façon canonique de réinitialiser un sous-arbre.
 
 L'alternative par `useEffect` qui remet l'état à zéro quand une prop change fonctionne, mais elle provoque un rendu supplémentaire pendant lequel l'ancien état s'affiche brièvement.
 
@@ -115,7 +115,7 @@ La `key` permet à React de reconnaître un élément d'un rendu à l'autre. Ave
 {taches.map((t, i) => <LigneTache key={i} tache={t} />)}   // à éviter
 ```
 
-Supprime le premier élément d'une liste de trois : les éléments restants glissent en positions 0 et 1. React croit que les éléments 0 et 1 ont simplement changé de contenu et **conserve leur état interne** — une case cochée, un champ en cours d'édition, une animation — qui se retrouve rattaché à la mauvaise ligne. C'est un bug qui ne se voit qu'avec un état local dans les lignes, donc découvert tard.
+Supprime le premier élément d'une liste de trois : les éléments restants glissent en positions 0 et 1. React croit que les éléments 0 et 1 ont simplement changé de contenu et **conserve leur état interne** (une case cochée, un champ en cours d'édition, une animation) qui se retrouve rattaché à la mauvaise ligne. C'est un bug qui ne se voit qu'avec un état local dans les lignes, donc découvert tard.
 
 L'index est acceptable dans un seul cas : une liste qui n'est jamais réordonnée, ni filtrée, ni amputée, et dont les éléments n'ont aucun état. Autant prendre l'habitude de l'identifiant.
 
@@ -135,11 +135,11 @@ const [taches, setTaches] = useState([]);
 const nbRestantes = taches.filter((t) => !t.faite).length;
 ```
 
-Toute valeur déductible de l'état n'est pas un état : c'est un calcul, et il se refait à chaque rendu — ce qui coûte quelques microsecondes et garantit qu'il ne peut jamais être faux. Un second `useState` à maintenir synchronisé finira par se désynchroniser, toujours dans le cas qu'on n'avait pas prévu.
+Toute valeur déductible de l'état n'est pas un état : c'est un calcul, et il se refait à chaque rendu, ce qui coûte quelques microsecondes et garantit qu'il ne peut jamais être faux. Un second `useState` à maintenir synchronisé finira par se désynchroniser, toujours dans le cas qu'on n'avait pas prévu.
 
 Trois questions pour savoir si quelque chose mérite un `useState` : est-ce que ça change au cours du temps, est-ce que ça ne se déduit pas d'autre chose, et est-ce que la vue doit se redessiner quand ça change. Trois « oui » sont nécessaires.
 
-Si la réponse à la dernière est non — un identifiant de minuteur, une valeur précédente, un verrou — c'est `useRef` : une valeur qui survit aux rendus sans en déclencher.
+Si la réponse à la dernière est non (un identifiant de minuteur, une valeur précédente, un verrou) c'est `useRef` : une valeur qui survit aux rendus sans en déclencher.
 
 ## Faire remonter l'état
 
@@ -157,7 +157,7 @@ function Quiz() {
 }
 ```
 
-Les props descendent, les événements remontent. Un composant enfant ne modifie jamais ses props : il appelle une fonction que le parent lui a donnée. C'est un flux à sens unique, et c'est ce qui rend une application React lisible — pour comprendre d'où vient une valeur, il suffit de remonter.
+Les props descendent, les événements remontent. Un composant enfant ne modifie jamais ses props : il appelle une fonction que le parent lui a donnée. C'est un flux à sens unique, et c'est ce qui rend une application React lisible, pour comprendre d'où vient une valeur, il suffit de remonter.
 
 Quand la donnée doit traverser cinq niveaux dont aucun ne s'en sert, c'est le moment d'un contexte. Pas avant : trois niveaux de transmission sont normaux et plus explicites qu'un contexte.
 
@@ -172,9 +172,9 @@ Un champ **contrôlé** tire sa valeur de l'état React : le DOM n'est plus la s
 
 Deux avertissements fréquents, et leur cause :
 
-**« You provided a `value` prop without an `onChange` handler »** — le champ est en lecture seule de fait, puisque rien ne met l'état à jour. Soit tu ajoutes `onChange`, soit tu voulais `readOnly`, soit tu voulais `defaultValue` (champ non contrôlé).
+**« You provided a `value` prop without an `onChange` handler »** : le champ est en lecture seule de fait, puisque rien ne met l'état à jour. Soit tu ajoutes `onChange`, soit tu voulais `readOnly`, soit tu voulais `defaultValue` (champ non contrôlé).
 
-**« A component is changing an uncontrolled input to be controlled »** — l'état initial vaut `undefined` ou `null`, puis devient une chaîne. Initialise toujours un champ texte avec `""`, une case avec `false`.
+**« A component is changing an uncontrolled input to be controlled »** : l'état initial vaut `undefined` ou `null`, puis devient une chaîne. Initialise toujours un champ texte avec `""`, une case avec `false`.
 
 Le champ **non contrôlé**, avec `defaultValue` et une `ref` lue à la soumission, reste parfaitement valable pour un formulaire simple : moins de rendus, moins de code. Le contrôlé s'impose dès qu'il faut réagir à chaque frappe.
 
@@ -184,7 +184,7 @@ Le champ **non contrôlé**, avec `defaultValue` et une `ref` lue à la soumissi
 {taches.length && <Liste taches={taches} />}
 ```
 
-Quand la liste est vide, `taches.length` vaut `0`, et `0` est une valeur que React **affiche**. Un zéro apparaît à l'écran, sans explication. Les autres valeurs fausses — `false`, `null`, `undefined` — ne sont pas affichées, d'où la surprise.
+Quand la liste est vide, `taches.length` vaut `0`, et `0` est une valeur que React **affiche**. Un zéro apparaît à l'écran, sans explication. Les autres valeurs fausses (`false`, `null`, `undefined`) ne sont pas affichées, d'où la surprise.
 
 La correction est de produire un vrai booléen : `{taches.length > 0 && <Liste … />}`.
 
@@ -205,4 +205,4 @@ La première forme exécute la fonction pendant le rendu et passe son retour à 
 4. Mets un `console.log` dans un composant et compte les appels en développement, puis après `npm run build`.
 5. Ajoute un `key` changeante sur un sous-composant à état et vérifie qu'il se réinitialise sans aucun `useEffect`.
 
-**Ressources** : la documentation officielle, entièrement réécrite et excellente — https://fr.react.dev/learn · en particulier « Préserver et réinitialiser l'état » — https://fr.react.dev/learn/preserving-and-resetting-state
+**Ressources** : la documentation officielle, entièrement réécrite et excellente : https://fr.react.dev/learn · en particulier « Préserver et réinitialiser l'état » : https://fr.react.dev/learn/preserving-and-resetting-state
