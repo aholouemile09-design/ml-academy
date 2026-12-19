@@ -1,4 +1,4 @@
-Pandas ajoute à NumPy les deux choses qui lui manquent : des **étiquettes** et des **types hétérogènes**. Un `DataFrame` est un dictionnaire ordonné de colonnes, chacune étant une `Series` — un tableau NumPy muni d'un index et d'un nom.
+Pandas ajoute à NumPy les deux choses qui lui manquent : des **étiquettes** et des **types hétérogènes**. Un `DataFrame` est un dictionnaire ordonné de colonnes, chacune étant une `Series` : un tableau NumPy muni d'un index et d'un nom.
 
 ```python
 import pandas as pd
@@ -25,7 +25,7 @@ L'addition n'a pas additionné les positions, elle a additionné les **étiquett
 
 Trois conséquences pratiques :
 
-**Filtrer garde les étiquettes d'origine.** Après `df[df["prix"] > 100]`, l'index saute : 0, 3, 7, 11. Ce n'est pas un défaut — c'est ce qui te permet de retrouver la ligne dans le fichier source. Mais si tu veux une numérotation continue, demande-la : `df_filtre.reset_index(drop=True)`. Sans `drop=True`, l'ancien index devient une colonne, ce qui est parfois exactement ce qu'on veut et le plus souvent une surprise.
+**Filtrer garde les étiquettes d'origine.** Après `df[df["prix"] > 100]`, l'index saute : 0, 3, 7, 11. Ce n'est pas un défaut : c'est ce qui te permet de retrouver la ligne dans le fichier source. Mais si tu veux une numérotation continue, demande-la : `df_filtre.reset_index(drop=True)`. Sans `drop=True`, l'ancien index devient une colonne, ce qui est parfois exactement ce qu'on veut et le plus souvent une surprise.
 
 **`set_index` fait d'une colonne l'index**, ce qui rend la recherche par cette clé immédiate et les jointures plus simples.
 
@@ -59,7 +59,7 @@ df[df["age"] > 60]["tension"] = 140        # ne fait rien d'utile
 df.loc[df["age"] > 60, "tension"] = 140    # la forme correcte
 ```
 
-La première ligne sélectionne un sous-ensemble — qui peut être une copie temporaire —, écrit dedans, puis jette l'objet. Selon le cas, Pandas modifie l'original ou pas, et il avertit par un `SettingWithCopyWarning` sans garantir lequel des deux il a fait. En Pandas 3, cet avertissement devient une règle : la copie est systématique, donc l'écriture chaînée **ne modifie plus jamais** l'original.
+La première ligne sélectionne un sous-ensemble, qui peut être une copie temporaire, écrit dedans, puis jette l'objet. Selon le cas, Pandas modifie l'original ou pas, et il avertit par un `SettingWithCopyWarning` sans garantir lequel des deux il a fait. En Pandas 3, cet avertissement devient une règle : la copie est systématique, donc l'écriture chaînée **ne modifie plus jamais** l'original.
 
 La règle est sans exception : **une seule paire de crochets, avec `.loc`, pour toute écriture.**
 
@@ -81,7 +81,7 @@ df = pd.read_csv(
 
 Deux arguments méritent une insistance.
 
-**`parse_dates` n'est pas optionnel.** Sans lui, une colonne de dates est une colonne de chaînes : le tri est alphabétique, les soustractions impossibles, et `.dt` indisponible. Si le format n'est pas standard, `format="%d/%m/%Y"` évite une détection lente et parfois fausse — un `01/02/2026` sans format est ambigu, et Pandas ne devinera pas que tu es en France.
+**`parse_dates` n'est pas optionnel.** Sans lui, une colonne de dates est une colonne de chaînes : le tri est alphabétique, les soustractions impossibles, et `.dt` indisponible. Si le format n'est pas standard, `format="%d/%m/%Y"` évite une détection lente et parfois fausse : un `01/02/2026` sans format est ambigu, et Pandas ne devinera pas que tu es en France.
 
 **`dtype` sur les identifiants.** Un code postal, un numéro de téléphone, un identifiant client ne sont pas des nombres : ce sont des étiquettes qui ressemblent à des nombres. Lus en entier, ils perdent leurs zéros de tête et subissent des additions qui n'ont aucun sens.
 
@@ -145,7 +145,7 @@ df["cours"].ffill()                           # propage la dernière valeur conn
 
 Deux mises en garde sur l'imputation. **Remplacer par la moyenne réduit artificiellement la variance** de la colonne, ce qui fausse tout écart-type et toute corrélation calculés ensuite ; la médiane est plus robuste mais ne corrige pas le problème de fond. Et **`ffill` suppose un ordre** : il n'a de sens que sur des données triées par temps, et produit n'importe quoi sur un fichier dans un ordre arbitraire.
 
-Enfin, le fait qu'une valeur manque est souvent une information en soi. Avant de boucher un trou, demande-toi si une colonne `tension_manquante` ne serait pas plus honnête — un modèle saura s'en servir.
+Enfin, le fait qu'une valeur manque est souvent une information en soi. Avant de boucher un trou, demande-toi si une colonne `tension_manquante` ne serait pas plus honnête : un modèle saura s'en servir.
 
 ## Les doublons
 
@@ -158,7 +158,7 @@ df = df.drop_duplicates(subset=["patient_id"], keep="last")
 
 `duplicated()` marque les occurrences *suivantes*, pas la première : sur trois lignes identiques, il en marque deux. Le compte est donc « combien de lignes en trop », ce qui est généralement ce qu'on veut savoir.
 
-La distinction à faire est entre un **doublon technique** — la même ligne importée deux fois, à supprimer — et une **clé répétée légitime** — un même patient venu trois fois, à conserver. `subset` sur la clé métier répond à la question ; `df["patient_id"].is_unique` la pose.
+La distinction à faire est entre un **doublon technique** (la même ligne importée deux fois, à supprimer) et une **clé répétée légitime** : un même patient venu trois fois, à conserver. `subset` sur la clé métier répond à la question ; `df["patient_id"].is_unique` la pose.
 
 Et un rappel de la section sur l'index : après `drop_duplicates`, l'index a des trous. Enchaîne `.reset_index(drop=True)` si la suite du code suppose une numérotation continue.
 
@@ -184,13 +184,13 @@ df.columns = df.columns.str.strip().str.lower().str.replace(" ", "_")
 ## apply, et pourquoi l'éviter
 
 ```python
-df["tension"] * 1.1                            # vectorisé  — rapide
+df["tension"] * 1.1                            # vectorisé : rapide
 df["sexe"].map({"F": 0, "M": 1})               # table de correspondance
 df["age"].apply(tranche_age)                    # une fonction Python par valeur
 df.apply(ma_fonction, axis=1)                   # une fonction Python par LIGNE
 ```
 
-Les deux premières formes descendent dans NumPy et traitent la colonne en bloc. Les deux dernières rappellent l'interpréteur Python une fois par élément, avec tout le coût décrit à la leçon 3 — et `apply(axis=1)` reconstruit en plus un objet `Series` par ligne, ce qui en fait l'opération la plus lente de Pandas.
+Les deux premières formes descendent dans NumPy et traitent la colonne en bloc. Les deux dernières rappellent l'interpréteur Python une fois par élément, avec tout le coût décrit à la leçon 3, et `apply(axis=1)` reconstruit en plus un objet `Series` par ligne, ce qui en fait l'opération la plus lente de Pandas.
 
 L'ordre de préférence est toujours le même : **une opération vectorisée, sinon `np.where` ou `map`, et `apply` seulement quand la logique ne s'exprime pas autrement.** Sur quelques milliers de lignes la différence est invisible ; sur un million, elle se compte en minutes.
 
@@ -206,7 +206,7 @@ resultat = commandes.merge(
 )
 ```
 
-Les quatre jointures : `inner` ne garde que les clés présentes des deux côtés, `left` garde toutes les lignes de gauche, `right` l'inverse, `outer` garde tout. En analyse, `left` est le défaut raisonnable — on part de la table des faits et on enrichit.
+Les quatre jointures : `inner` ne garde que les clés présentes des deux côtés, `left` garde toutes les lignes de gauche, `right` l'inverse, `outer` garde tout. En analyse, `left` est le défaut raisonnable : on part de la table des faits et on enrichit.
 
 Deux arguments transforment `merge` d'opération risquée en opération vérifiée, et presque personne ne les utilise.
 
@@ -223,7 +223,7 @@ df["moyenne_region"] = df.groupby("region")["cout"].transform("mean")
 df["ecart"] = df["cout"] - df["moyenne_region"]
 ```
 
-`transform` rend un objet de la **même forme que l'original**, aligné sur l'index, au lieu d'un résumé. C'est ce qui permet de comparer chaque ligne à son groupe — « ce coût est-il élevé pour sa région ? » —, et c'est l'équivalent Pandas des fonctions de fenêtrage de SQL.
+`transform` rend un objet de la **même forme que l'original**, aligné sur l'index, au lieu d'un résumé. C'est ce qui permet de comparer chaque ligne à son groupe : « ce coût est-il élevé pour sa région ? », et c'est l'équivalent Pandas des fonctions de fenêtrage de SQL.
 
 `filter` complète la famille : `df.groupby("region").filter(lambda g: len(g) >= 30)` garde les lignes des groupes assez peuplés, en jetant les autres. Utile quand une moyenne calculée sur trois observations n'a aucune valeur.
 
@@ -231,6 +231,6 @@ df["ecart"] = df["cout"] - df["moyenne_region"]
 
 - **`inplace=True` n'apporte rien.** Il ne fait pas d'économie de mémoire réelle, empêche le chaînage, et Pandas l'abandonne progressivement. Écris `df = df.something()`, toujours.
 - **Un `SettingWithCopyWarning` se corrige, il ne se tait pas.** Il signale que tu as peut-être écrit dans une copie. La correction est un `.loc` en une seule indexation, ou un `.copy()` explicite après le filtrage.
-- **`value_counts()` masque les valeurs manquantes.** `df["sexe"].value_counts(dropna=False)` les compte, et c'est la forme à utiliser pendant l'exploration — sinon un quart du fichier peut disparaître de ton comptage sans prévenir.
+- **`value_counts()` masque les valeurs manquantes.** `df["sexe"].value_counts(dropna=False)` les compte, et c'est la forme à utiliser pendant l'exploration : sinon un quart du fichier peut disparaître de ton comptage sans prévenir.
 - **Comparer à `np.nan` ne marche pas**, ici comme en NumPy. `df[df["tension"] == np.nan]` rend zéro ligne ; c'est `df[df["tension"].isna()]`.
 - **La colonne `Unnamed: 0`** d'un CSV relu est l'index écrit par un `to_csv` précédent. Écris `df.to_csv("f.csv", index=False)`, ou relis avec `index_col=0`.

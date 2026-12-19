@@ -6,7 +6,7 @@ Cette page traite ce que le plan ne dit pas : **comment** on révise pendant ces
 
 Il y a une asymétrie massive entre les méthodes de révision, et elle va à l'encontre de l'intuition.
 
-**Relire ne fait presque rien.** Relire une fiche produit un sentiment de familiarité — « oui, je connais ça » — qui n'a aucun rapport avec la capacité à répondre. C'est le piège central de la préparation : la méthode la plus confortable est la moins efficace, et elle se **sent** efficace.
+**Relire ne fait presque rien.** Relire une fiche produit un sentiment de familiarité (« oui, je connais ça ») qui n'a aucun rapport avec la capacité à répondre. C'est le piège central de la préparation : la méthode la plus confortable est la moins efficace, et elle se **sent** efficace.
 
 **Se tester fait presque tout.** Fermer le document et essayer de restituer, ou répondre à une question avant de voir la correction, force la récupération en mémoire. C'est l'effort de récupération qui construit le souvenir durable, pas l'exposition au texte.
 
@@ -24,7 +24,7 @@ Et une quatrième, moins évidente : **mélanger les sujets.** Faire trente ques
 
 C'est l'outil qui fait la différence la plus nette entre les candidats, et quasiment personne ne le tient.
 
-Le principe : chaque question ratée donne une ligne écrite. Pas une note mentale — une ligne écrite, dans un fichier unique, selon un format fixe.
+Le principe : chaque question ratée donne une ligne écrite. Pas une note mentale : une ligne écrite, dans un fichier unique, selon un format fixe.
 
 ```text
 Question : le sponsor exige une fonctionnalite en plein sprint.
@@ -90,17 +90,17 @@ Elles se gèrent à l'inverse de l'intuition.
 
 **La logistique vérifiée l'avant-veille** : trajet et horaire du centre, ou test technique complet depuis le poste exact si tu passes à domicile, pièce d'identité au nom exact du compte PMI.
 
-**Du sommeil.** Le format demande quatre heures de décision soutenue, et la fatigue dégrade d'abord la lecture attentive — exactement la compétence sur laquelle se jouent les questions situationnelles.
+**Du sommeil.** Le format demande quatre heures de décision soutenue, et la fatigue dégrade d'abord la lecture attentive, exactement la compétence sur laquelle se jouent les questions situationnelles.
 
 ## Les ressources
 
-**Officiel** : **PMI Study Hall**, la banque de questions et les examens blancs les plus proches du réel, version premium recommandée pour le mode mesure — https://studyhall.pmi.org/login · les cours officiels — https://www.pmi.org/learning/exam-prep
+**Officiel** : **PMI Study Hall**, la banque de questions et les examens blancs les plus proches du réel, version premium recommandée pour le mode mesure : https://studyhall.pmi.org/login · les cours officiels : https://www.pmi.org/learning/exam-prep
 
-**Vidéo gratuit** : **David McLachlan**, des centaines de questions corrigées avec le raisonnement explicité, ce qui en fait un bon entraînement au mindset — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg · sa playlist d'entraînement — https://www.youtube.com/playlist?list=PLEWFSKHjyrwywWx6mri0ooX5YVjDPrgX1
+**Vidéo gratuit** : **David McLachlan**, des centaines de questions corrigées avec le raisonnement explicité, ce qui en fait un bon entraînement au mindset : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg · sa playlist d'entraînement : https://www.youtube.com/playlist?list=PLEWFSKHjyrwywWx6mri0ooX5YVjDPrgX1
 
-**Cours complet** : **Andrew Ramdayal (TIA)** — https://www.youtube.com/AndrewRamdayal · son cours Udemy, à vérifier à jour de l'examen 2026 — https://www.udemy.com/course/pmp-certification-exam-prep-course-pmbok-6th-edition/
+**Cours complet** : **Andrew Ramdayal (TIA)** : https://www.youtube.com/AndrewRamdayal · son cours Udemy, à vérifier à jour de l'examen 2026 : https://www.udemy.com/course/pmp-certification-exam-prep-course-pmbok-6th-edition/
 
-**Simulateur premium** : **PM Exam Simulator** — https://www.pm-exam-simulator.com/pmp-exam-simulator
+**Simulateur premium** : **PM Exam Simulator** : https://www.pm-exam-simulator.com/pmp-exam-simulator
 
 **Livres** : Andrew Ramdayal, *PMP Exam Prep Simplified*, édition examen 2026 · Rita Mulcahy, *PMP Exam Prep*, 11e édition.
 

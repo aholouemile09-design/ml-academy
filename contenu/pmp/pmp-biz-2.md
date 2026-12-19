@@ -44,7 +44,7 @@ Trois observations que l'examen reprend.
 
 **La plupart des bénéfices arrivent après la clôture.** C'est pourquoi la clôture comporte un transfert vers l'exploitation et pourquoi un plan de bénéfices survit au projet. Un projet qui se termine sans que personne ne reprenne la mesure des bénéfices a produit des livrables, pas de la valeur.
 
-Et une distinction utile entre deux types d'indicateurs : les indicateurs **avancés** annoncent le bénéfice avant qu'il n'arrive — taux d'adoption, nombre de connexions, volume traité par le nouveau canal ; les indicateurs **retardés** le constatent — économies réalisées, chiffre d'affaires, satisfaction. On pilote avec les premiers et on rend compte avec les seconds.
+Et une distinction utile entre deux types d'indicateurs : les indicateurs **avancés** annoncent le bénéfice avant qu'il n'arrive, taux d'adoption, nombre de connexions, volume traité par le nouveau canal ; les indicateurs **retardés** le constatent (économies réalisées, chiffre d'affaires, satisfaction). On pilote avec les premiers et on rend compte avec les seconds.
 
 ## Projet, programme, portefeuille : la chaîne de valeur
 
@@ -56,7 +56,7 @@ Et une distinction utile entre deux types d'indicateurs : les indicateurs **avan
 
 Le programme n'est pas un gros projet. Sa valeur vient de la **coordination** : trois projets menés ensemble produisent un bénéfice qu'aucun ne produirait seul. Un ensemble de projets sans bénéfice commun est un portefeuille, pas un programme.
 
-Et une notion que l'examen 2026 reprend : la **chaîne de valeur** d'une organisation relie la stratégie aux opérations en passant par les projets. Le projet y est un maillon, pas une fin — ce qui explique pourquoi l'arrêt d'un projet peut être une bonne décision de portefeuille tout en étant une mauvaise nouvelle pour son équipe.
+Et une notion que l'examen 2026 reprend : la **chaîne de valeur** d'une organisation relie la stratégie aux opérations en passant par les projets. Le projet y est un maillon, pas une fin, ce qui explique pourquoi l'arrêt d'un projet peut être une bonne décision de portefeuille tout en étant une mauvaise nouvelle pour son équipe.
 
 ## Décider de continuer
 
@@ -64,9 +64,9 @@ La question « ce projet doit-il continuer ? » est légitime, et elle se pose �
 
 **Les dépenses déjà engagées ne comptent pas.** Un million dépensé est un million dépensé, qu'on continue ou qu'on arrête. La seule comparaison valable est entre **ce qu'il reste à dépenser** et **ce que le projet produira encore**. Raisonner en invoquant ce qui a déjà été investi est le biais le plus coûteux de la gestion de projet, et l'examen le teste explicitement.
 
-**L'analyse de rentabilité se révise, elle ne s'archive pas.** Elle contenait des hypothèses — un marché, un volume, un coût, un concurrent. Quand une hypothèse tombe, la justification du projet est à réexaminer.
+**L'analyse de rentabilité se révise, elle ne s'archive pas.** Elle contenait des hypothèses : un marché, un volume, un coût, un concurrent. Quand une hypothèse tombe, la justification du projet est à réexaminer.
 
-**L'arrêt est une décision de bonne gestion.** Un projet arrêté à mi-parcours parce que son bénéfice a disparu a économisé le reste du budget. Il se **clôt** formellement, avec ses leçons apprises — qui sont souvent plus riches que celles d'un projet réussi.
+**L'arrêt est une décision de bonne gestion.** Un projet arrêté à mi-parcours parce que son bénéfice a disparu a économisé le reste du budget. Il se **clôt** formellement, avec ses leçons apprises, qui sont souvent plus riches que celles d'un projet réussi.
 
 Et un point de rôle : la décision appartient au **portefeuille ou au sponsor**, pas au chef de projet. Ce que le chef de projet doit faire est de **rendre l'information disponible** : l'écart entre les bénéfices attendus et les bénéfices probables, chiffré, présenté à qui décide. Garder cette information par loyauté envers le projet est une faute.
 
@@ -90,4 +90,4 @@ Même logique, autres instruments.
 4. Relis l'analyse de rentabilité de ton projet et vérifie laquelle de ses hypothèses est encore vraie.
 5. Pour la prochaine fonctionnalité de ton backlog, estime ce que coûte un mois de retard. C'est l'argument qui fait bouger une priorité.
 
-**Ressource** : PMI Study Hall, domaine Business Environment — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, domaine Business Environment : https://studyhall.pmi.org/login

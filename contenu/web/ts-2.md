@@ -1,4 +1,4 @@
-Un générique est un **paramètre de type** : la fonction reçoit un type comme elle reçoit un argument, et le rend. Tout le reste de cette leçon en découle — les types utilitaires, les types conditionnels, les types calculés sont des fonctions qui prennent des types et en renvoient d'autres.
+Un générique est un **paramètre de type** : la fonction reçoit un type comme elle reçoit un argument, et le rend. Tout le reste de cette leçon en découle : les types utilitaires, les types conditionnels, les types calculés sont des fonctions qui prennent des types et en renvoient d'autres.
 
 ```typescript
 function premier<T>(tableau: T[]): T | undefined {
@@ -9,7 +9,7 @@ premier(["py-1", "py-2"]);   // string | undefined
 premier([95, 88]);           // number | undefined
 ```
 
-Le `T` n'est pas écrit à l'appel : TypeScript le déduit de l'argument. On ne l'annote explicitement — `premier<string>(…)` — que lorsque l'inférence échoue ou donne un type trop large.
+Le `T` n'est pas écrit à l'appel : TypeScript le déduit de l'argument. On ne l'annote explicitement, `premier<string>(…)`, que lorsque l'inférence échoue ou donne un type trop large.
 
 ## Contraindre un générique
 
@@ -21,7 +21,7 @@ function parId<T extends { id: string }>(items: T[]): Record<string, T> {
 }
 ```
 
-`extends` ici ne veut pas dire « hérite de » mais « est assignable à ». La fonction accepte n'importe quel objet **pourvu qu'il ait** un `id`, et renvoie exactement le type reçu — pas une version appauvrie. C'est toute la différence avec `any[]`, qui aurait accepté la même chose en détruisant l'information au passage.
+`extends` ici ne veut pas dire « hérite de » mais « est assignable à ». La fonction accepte n'importe quel objet **pourvu qu'il ait** un `id`, et renvoie exactement le type reçu, pas une version appauvrie. C'est toute la différence avec `any[]`, qui aurait accepté la même chose en détruisant l'information au passage.
 
 Deux options complètent la déclaration :
 
@@ -48,11 +48,11 @@ function lire<T, K extends keyof T>(objet: T, cle: K): T[K] {
 
 const l: Lecon = { id: "ts-1", titre: "Types", duree: 40 };
 
-lire(l, "duree");    // number   — pas string | number, le type exact
+lire(l, "duree");    // number : pas string | number, le type exact
 lire(l, "couleur");  // ERREUR : Argument of type '"couleur"' is not assignable
 ```
 
-L'autocomplétion propose les trois clés valides, et une faute de frappe est une erreur de compilation. C'est le genre de fonction qu'on écrit une fois et qu'on réutilise partout — un accès de configuration, un tri par colonne, un formulaire générique.
+L'autocomplétion propose les trois clés valides, et une faute de frappe est une erreur de compilation. C'est le genre de fonction qu'on écrit une fois et qu'on réutilise partout : un accès de configuration, un tri par colonne, un formulaire générique.
 
 Attention à une confusion fréquente : `keyof` sur un tableau donne les clés d'un tableau (`"length"`, `"map"`, les indices…), pas ses valeurs. Pour les valeurs : `T[number]`.
 
@@ -80,7 +80,7 @@ type Obligatoire<T> = { [K in keyof T]-?: T[K] };   // enlève l'optionnalité
 type Modifiable<T>  = { -readonly [K in keyof T]: T[K] };
 ```
 
-On peut aussi renommer les clés au passage, avec `as` — qui n'a ici rien à voir avec l'assertion de la leçon précédente :
+On peut aussi renommer les clés au passage, avec `as`, qui n'a ici rien à voir avec l'assertion de la leçon précédente :
 
 ```typescript
 type Ecouteurs<T> = {
@@ -93,7 +93,7 @@ type L = Ecouteurs<Lecon>;
 //   onDureeChange: (v: number) => void }
 ```
 
-Les **types littéraux de gabarit** — les accents inversés dans un type — composent des chaînes à la compilation, et `Capitalize`, `Uppercase`, `Lowercase`, `Uncapitalize` les transforment. C'est ce qui permet de typer une API d'événements ou un système de variantes sans écrire une ligne à la main.
+Les **types littéraux de gabarit** (les accents inversés dans un type) composent des chaînes à la compilation, et `Capitalize`, `Uppercase`, `Lowercase`, `Uncapitalize` les transforment. C'est ce qui permet de typer une API d'événements ou un système de variantes sans écrire une ligne à la main.
 
 Le filtrage se fait en renvoyant `never` pour les clés à exclure :
 
@@ -150,13 +150,13 @@ C'est la définition de `NonNullable`, et le même mécanisme donne `Exclude` et
 | `Parameters<F>` | Les paramètres, en tuple |
 | `Awaited<T>` | Le type résolu d'une promesse, même imbriquée |
 
-La valeur de ces types n'est pas d'écrire moins : c'est que les types **dérivés** ne divergent jamais de leur source. Ajouter un champ à `Utilisateur` met automatiquement à jour `Omit<Utilisateur, "motDePasse">`. Une interface recopiée à la main, elle, se désynchronise au premier changement — en silence.
+La valeur de ces types n'est pas d'écrire moins : c'est que les types **dérivés** ne divergent jamais de leur source. Ajouter un champ à `Utilisateur` met automatiquement à jour `Omit<Utilisateur, "motDePasse">`. Une interface recopiée à la main, elle, se désynchronise au premier changement, en silence.
 
 Deux pièges réels :
 
 **`Omit` est une opération de type, pas un filtre à l'exécution.** `Omit<Utilisateur, "motDePasse">` ne retire rien de l'objet : il ment au lecteur si tu renvoies directement l'objet complet. La propriété est toujours là, et elle part dans la réponse JSON. Il faut un **mappeur explicite** qui construit le nouvel objet champ par champ.
 
-**`Omit` ne vérifie pas que la clé existe.** `Omit<Lecon, "duree_">` ne lève aucune erreur et ne retire rien — la faute de frappe passe. `Pick`, lui, refuse une clé inconnue.
+**`Omit` ne vérifie pas que la clé existe.** `Omit<Lecon, "duree_">` ne lève aucune erreur et ne retire rien : la faute de frappe passe. `Pick`, lui, refuse une clé inconnue.
 
 ## `any`, `unknown`, et la forme de la frontière
 
@@ -186,7 +186,7 @@ declare global {
 export {};
 ```
 
-Un `type` ne fusionne pas — c'est d'ailleurs la seule différence pratique entre `interface` et `type` qui compte au quotidien. Pour le reste, prends `interface` pour une forme d'objet publique, `type` pour une union, un tuple, un alias ou un type calculé.
+Un `type` ne fusionne pas : c'est d'ailleurs la seule différence pratique entre `interface` et `type` qui compte au quotidien. Pour le reste, prends `interface` pour une forme d'objet publique, `type` pour une union, un tuple, un alias ou un type calculé.
 
 **L'augmentation de module** fait la même chose pour un module précis :
 
@@ -208,7 +208,7 @@ Un type générique bien écrit est invisible. Un type générique de trop se pa
 
 Trois signaux qu'il faut reculer :
 
-**Le générique n'est utilisé qu'une fois.** `function f<T>(x: T): void` n'apporte rien de plus que `function f(x: unknown): void` — un paramètre de type ne sert que s'il **relie** deux endroits, l'entrée et la sortie par exemple.
+**Le générique n'est utilisé qu'une fois.** `function f<T>(x: T): void` n'apporte rien de plus que `function f(x: unknown): void` : un paramètre de type ne sert que s'il **relie** deux endroits, l'entrée et la sortie par exemple.
 
 **Le message d'erreur est illisible.** Si le compilateur dit `Type instantiation is excessively deep and possibly infinite`, le type récursif est allé trop loin. Un type simple et une assertion documentée valent mieux qu'une acrobatie que personne ne pourra modifier.
 
@@ -222,4 +222,4 @@ Trois signaux qu'il faut reculer :
 4. Crée un type `Ecouteurs<T>` avec renommage de clés par gabarit et applique-le à une interface de cinq champs.
 5. Prends une fonction de ton code qui utilise `any` et convertis-la en générique. Note ce que tu gagnes exactement à l'appel.
 
-**Ressources** : les types utilitaires du manuel — https://www.typescriptlang.org/docs/handbook/utility-types.html · le type challenge pour s'entraîner — https://github.com/type-challenges/type-challenges
+**Ressources** : les types utilitaires du manuel : https://www.typescriptlang.org/docs/handbook/utility-types.html · le type challenge pour s'entraîner : https://github.com/type-challenges/type-challenges

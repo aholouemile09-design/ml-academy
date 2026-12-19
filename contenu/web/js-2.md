@@ -1,4 +1,4 @@
-Le DOM n'est pas ton fichier HTML : c'est l'arbre d'objets que le navigateur en a construit, et c'est la seule chose que JavaScript peut toucher. Cette leçon porte sur les mécanismes qui expliquent les bugs d'interface — la propagation des événements, le nettoyage des écouteurs, et le coût réel de chaque modification de l'arbre.
+Le DOM n'est pas ton fichier HTML : c'est l'arbre d'objets que le navigateur en a construit, et c'est la seule chose que JavaScript peut toucher. Cette leçon porte sur les mécanismes qui expliquent les bugs d'interface : la propagation des événements, le nettoyage des écouteurs, et le coût réel de chaque modification de l'arbre.
 
 ```javascript
 const bouton = document.querySelector("#envoyer");
@@ -13,9 +13,9 @@ bouton.disabled = true;
 
 | Méthode | Renvoie | Vivante ? |
 | --- | --- | --- |
-| `querySelector` | Le premier élément, ou `null` | — |
+| `querySelector` | Le premier élément, ou `null` | - |
 | `querySelectorAll` | Une `NodeList` **figée** | Non |
-| `getElementById` | Un élément, ou `null` | — |
+| `getElementById` | Un élément, ou `null` | - |
 | `getElementsByClassName` | Une `HTMLCollection` **vivante** | Oui |
 | `getElementsByTagName` | Une `HTMLCollection` **vivante** | Oui |
 
@@ -82,9 +82,9 @@ La conversion `data-module-id` vers `dataset.moduleId` se fait automatiquement, 
 
 Un clic ne frappe pas un élément : il traverse l'arbre, en trois phases.
 
-1. **Capture** — de `window` vers l'élément cliqué, en descendant.
-2. **Cible** — l'élément lui-même.
-3. **Bouillonnement** — de l'élément vers `window`, en remontant.
+1. **Capture** : de `window` vers l'élément cliqué, en descendant.
+2. **Cible** : l'élément lui-même.
+3. **Bouillonnement** : de l'élément vers `window`, en remontant.
 
 Par défaut, un écouteur se déclenche en phase de bouillonnement. C'est ce qui rend la **délégation** possible : poser un écouteur sur un conteneur capte les clics de tous ses descendants, présents comme futurs. Pour écouter en phase de capture : `addEventListener("click", fn, { capture: true })`.
 
@@ -92,8 +92,8 @@ Deux propriétés, et on confond toujours les deux :
 
 ```javascript
 liste.addEventListener("click", (e) => {
-  e.target;         // l'élément RÉELLEMENT cliqué — peut être une icône, un span…
-  e.currentTarget;  // l'élément qui porte l'écouteur — ici, toujours `liste`
+  e.target;         // l'élément RÉELLEMENT cliqué : peut être une icône, un span…
+  e.currentTarget;  // l'élément qui porte l'écouteur : ici, toujours `liste`
 });
 ```
 
@@ -112,7 +112,7 @@ Trois méthodes d'arrêt, souvent utilisées l'une pour l'autre :
 | `stopPropagation()` | Arrête la **remontée** vers les ancêtres. L'action par défaut a quand même lieu |
 | `stopImmediatePropagation()` | Idem, et empêche en plus les autres écouteurs **du même élément** |
 
-`stopPropagation` est à manier avec précaution : il casse silencieusement toute délégation posée plus haut, y compris celle d'une bibliothèque. Le symptôme — « mon menu ne se ferme plus quand je clique ailleurs » — se diagnostique mal.
+`stopPropagation` est à manier avec précaution : il casse silencieusement toute délégation posée plus haut, y compris celle d'une bibliothèque. Le symptôme (« mon menu ne se ferme plus quand je clique ailleurs ») se diagnostique mal.
 
 **Tous les événements ne bouillonnent pas.** `focus`, `blur`, `load`, `mouseenter` et `mouseleave` restent sur leur cible, ce qui rend la délégation impossible. Leurs équivalents qui bouillonnent existent : `focusin` et `focusout` pour les deux premiers, `mouseover` et `mouseout` pour les derniers. C'est la réponse à « pourquoi ma délégation sur `blur` ne marche pas ».
 
@@ -136,7 +136,7 @@ window .addEventListener("resize", ajuster, { signal: controleur.signal });
 controleur.abort();   // les deux écouteurs sont retirés, sans garder de référence
 ```
 
-C'est le même objet que celui qui annule un `fetch`, et c'est devenu le motif standard de nettoyage — notamment dans le `useEffect` de React, au module suivant.
+C'est le même objet que celui qui annule un `fetch`, et c'est devenu le motif standard de nettoyage, notamment dans le `useEffect` de React, au module suivant.
 
 Deux options complètent le tableau :
 
@@ -164,9 +164,9 @@ const hauteurs = elements.map((el) => el.offsetHeight);   // lectures groupées
 elements.forEach((el, i) => { el.style.height = hauteurs[i] + 10 + "px"; });
 ```
 
-Le navigateur met normalement les écritures en file et ne recalcule qu'une fois. Mais lire une propriété géométrique — `offsetHeight`, `getBoundingClientRect()`, `scrollTop`, `getComputedStyle()` — l'oblige à vider la file **immédiatement** pour répondre juste. Alterner lecture et écriture annule donc tout le regroupement : c'est le *layout thrashing*.
+Le navigateur met normalement les écritures en file et ne recalcule qu'une fois. Mais lire une propriété géométrique, `offsetHeight`, `getBoundingClientRect()`, `scrollTop`, `getComputedStyle()`, l'oblige à vider la file **immédiatement** pour répondre juste. Alterner lecture et écriture annule donc tout le regroupement : c'est le *layout thrashing*.
 
-La règle : **lis tout d'abord, écris tout ensuite.** Et quand c'est possible, change une classe plutôt que dix propriétés de style — une classe est une seule modification.
+La règle : **lis tout d'abord, écris tout ensuite.** Et quand c'est possible, change une classe plutôt que dix propriétés de style : une classe est une seule modification.
 
 Pour une animation, `requestAnimationFrame` exécute le code juste avant la prochaine image, synchronisé avec l'écran :
 
@@ -181,7 +181,7 @@ requestAnimationFrame(() => { element.style.transform = `translateY(${y}px)`; })
 Écouter `scroll` pour savoir si un élément est visible est coûteux et imprécis. Trois observateurs natifs font le travail mieux, de façon asynchrone et hors du fil principal.
 
 ```javascript
-// Déclenche quand un élément entre dans la fenêtre — défilement infini,
+// Déclenche quand un élément entre dans la fenêtre : défilement infini,
 // images paresseuses, animations à l'apparition
 const vue = new IntersectionObserver((entrees) => {
   for (const e of entrees) if (e.isIntersecting) charger(e.target);
@@ -190,7 +190,7 @@ const vue = new IntersectionObserver((entrees) => {
 document.querySelectorAll(".a-charger").forEach((el) => vue.observe(el));
 ```
 
-`ResizeObserver` surveille la taille d'un **élément** — pas de la fenêtre, ce qu'aucune media query ne sait faire. `MutationObserver` surveille les changements de l'arbre, utile pour réagir à du contenu inséré par un script tiers.
+`ResizeObserver` surveille la taille d'un **élément**, pas de la fenêtre, ce qu'aucune media query ne sait faire. `MutationObserver` surveille les changements de l'arbre, utile pour réagir à du contenu inséré par un script tiers.
 
 Les trois se débranchent avec `.disconnect()`, et l'oublier est une fuite mémoire.
 
@@ -201,7 +201,7 @@ formulaire.addEventListener("submit", (e) => {
   e.preventDefault();                       // sinon la page recharge
 
   const donnees = Object.fromEntries(new FormData(formulaire));
-  // { email: "…", message: "…" } — les champs sans `name` sont absents
+  // { email: "…", message: "…" } : les champs sans `name` sont absents
 
   if (!formulaire.checkValidity()) {
     formulaire.reportValidity();            // affiche les messages natifs
@@ -211,9 +211,9 @@ formulaire.addEventListener("submit", (e) => {
 });
 ```
 
-`FormData` lit le formulaire d'après les attributs `name`, exactement comme le ferait une soumission réelle — donc avec les mêmes règles : pas de `name`, pas de donnée ; un champ `disabled` est absent ; une case non cochée est absente.
+`FormData` lit le formulaire d'après les attributs `name`, exactement comme le ferait une soumission réelle, donc avec les mêmes règles : pas de `name`, pas de donnée ; un champ `disabled` est absent ; une case non cochée est absente.
 
-Attention avec `Object.fromEntries` : pour un champ à valeurs multiples — un groupe de cases — seule la dernière est conservée. Il faut alors `donnees.getAll("sujets")`.
+Attention avec `Object.fromEntries` : pour un champ à valeurs multiples (un groupe de cases) seule la dernière est conservée. Il faut alors `donnees.getAll("sujets")`.
 
 ## `localStorage` : ce qu'il est vraiment
 
@@ -233,7 +233,7 @@ Six propriétés à connaître avant de s'en servir :
 | Il est lié à l'**origine** | Un même domaine en `http` et en `https` ne partage rien |
 | Il est lisible par **tout script de la page** | Donc par une faille XSS |
 
-La dernière ligne a une conséquence directe : **on n'y met jamais de jeton d'authentification.** Une seule injection de script suffit à l'exfiltrer. Les jetons de session vont dans un cookie `HttpOnly`, que JavaScript ne peut pas lire — le module Backend y revient.
+La dernière ligne a une conséquence directe : **on n'y met jamais de jeton d'authentification.** Une seule injection de script suffit à l'exfiltrer. Les jetons de session vont dans un cookie `HttpOnly`, que JavaScript ne peut pas lire : le module Backend y revient.
 
 Et comme la lecture peut échouer, une petite enveloppe évite de répéter le `try/catch` :
 
@@ -249,7 +249,7 @@ const stockage = {
 };
 ```
 
-`sessionStorage` a exactement la même interface, mais meurt avec l'onglet. Pour de vrais volumes — des mégaoctets, des fichiers, des recherches — c'est IndexedDB, asynchrone et autrement plus complexe.
+`sessionStorage` a exactement la même interface, mais meurt avec l'onglet. Pour de vrais volumes (des mégaoctets, des fichiers, des recherches) c'est IndexedDB, asynchrone et autrement plus complexe.
 
 ## Le focus, qu'on oublie toujours
 
@@ -267,7 +267,7 @@ dialogue.hidden = true;
 precedent.focus();                          // et on le rend là où il était
 ```
 
-`tabindex="-1"` rend un élément focalisable **par script** sans l'ajouter à l'ordre de tabulation — c'est exactement ce qu'il faut pour un titre ou un conteneur.
+`tabindex="-1"` rend un élément focalisable **par script** sans l'ajouter à l'ordre de tabulation : c'est exactement ce qu'il faut pour un titre ou un conteneur.
 
 Et avant d'écrire tout ça : l'élément `<dialog>` est natif, il gère le focus, la touche Échap, le fond assombri et le retour du focus à la fermeture. `dialogue.showModal()` suffit. C'est l'exemple type de la fonctionnalité qu'on réimplémente mal faute de savoir qu'elle existe.
 
@@ -279,4 +279,4 @@ Et avant d'écrire tout ça : l'élément `<dialog>` est natif, il gère le focu
 4. Mets `<script>alert(1)</script>` dans un champ, affiche-le avec `innerHTML`, puis avec `textContent`. Regarde la différence dans l'onglet Elements.
 5. Remplace une modale faite à la main par un `<dialog>` et teste la touche Échap et la tabulation.
 
-**Ressources** : le DOM sur MDN — https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model · la référence des événements — https://developer.mozilla.org/fr/docs/Web/Events
+**Ressources** : le DOM sur MDN : https://developer.mozilla.org/fr/docs/Web/API/Document_Object_Model · la référence des événements : https://developer.mozilla.org/fr/docs/Web/Events

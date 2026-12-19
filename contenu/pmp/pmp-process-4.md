@@ -8,18 +8,18 @@ C'est le modèle qui justifie tout le reste, et il est régulièrement testé. L
 | --- | --- | --- |
 | **Conformité** | **Prévention** | Formation, normes, revues de conception, outillage, documentation |
 | | **Évaluation** | Tests, inspections, audits, contrôles |
-| **Non-conformité** | **Défaillance interne** | Reprises, correctifs, rebuts — détectés **avant** la livraison |
-| | **Défaillance externe** | Garantie, support, perte de clientèle, rappel — détectés **après** |
+| **Non-conformité** | **Défaillance interne** | Reprises, correctifs, rebuts : détectés **avant** la livraison |
+| | **Défaillance externe** | Garantie, support, perte de clientèle, rappel : détectés **après** |
 
-La loi empirique du domaine : **le coût de correction d'un défaut croît d'un ordre de grandeur à chaque étape franchie.** Un défaut corrigé en conception coûte une unité, en développement dix, en test cent, chez le client mille — et le coût de réputation ne se chiffre pas.
+La loi empirique du domaine : **le coût de correction d'un défaut croît d'un ordre de grandeur à chaque étape franchie.** Un défaut corrigé en conception coûte une unité, en développement dix, en test cent, chez le client mille, et le coût de réputation ne se chiffre pas.
 
-C'est ce qui fonde le principe **la prévention plutôt que l'inspection**, et c'est la clé de lecture d'une famille entière de questions. Devant un taux de défauts qui ne baisse pas malgré davantage de tests, la réponse n'est pas d'ajouter des tests : c'est de remonter en amont — revue de conception, formation, clarification des exigences. Les tests **trouvent** les défauts, ils ne les **empêchent** pas.
+C'est ce qui fonde le principe **la prévention plutôt que l'inspection**, et c'est la clé de lecture d'une famille entière de questions. Devant un taux de défauts qui ne baisse pas malgré davantage de tests, la réponse n'est pas d'ajouter des tests : c'est de remonter en amont (revue de conception, formation, clarification des exigences). Les tests **trouvent** les défauts, ils ne les **empêchent** pas.
 
 ## Qualité, grade, exactitude, précision
 
 Quatre mots, deux distinctions, et l'examen les mélange volontiers.
 
-**La qualité** est la conformité aux exigences. **Le grade** est le niveau de fonctionnalités ou de caractéristiques. Un grade faible peut être parfaitement acceptable — un utilitaire simple vendu comme tel ; une qualité faible ne l'est jamais, parce qu'elle signifie que le produit ne fait pas ce qui était spécifié.
+**La qualité** est la conformité aux exigences. **Le grade** est le niveau de fonctionnalités ou de caractéristiques. Un grade faible peut être parfaitement acceptable : un utilitaire simple vendu comme tel ; une qualité faible ne l'est jamais, parce qu'elle signifie que le produit ne fait pas ce qui était spécifié.
 
 **L'exactitude** est la proximité avec la valeur vraie. **La précision** est la reproductibilité de la mesure. Une balance qui affiche toujours 2,000 kg pour un objet d'un kilo est précise et inexacte. Une balance qui oscille entre 0,9 et 1,1 est exacte en moyenne et imprécise. Les deux problèmes se corrigent différemment, et c'est pourquoi on les distingue.
 
@@ -34,7 +34,7 @@ Deux processus distincts, souvent confondus.
 | Nature | Préventif, orienté amélioration | Correctif, orienté détection |
 | Ce qui en sort | Des recommandations d'amélioration, des audits qualité | Des mesures, des livrables vérifiés |
 
-Le contrôle qualité produit les **livrables vérifiés** qui vont ensuite à la validation du périmètre par le client — enchaînement traité dans la leçon sur le périmètre.
+Le contrôle qualité produit les **livrables vérifiés** qui vont ensuite à la validation du périmètre par le client : enchaînement traité dans la leçon sur le périmètre.
 
 ## Les outils de qualité et ce que chacun répond
 
@@ -51,7 +51,7 @@ Le contrôle qualité produit les **livrables vérifiés** qui vont ensuite à l
 
 Deux précisions sur la **carte de contrôle**, parce qu'elles sont testées :
 
-**Les limites de contrôle ne sont pas les tolérances.** Les limites de contrôle décrivent ce que le processus produit naturellement ; les tolérances décrivent ce que le client accepte. Un processus peut être parfaitement sous contrôle et hors tolérance — il est stable et il produit systématiquement des pièces non conformes.
+**Les limites de contrôle ne sont pas les tolérances.** Les limites de contrôle décrivent ce que le processus produit naturellement ; les tolérances décrivent ce que le client accepte. Un processus peut être parfaitement sous contrôle et hors tolérance : il est stable et il produit systématiquement des pièces non conformes.
 
 **La règle des sept.** Sept points consécutifs du même côté de la moyenne signalent une dérive du processus, même si aucun point ne sort des limites. C'est le signal qu'on traite avant que les défauts apparaissent.
 
@@ -61,7 +61,7 @@ Et le principe de fond : **la plupart des défauts viennent du processus, pas de
 
 Le domaine couvre les deux, et les questions portent souvent sur les ressources matérielles qu'on oublie : équipements, licences, matériaux, locaux, environnements de test. Un projet bloqué par une licence non commandée est un cas banal.
 
-Le **histogramme des ressources** montre la charge affectée à chaque ressource dans le temps. C'est l'outil qui rend visibles les surcharges — une même personne planifiée à 180 % sur une semaine — avant qu'elles ne se traduisent en retard.
+Le **histogramme des ressources** montre la charge affectée à chaque ressource dans le temps. C'est l'outil qui rend visibles les surcharges (une même personne planifiée à 180 % sur une semaine) avant qu'elles ne se traduisent en retard.
 
 ## Nivellement et lissage
 
@@ -102,7 +102,7 @@ Trois enseignements.
 | **Diffusion** (*push*) | Courriel, rapport, note. Envoyé à des destinataires précis | Information à tracer. **Aucune garantie de lecture** |
 | **Mise à disposition** (*pull*) | Portail, intranet, tableau de bord | Grandes audiences, information de référence consultée au besoin |
 
-La règle de choix : **plus le sujet est sensible, plus la communication doit être interactive.** Annoncer un retard, traiter un conflit, négocier un arbitrage par courriel est une erreur de méthode — et c'est un distracteur fréquent.
+La règle de choix : **plus le sujet est sensible, plus la communication doit être interactive.** Annoncer un retard, traiter un conflit, négocier un arbitrage par courriel est une erreur de méthode, et c'est un distracteur fréquent.
 
 Et la réciproque : utiliser une réunion pour diffuser une information que personne ne discutera est un gaspillage de la ressource la plus chère du projet.
 
@@ -118,11 +118,11 @@ Trois types de rapports, trois questions différentes.
 
 **Le rapport d'avancement** dit où on en est par rapport au plan.
 
-**Le rapport de performance** dit comment on a performé sur une période — les écarts et leurs causes.
+**Le rapport de performance** dit comment on a performé sur une période : les écarts et leurs causes.
 
 **Le rapport de prévision** dit à quoi s'attendre à la fin : coût final estimé, date d'achèvement probable. C'est celui qui intéresse une direction, et celui que les chefs de projet produisent le moins.
 
-Et le nombre de canaux de communication dans un groupe croît en **n(n−1)/2** — mécanisme détaillé dans la leçon sur les parties prenantes, et raison pour laquelle la communication doit être planifiée plutôt qu'improvisée dès qu'une équipe dépasse quelques personnes.
+Et le nombre de canaux de communication dans un groupe croît en **n(n−1)/2** : mécanisme détaillé dans la leçon sur les parties prenantes, et raison pour laquelle la communication doit être planifiée plutôt qu'improvisée dès qu'une équipe dépasse quelques personnes.
 
 ## Au clavier
 
@@ -132,4 +132,4 @@ Et le nombre de canaux de communication dans un groupe croît en **n(n−1)/2** 
 4. Construis l'histogramme de charge d'une personne clé sur les huit prochaines semaines. Cherche la semaine à plus de 100 %.
 5. Prends ta dernière mauvaise nouvelle annoncée par écrit et évalue si elle aurait dû être interactive.
 
-**Ressource** : Andrew Ramdayal, qualité, ressources et communications — https://www.youtube.com/AndrewRamdayal
+**Ressource** : Andrew Ramdayal, qualité, ressources et communications : https://www.youtube.com/AndrewRamdayal

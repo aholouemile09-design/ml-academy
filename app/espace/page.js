@@ -2,7 +2,7 @@
 
 import { useState, useEffect, useRef } from "react";
 import { useUserProgress } from "@/lib/userProgress";
-import { getAvatarEmoji, AVATAR_COLORS } from "@/lib/avatars";
+import { initiales, AVATAR_COLORS } from "@/lib/avatars";
 import { MODULE_PLAN, TOTAL_WEEKS_ML, TOTAL_WEEKS_WEB } from "@/lib/calendar";
 import Link from "next/link";
 import StreakWidget from "@/components/StreakWidget";
@@ -16,7 +16,7 @@ const QUOTES = [
   { text: "Every expert was once a beginner.", author: "Helen Hayes" },
   { text: "The best time to plant a tree was 20 years ago. The second best time is now.", author: "Proverbe chinois" },
   { text: "Il n'y a pas de raccourci vers un endroit qui vaut le déplacement.", author: "Beverly Sills" },
-  { text: "Data is the new oil — but like oil, it needs to be refined.", author: "Clive Humby" },
+  { text: "Data is the new oil, but like oil, it needs to be refined.", author: "Clive Humby" },
   { text: "Ce qui ne se mesure pas ne peut pas être amélioré.", author: "W. Edwards Deming" },
   { text: "7 heures par semaine, 52 semaines, 5 ans. C'est comme ça qu'on change de vie.", author: "CodeGraft Academy" },
   { text: "If you can't explain it simply, you don't understand it well enough.", author: "Albert Einstein" },
@@ -40,8 +40,8 @@ function ClockWidget() {
   const date = time.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" });
   return (
     <div className="card p-5 text-center">
-      <p className="text-4xl font-mono font-bold text-white tracking-widest">
-        {h}<span className="text-accent animate-pulse">:</span>{m}<span className="text-slate-600 text-2xl">:{s}</span>
+      <p className="text-4xl tabular-nums font-bold text-white tracking-widest">
+        {h}<span className="text-accent">:</span>{m}<span className="text-slate-600 text-2xl">:{s}</span>
       </p>
       <p className="text-slate-400 text-sm mt-2 capitalize">{date}</p>
     </div>
@@ -52,18 +52,18 @@ function ClockWidget() {
 // Widget Météo (Open-Meteo — sans clé API)
 // ─────────────────────────────────────────────────────────────────────────────
 const WMO_CODES = {
-  0: { label: "Ensoleillé", icon: "☀️" },
-  1: { label: "Peu nuageux", icon: "🌤️" },
-  2: { label: "Partiellement nuageux", icon: "⛅" },
-  3: { label: "Couvert", icon: "☁️" },
-  45: { label: "Brouillard", icon: "🌫️" },
-  48: { label: "Brouillard givrant", icon: "🌫️" },
-  51: { label: "Bruine légère", icon: "🌦️" },
-  61: { label: "Pluie légère", icon: "🌧️" },
-  63: { label: "Pluie modérée", icon: "🌧️" },
-  71: { label: "Neige légère", icon: "🌨️" },
-  80: { label: "Averses", icon: "🌦️" },
-  95: { label: "Orage", icon: "⛈️" },
+  0: { label: "Ensoleillé", },
+  1: { label: "Peu nuageux", },
+  2: { label: "Partiellement nuageux", },
+  3: { label: "Couvert", },
+  45: { label: "Brouillard", },
+  48: { label: "Brouillard givrant", },
+  51: { label: "Bruine légère", },
+  61: { label: "Pluie légère", },
+  63: { label: "Pluie modérée", },
+  71: { label: "Neige légère", },
+  80: { label: "Averses", },
+  95: { label: "Orage", },
 };
 
 function WeatherWidget() {
@@ -100,29 +100,28 @@ function WeatherWidget() {
 
   if (error) return (
     <div className="card p-5 text-center text-slate-500 text-sm">
-      🌍 {error}
+      {error}
       <p className="text-xs mt-1">Active la géolocalisation dans ton navigateur</p>
     </div>
   );
   if (!weather) return <div className="card p-5 animate-pulse h-32 flex items-center justify-center text-slate-600 text-sm">Chargement météo…</div>;
 
-  const wmo   = WMO_CODES[weather.weathercode] || { label: "Variable", icon: "🌡️" };
+  const wmo   = WMO_CODES[weather.weathercode] || { label: "Variable", };
   const temp  = Math.round(weather.temperature_2m);
   const hum   = weather.relativehumidity_2m;
   const wind  = Math.round(weather.windspeed_10m);
 
   return (
     <div className="card p-5">
-      <p className="text-xs text-slate-500 uppercase font-semibold mb-3">🌍 Météo — {city}</p>
+      <p className="text-sm text-slate-500 font-semibold mb-3">Météo : {city}</p>
       <div className="flex items-center gap-4">
-        <span className="text-5xl">{wmo.icon}</span>
         <div>
           <p className="text-3xl font-bold text-white">{temp}°C</p>
           <p className="text-slate-400 text-sm">{wmo.label}</p>
         </div>
         <div className="ml-auto text-right text-xs text-slate-500 space-y-1">
-          <p>💧 Humidité {hum}%</p>
-          <p>💨 Vent {wind} km/h</p>
+          <p>Humidité {hum}%</p>
+          <p>Vent {wind} km/h</p>
         </div>
       </div>
     </div>
@@ -136,7 +135,7 @@ function PomodoroWidget() {
   const MODES = [
     { label: "Étude", duration: 25 * 60, color: "text-accent-light" },
     { label: "Pause courte", duration: 5 * 60, color: "text-emerald-400" },
-    { label: "Pause longue", duration: 15 * 60, color: "text-cyan-400" },
+    { label: "Pause longue", duration: 15 * 60, color: "text-accent-light" },
   ];
   const [mode, setMode]       = useState(0);
   const [left, setLeft]       = useState(MODES[0].duration);
@@ -174,7 +173,7 @@ function PomodoroWidget() {
 
   return (
     <div className="card p-5">
-      <p className="text-xs text-slate-500 uppercase font-semibold mb-3">⏱ Timer Pomodoro</p>
+      <p className="text-sm text-slate-500 font-semibold mb-3">Timer Pomodoro</p>
       <div className="flex gap-1 mb-4">
         {MODES.map((m, i) => (
           <button key={i} onClick={() => switchMode(i)}
@@ -188,17 +187,17 @@ function PomodoroWidget() {
       {/* Barre de progression circulaire simplifiée */}
       <div className="relative mb-4">
         <div className="h-2 bg-ink-800 rounded-full overflow-hidden">
-          <div className="h-full rounded-full transition-all bg-gradient-to-r from-accent to-accent-cyan"
+          <div className="h-full rounded-full transition-colors bg-accent"
             style={{ width: `${pct}%` }} />
         </div>
       </div>
       <div className="text-center mb-4">
-        <span className={`text-4xl font-mono font-bold ${MODES[mode].color}`}>{mm}:{ss}</span>
+        <span className={`text-4xl tabular-nums font-bold ${MODES[mode].color}`}>{mm}:{ss}</span>
       </div>
       <div className="flex gap-3">
         <button onClick={() => setRunning(!running)}
           className="flex-1 py-2 rounded-xl font-semibold text-sm transition-colors bg-accent/20 border border-accent/40 text-white hover:bg-accent/30">
-          {running ? "⏸ Pause" : left === MODES[mode].duration ? "▶ Démarrer" : "▶ Reprendre"}
+          {running ? "Pause" : left === MODES[mode].duration ? "Démarrer" : "Reprendre"}
         </button>
         <button onClick={() => { setLeft(MODES[mode].duration); setRunning(false); }}
           className="px-4 py-2 rounded-xl text-sm text-slate-400 hover:text-white border border-ink-700 hover:border-ink-600 transition-colors">
@@ -207,7 +206,7 @@ function PomodoroWidget() {
       </div>
       {rounds > 0 && (
         <p className="text-center text-xs text-slate-500 mt-3">
-          🍅 {rounds} session{rounds > 1 ? "s" : ""} complétée{rounds > 1 ? "s" : ""} — {rounds * 25} min d'étude
+          {rounds} session{rounds > 1 ? "s" : ""} complétée{rounds > 1 ? "s" : ""}, {rounds * 25} min d'étude
         </p>
       )}
     </div>
@@ -222,9 +221,9 @@ function QuoteWidget() {
   const q = QUOTES[dayIdx % QUOTES.length];
   return (
     <div className="card p-5 border-accent/20 bg-accent/5">
-      <p className="text-xs text-slate-500 uppercase font-semibold mb-3">💬 Citation du jour</p>
+      <p className="text-sm text-slate-500 font-semibold mb-3">Citation du jour</p>
       <blockquote className="text-white text-sm leading-relaxed italic mb-2">"{q.text}"</blockquote>
-      <p className="text-xs text-slate-500">— {q.author}</p>
+      <p className="text-xs text-slate-500">{q.author}</p>
     </div>
   );
 }
@@ -267,7 +266,7 @@ function PersonalCalendar({ profile, onUpdate }) {
 
   return (
     <div className="card p-6">
-      <h2 className="font-bold text-white mb-1">📆 Mon calendrier personnel</h2>
+      <h2 className="font-bold text-white mb-1">Mon calendrier personnel</h2>
       <p className="text-xs text-slate-500 mb-4">
         Entre ta date de démarrage et le site calcule automatiquement quand tu termines chaque module.
       </p>
@@ -282,8 +281,8 @@ function PersonalCalendar({ profile, onUpdate }) {
           <label className="text-xs text-slate-500 mb-1 block">Parcours</label>
           <select value={track} onChange={e => setTrack(e.target.value)}
             className="bg-ink-950 border border-ink-700 rounded-xl px-3 py-2 text-sm text-white focus:outline-none focus:border-accent">
-            <option value="ml">🤖 ML & Data Science</option>
-            <option value="web">🌐 Web Full Stack</option>
+            <option value="ml">ML & Data Science</option>
+            <option value="web">Web Full Stack</option>
           </select>
         </div>
         <div className="self-end">
@@ -291,7 +290,7 @@ function PersonalCalendar({ profile, onUpdate }) {
             className={`px-4 py-2 rounded-xl text-sm font-semibold transition-colors ${
               saved ? "bg-emerald-500 text-white" : "btn-primary"
             }`}>
-            {saved ? "✓ Sauvegardé" : "Sauvegarder"}
+            {saved ? "Sauvegardé" : "Sauvegarder"}
           </button>
         </div>
       </div>
@@ -300,7 +299,6 @@ function PersonalCalendar({ profile, onUpdate }) {
       <div className="space-y-2 max-h-96 overflow-y-auto pr-1">
         {schedule.map((m, i) => (
           <div key={m.id} className="flex items-center gap-3 p-3 rounded-xl bg-ink-800 border border-ink-700">
-            <span className="text-xl shrink-0">{m.icon}</span>
             <div className="flex-1 min-w-0">
               <p className="text-sm font-medium text-white truncate">{m.title}</p>
               <p className="text-xs text-slate-500">{m.weeks} semaine{m.weeks > 1 ? "s" : ""}</p>
@@ -309,7 +307,7 @@ function PersonalCalendar({ profile, onUpdate }) {
               {m.from && m.to ? (
                 <>
                   <p className="text-slate-300">{fmtDate(m.from)}</p>
-                  <p className="text-slate-500">→ {fmtDate(m.to)}</p>
+                  <p className="text-slate-500">au {fmtDate(m.to)}</p>
                 </>
               ) : (
                 <p className="text-slate-600 italic">Date à définir</p>
@@ -336,9 +334,8 @@ function PersonalCalendar({ profile, onUpdate }) {
 // ─────────────────────────────────────────────────────────────────────────────
 export default function EspacePage() {
   const ctx = useUserProgress();
-  const { user, displayName, colorId, avatarId, updateProfile, ready } = ctx || {};
-  const profile = { name: displayName, colorId, avatarId };
-  const color = AVATAR_COLORS.find(c => c.id === colorId) || AVATAR_COLORS[0];
+  const { user, displayName, colorId, updateProfile, ready } = ctx || {};
+    const color = AVATAR_COLORS.find(c => c.id === colorId) || AVATAR_COLORS[0];
 
   const xp      = ctx?.xp || 0;
   const lessons = ctx?.completedLessons?.length || 0;
@@ -349,7 +346,7 @@ export default function EspacePage() {
   if (!user) return (
     <div className="max-w-2xl mx-auto px-6 py-20 text-center">
       <p className="text-slate-400 mb-4">Connecte-toi pour accéder à ton espace personnel.</p>
-      <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+      <Link href="/connexion" className="btn-primary">Se connecter</Link>
     </div>
   );
 
@@ -357,14 +354,14 @@ export default function EspacePage() {
     <div className="max-w-5xl mx-auto px-4 sm:px-6 py-10">
       {/* Header profil */}
       <div className="flex items-center gap-4 mb-8">
-        <div className={`w-14 h-14 rounded-2xl ${color.bg} flex items-center justify-center text-3xl`}>
-          {getAvatarEmoji(profile)}
+        <div className={`w-14 h-14 rounded-2xl ${color.bg} flex items-center justify-center text-xl font-semibold`}>
+          {initiales(displayName || user.email)}
         </div>
         <div>
-          <h1 className="text-2xl font-bold text-white">Mon Espace — {displayName || user.email}</h1>
-          <p className="text-slate-400 text-sm">{level} · ⚡ {xp} XP · 📚 {lessons} leçons</p>
+          <h1 className="text-2xl font-bold text-white">Mon Espace : {displayName || user.email}</h1>
+          <p className="text-slate-400 text-sm">{level}, {xp} XP, {lessons} leçons</p>
         </div>
-        <Link href="/profils" className="ml-auto text-xs text-slate-400 hover:text-white">Mon compte →</Link>
+        <Link href="/profils" className="ml-auto text-xs text-slate-400 hover:text-white">Mon compte</Link>
       </div>
 
       {/* Grille widgets */}
@@ -383,17 +380,17 @@ export default function EspacePage() {
         <PomodoroWidget />
         {/* Widget stats rapides */}
         <div className="card p-5">
-          <p className="text-xs text-slate-500 uppercase font-semibold mb-4">📊 Mes stats</p>
+          <p className="text-sm text-slate-500 font-semibold mb-4">Mes stats</p>
           <div className="space-y-3">
             {[
-              { label: "XP total", val: `${xp} XP`, icon: "⚡" },
-              { label: "Leçons complétées", val: lessons, icon: "📚" },
-              { label: "Quiz réussis", val: Object.keys(ctx.quizScores || {}).length, icon: "✅" },
-              { label: "Niveau actuel", val: level, icon: "🏆" },
+              { label: "XP total", val: `${xp} XP`, },
+              { label: "Leçons complétées", val: lessons, },
+              { label: "Quiz réussis", val: Object.keys(ctx.quizScores || {}).length, },
+              { label: "Niveau actuel", val: level, },
             ].map(s => (
               <div key={s.label} className="flex items-center justify-between">
                 <span className="text-slate-400 text-sm flex items-center gap-2">
-                  {s.icon} {s.label}
+                  {s.label}
                 </span>
                 <span className="font-bold text-white">{s.val}</span>
               </div>
@@ -401,7 +398,7 @@ export default function EspacePage() {
           </div>
           <div className="mt-4 flex gap-2">
             <Link href="/dashboard" className="flex-1 text-center py-2 rounded-xl text-xs text-slate-400 border border-ink-700 hover:border-accent/40 hover:text-white transition-colors">
-              Dashboard complet →
+              Dashboard complet
             </Link>
           </div>
         </div>
@@ -413,16 +410,15 @@ export default function EspacePage() {
       {/* Liens rapides */}
       <div className="mt-6 grid grid-cols-2 sm:grid-cols-4 gap-3">
         {[
-          { href: "/parcours",   icon: "🤖", label: "Cours ML"       },
-          { href: "/webdev",     icon: "🌐", label: "Cours Web"      },
-          { href: "/projets",    icon: "🛠",  label: "Projets"        },
-          { href: "/certificat", icon: "🏆", label: "Certificats"    },
-          { href: "/recherche",  icon: "🔍", label: "Recherche"      },
-          { href: "/calendrier", icon: "📅", label: "Plan général"   },
+          { href: "/parcours",   label: "Cours ML"       },
+          { href: "/webdev",     label: "Cours Web"      },
+          { href: "/projets",    label: "Projets"        },
+          { href: "/certificat", label: "Certificats"    },
+          { href: "/recherche",  label: "Recherche"      },
+          { href: "/calendrier", label: "Plan général"   },
         ].map(l => (
           <Link key={l.href} href={l.href}
             className="card p-4 text-center hover:border-accent/50 transition-colors group">
-            <div className="text-2xl mb-1">{l.icon}</div>
             <p className="text-xs text-slate-400 group-hover:text-white">{l.label}</p>
           </Link>
         ))}

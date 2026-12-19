@@ -16,11 +16,11 @@ Une journée utile de cette période a trois parties, et aucune n'est de la lect
 
 **Un lot de questions en conditions.** Chronométré, sans interruption, sans consulter quoi que ce soit. La longueur importe moins que les conditions : soixante questions en quatre-vingts minutes valent mieux que cent quatre-vingts prises en trois fois.
 
-**L'analyse, question par question, écrite.** Pour chaque erreur : pourquoi la bonne réponse est meilleure, **et pourquoi la mienne est moins bonne**. La deuxième moitié est celle qu'on saute, et c'est celle qui apprend quelque chose — une erreur ne se corrige que quand on a nommé le raisonnement qui l'a produite.
+**L'analyse, question par question, écrite.** Pour chaque erreur : pourquoi la bonne réponse est meilleure, **et pourquoi la mienne est moins bonne**. La deuxième moitié est celle qu'on saute, et c'est celle qui apprend quelque chose : une erreur ne se corrige que quand on a nommé le raisonnement qui l'a produite.
 
 **La relecture du journal d'erreurs.** Dix minutes, sur les familles d'erreurs accumulées depuis le début. C'est le document le plus rentable de toute la préparation, et son usage se concentre précisément ici.
 
-Et ce qui ne mérite plus de temps à ce stade : relire les cours sur ce qu'on sait déjà, découvrir une nouvelle ressource, refaire un lot déjà fait — dont le score est flatteur et faux, parce qu'on reconnaît les questions.
+Et ce qui ne mérite plus de temps à ce stade : relire les cours sur ce qu'on sait déjà, découvrir une nouvelle ressource, refaire un lot déjà fait, dont le score est flatteur et faux, parce qu'on reconnaît les questions.
 
 ## La logistique, réglée à J-3
 
@@ -69,15 +69,15 @@ Trois incidents possibles, et la bonne réaction :
 
 **Une interruption du surveillant.** En surveillance à distance, une demande de vérification peut survenir. On s'y conforme sans discuter ; refuser ou tarder fait annuler la session.
 
-**La sensation d'échec.** Elle arrive presque à tous, typiquement au deuxième bloc. Deux faits à se rappeler : **dix questions ne sont pas notées** — certaines des plus étranges en font partie —, et la difficulté perçue est un très mauvais prédicteur du score. Cette sensation n'est pas une information. On continue.
+**La sensation d'échec.** Elle arrive presque à tous, typiquement au deuxième bloc. Deux faits à se rappeler : **dix questions ne sont pas notées** (certaines des plus étranges en font partie), et la difficulté perçue est un très mauvais prédicteur du score. Cette sensation n'est pas une information. On continue.
 
 ## Après
 
 **Un résultat préliminaire s'affiche à l'écran** à la fin de la session. Le résultat officiel et le rapport par domaine arrivent ensuite dans l'espace personnel.
 
-**Le rapport par domaine est à lire même en cas de réussite.** Il indique le niveau atteint sur chaque domaine, et cette information sert pour la suite — le maintien de la certification demande de se former, et autant le faire là où le niveau est le plus bas.
+**Le rapport par domaine est à lire même en cas de réussite.** Il indique le niveau atteint sur chaque domaine, et cette information sert pour la suite : le maintien de la certification demande de se former, et autant le faire là où le niveau est le plus bas.
 
-**En cas d'échec, le rapport est le plan de révision.** Il nomme le ou les domaines sous le niveau attendu, ce qui évite de tout reprendre. Trois tentatives sont possibles dans l'année d'éligibilité, avec des frais réduits pour les deux suivantes — les règles précises ont été vues au module Fondamentaux.
+**En cas d'échec, le rapport est le plan de révision.** Il nomme le ou les domaines sous le niveau attendu, ce qui évite de tout reprendre. Trois tentatives sont possibles dans l'année d'éligibilité, avec des frais réduits pour les deux suivantes : les règles précises ont été vues au module Fondamentaux.
 
 Et la première chose à faire après la réussite, qui s'oublie dans le soulagement : **noter la date d'obtention et le cycle de maintien**. Soixante unités de développement professionnel sur trois ans, à déclarer, sans quoi la certification se suspend.
 
@@ -89,4 +89,4 @@ Et la première chose à faire après la réussite, qui s'oublie dans le soulage
 4. Écris ce que tu feras la veille, heure par heure, et ce que tu ne feras pas. La deuxième liste est la plus importante.
 5. Décide maintenant à quels moments tu prendras tes pauses. Deux décisions de moins à prendre dans la salle.
 
-**Ressource** : PMI, les conditions de l'examen — https://www.pmi.org/certifications/project-management-pmp
+**Ressource** : PMI, les conditions de l'examen : https://www.pmi.org/certifications/project-management-pmp

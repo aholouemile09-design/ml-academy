@@ -90,7 +90,7 @@ export async function POST(req) {
         "User-Agent": "ML-Academy",
       },
       body: JSON.stringify({
-        message: "Ajout README — CodeGraft Academy",
+        message: "Ajout README (CodeGraft Academy)",
         content: readmeB64,
       }),
     });
@@ -108,7 +108,7 @@ export async function POST(req) {
             "User-Agent": "ML-Academy",
           },
           body: JSON.stringify({
-            message: `Ajout ${f.path} — CodeGraft Academy`,
+            message: `Ajout ${f.path} (CodeGraft Academy)`,
             content: contentB64,
           }),
         });

@@ -1,6 +1,6 @@
 Quand un modèle générique ne suffit pas, trois leviers existent : lui donner les bons documents au moment de la question (RAG), changer son comportement par l'exemple (prompt), ou modifier ses poids (*fine-tuning*). Les exercices de cette leçon te feront construire un RAG complet puis arbitrer entre les trois sur quatre cas réels.
 
-Ici, on fait les calculs que ces décisions supposent — et on examine une mesure que j'ai ratée, parce que la façon de rater celle-là est la plus fréquente en RAG.
+Ici, on fait les calculs que ces décisions supposent, et on examine une mesure que j'ai ratée, parce que la façon de rater celle-là est la plus fréquente en RAG.
 
 ## LoRA : pourquoi un affinage ne coûte presque rien
 
@@ -89,7 +89,7 @@ Le choix entre « tout mettre dans le prompt » et « construire un index » n'e
 | 1 000 000 | 768 | **2 929,7 Mo** |
 | 1 000 000 | 1 536 | **5 859,4 Mo** |
 
-Jusqu'à quelques dizaines de milliers de chunks, l'index tient en mémoire vive et une recherche exhaustive en NumPy suffit — **pas besoin de base vectorielle**. Au-delà du million, il faut un index approché et le choix des dimensions devient un arbitrage de coût réel (768 contre 1 536, c'est un facteur deux sur la facture de stockage).
+Jusqu'à quelques dizaines de milliers de chunks, l'index tient en mémoire vive et une recherche exhaustive en NumPy suffit, **pas besoin de base vectorielle**. Au-delà du million, il faut un index approché et le choix des dimensions devient un arbitrage de coût réel (768 contre 1 536, c'est un facteur deux sur la facture de stockage).
 
 De l'autre côté, combien de chunks tiennent dans la fenêtre, en comptant le français à 2,26 tokens par mot et en gardant 30 % pour l'instruction et la réponse :
 
@@ -124,7 +124,7 @@ Regarder l'amplitude des deux colonnes explique tout : le bi-encodeur étale ses
 
 **Le patron standard en découle directement** : le bi-encodeur récupère large (30 à 100 candidats), le cross-encodeur reclasse les meilleurs (5 à 20), et on n'envoie au modèle que le haut du classement reclassé. On paie le cross-encodeur sur quelques dizaines de paires au lieu du corpus entier.
 
-Et la raison du partage des rôles est une asymétrie de coût mesurable : encoder 50 passages a pris **871 ms** — mais une seule fois, et les vecteurs sont réutilisables à l'infini ; à la requête il ne reste qu'un produit scalaire. Un cross-encodeur refait ce travail à chaque requête.
+Et la raison du partage des rôles est une asymétrie de coût mesurable : encoder 50 passages a pris **871 ms**, mais une seule fois, et les vecteurs sont réutilisables à l'infini ; à la requête il ne reste qu'un produit scalaire. Un cross-encodeur refait ce travail à chaque requête.
 
 ## L'autopsie d'une mesure ratée
 
@@ -153,7 +153,7 @@ cosinus des MAUVAIS faits: min 0,6873   moyenne 0,8026   max 0,8919
 ecart moyen : +0,0676
 ```
 
-Le classement fonctionne un peu (6 sur 8), mais **les deux distributions se recouvrent** : le pire bon fait est à 0,7611 et le meilleur mauvais à 0,8919. Aucun seuil ne les sépare. C'est l'anisotropie de la leçon 1, appliquée à un cas concret — et l'encodeur utilisé est un CamemBERT brut, pas un modèle de phrases.
+Le classement fonctionne un peu (6 sur 8), mais **les deux distributions se recouvrent** : le pire bon fait est à 0,7611 et le meilleur mauvais à 0,8919. Aucun seuil ne les sépare. C'est l'anisotropie de la leçon 1, appliquée à un cas concret, et l'encodeur utilisé est un CamemBERT brut, pas un modèle de phrases.
 
 **Ce qu'il aurait fallu pour que la mesure tienne** :
 

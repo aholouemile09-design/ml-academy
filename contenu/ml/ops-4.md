@@ -1,6 +1,6 @@
 Un modèle déployé peut discriminer, amplifier des préjugés et causer des préjudices réels. L'éthique en apprentissage automatique n'est pas un supplément : c'est une exigence technique et légale, en Europe par le RGPD et l'AI Act.
 
-Cette leçon traite trois choses : par où le biais entre dans un système, pourquoi les définitions mathématiques de l'équité s'excluent mutuellement — démontré ici par la mesure — et comment on explique une prédiction individuelle.
+Cette leçon traite trois choses : par où le biais entre dans un système, pourquoi les définitions mathématiques de l'équité s'excluent mutuellement (démontré ici par la mesure) et comment on explique une prédiction individuelle.
 
 ## Par où le biais entre
 
@@ -14,13 +14,13 @@ Le biais n'est pas une propriété de l'algorithme, c'est une propriété de la 
 | boucle de rétroaction | modèle policier → plus de contrôles → plus de données sur les mêmes quartiers |
 | définition de la cible | « bon employé » défini par les évaluations de managers |
 
-La dernière ligne est la plus difficile à voir et la plus lourde de conséquences. Les quatre premières portent sur les données ; celle-ci porte sur la question posée. Un modèle qui prédit parfaitement une cible mal définie est un modèle parfaitement biaisé, et aucune métrique calculée sur cette cible ne le signalera jamais — parce que la métrique et la cible sont la même chose.
+La dernière ligne est la plus difficile à voir et la plus lourde de conséquences. Les quatre premières portent sur les données ; celle-ci porte sur la question posée. Un modèle qui prédit parfaitement une cible mal définie est un modèle parfaitement biaisé, et aucune métrique calculée sur cette cible ne le signalera jamais, parce que la métrique et la cible sont la même chose.
 
 La boucle de rétroaction a une particularité : elle rend le biais **auto-confirmant**. Les prédictions du modèle déterminent où l'on collecte les données suivantes, donc le modèle fabrique les données qui lui donneront raison. Contrairement aux autres sources, celle-ci empire avec le temps en l'absence de toute intervention.
 
 ## L'affaire COMPAS
 
-COMPAS est un outil d'évaluation du risque de récidive utilisé par des tribunaux américains. En 2016, ProPublica publie une analyse de ses scores sur plus de 7 000 dossiers du comté de Broward, en Floride, et mesure un taux de faux positifs — des accusés classés « à risque » qui ne récidiveront pas — environ deux fois plus élevé pour les accusés noirs que pour les blancs.
+COMPAS est un outil d'évaluation du risque de récidive utilisé par des tribunaux américains. En 2016, ProPublica publie une analyse de ses scores sur plus de 7 000 dossiers du comté de Broward, en Floride, et mesure un taux de faux positifs (des accusés classés « à risque » qui ne récidiveront pas) environ deux fois plus élevé pour les accusés noirs que pour les blancs.
 
 Northpointe, l'éditeur, répond que son outil est **calibré** : pour un score donné, la probabilité réelle de récidive est la même dans les deux groupes. Les deux camps avaient raison sur leurs chiffres respectifs.
 
@@ -57,7 +57,7 @@ Ces définitions ne sont pas quatre façons de dire la même chose. Ce sont quat
 
 ## L'impossibilité, mesurée
 
-Deux groupes, 60 000 lignes, avec des taux de base **réellement** différents — c'est l'hypothèse du théorème, et elle correspond à une situation où la différence n'est pas un artefact de mesure :
+Deux groupes, 60 000 lignes, avec des taux de base **réellement** différents : c'est l'hypothèse du théorème, et elle correspond à une situation où la différence n'est pas un artefact de mesure :
 
 | groupe | lignes | taux réel de positifs |
 |---|---|---|
@@ -85,7 +85,7 @@ Maintenant, **trois règles de décision appliquées à ces mêmes scores**.
 
 Exactitude globale 0,8417. Un seul seuil, appliqué à un score calibré, et les trois écarts sont ouverts.
 
-**B. Deux seuils calés sur la parité démographique** — même taux d'acceptation dans les deux groupes, fixé à 0,5546. Les seuils nécessaires sont **0,6681 pour le groupe 0 et 0,1646 pour le groupe 1** : la barre est quatre fois plus basse d'un côté.
+**B. Deux seuils calés sur la parité démographique**, même taux d'acceptation dans les deux groupes, fixé à 0,5546. Les seuils nécessaires sont **0,6681 pour le groupe 0 et 0,1646 pour le groupe 1** : la barre est quatre fois plus basse d'un côté.
 
 | critère | groupe 0 | groupe 1 | écart |
 |---|---|---|---|
@@ -95,7 +95,7 @@ Exactitude globale 0,8417. Un seul seuil, appliqué à un score calibré, et les
 
 L'écart d'acceptation est annulé. L'écart de faux positifs a **augmenté**, de 0,1276 à 0,1997 : en imposant la parité, on a fait entrer dans le groupe 1 une population dont un tiers ne satisfait pas le critère. Exactitude globale 0,8103, soit 3,1 points de moins que la règle A.
 
-**C. Deux seuils calés sur l'égalité des chances** — même taux de vrais positifs, cible 0,8875. Seuils 0,5001 et 0,2726.
+**C. Deux seuils calés sur l'égalité des chances**, même taux de vrais positifs, cible 0,8875. Seuils 0,5001 et 0,2726.
 
 | critère | groupe 0 | groupe 1 | écart |
 |---|---|---|---|
@@ -103,7 +103,7 @@ L'écart d'acceptation est annulé. L'écart de faux positifs a **augmenté**, d
 | taux de vrais positifs | 0,8875 | 0,8875 | **0,0001** |
 | taux de faux positifs | 0,2357 | 0,2332 | 0,0026 |
 
-Celle-ci atteint les deux moitiés de l'égalité des cotes à la fois — écarts de 0,0001 et 0,0026 — et laisse 17 points d'écart sur les taux d'acceptation. Exactitude globale 0,8324.
+Celle-ci atteint les deux moitiés de l'égalité des cotes à la fois (écarts de 0,0001 et 0,0026) et laisse 17 points d'écart sur les taux d'acceptation. Exactitude globale 0,8324.
 
 Récapitulatif des trois règles sur les mêmes scores :
 
@@ -115,13 +115,13 @@ Récapitulatif des trois règles sur les mêmes scores :
 
 Aucune colonne n'est à zéro sur deux lignes à la fois. Ce n'est pas un défaut de réglage : c'est le théorème.
 
-Une précision qui compte, parce qu'elle est facile à lire de travers. La calibration mesurée plus haut ne change pas d'une règle à l'autre : c'est une propriété du **score**, pas de la décision. Ce que B et C sacrifient, c'est quelque chose de plus concret — la décision cesse d'être une fonction du score seul. Avec la règle B, un dossier scoré 0,30 est accepté s'il appartient au groupe 1 et refusé s'il appartient au groupe 0. Deux personnes avec le même score, et la même probabilité réelle de succès, reçoivent une réponse différente à cause de leur groupe. C'est un choix défendable dans certains contextes et interdit dans d'autres, mais ce n'est jamais un choix neutre, et il ne peut pas être pris dans le code sans être pris par quelqu'un.
+Une précision qui compte, parce qu'elle est facile à lire de travers. La calibration mesurée plus haut ne change pas d'une règle à l'autre : c'est une propriété du **score**, pas de la décision. Ce que B et C sacrifient, c'est quelque chose de plus concret : la décision cesse d'être une fonction du score seul. Avec la règle B, un dossier scoré 0,30 est accepté s'il appartient au groupe 1 et refusé s'il appartient au groupe 0. Deux personnes avec le même score, et la même probabilité réelle de succès, reçoivent une réponse différente à cause de leur groupe. C'est un choix défendable dans certains contextes et interdit dans d'autres, mais ce n'est jamais un choix neutre, et il ne peut pas être pris dans le code sans être pris par quelqu'un.
 
 ## Expliquer une prédiction
 
 Mesurer un écart dit qu'il existe ; expliquer une prédiction dit par quoi elle est arrivée. Deux approches dominent, et la différence entre elles n'est pas cosmétique.
 
-**SHAP** attribue à chaque variable une contribution issue des valeurs de Shapley, de la théorie des jeux coopératifs : la contribution d'une variable est sa contribution marginale moyennée sur tous les ordres d'arrivée possibles des variables. Cette construction a une propriété forte — les contributions s'additionnent exactement pour reconstituer l'écart entre la prédiction et la moyenne — et un coût : le nombre de sous-ensembles à évaluer croît exponentiellement, d'où des implémentations exactes réservées aux modèles à base d'arbres.
+**SHAP** attribue à chaque variable une contribution issue des valeurs de Shapley, de la théorie des jeux coopératifs : la contribution d'une variable est sa contribution marginale moyennée sur tous les ordres d'arrivée possibles des variables. Cette construction a une propriété forte (les contributions s'additionnent exactement pour reconstituer l'écart entre la prédiction et la moyenne) et un coût : le nombre de sous-ensembles à évaluer croît exponentiellement, d'où des implémentations exactes réservées aux modèles à base d'arbres.
 
 ```python
 import shap
@@ -168,7 +168,7 @@ Ni `shap`, ni `lime`, ni `fairlearn` ne font partie des dépendances de ce cours
 - Prévoir une revue humaine pour les cas proches du seuil.
 - Surveiller les métriques d'équité en production : elles dérivent comme les autres.
 
-La troisième ligne est celle qu'on oublie, et c'est la seule qui ne peut pas être rattrapée après coup. Un arbitrage non documenté a quand même été fait — par le seuil qui se trouvait dans le code.
+La troisième ligne est celle qu'on oublie, et c'est la seule qui ne peut pas être rattrapée après coup. Un arbitrage non documenté a quand même été fait, par le seuil qui se trouvait dans le code.
 
 ## Au clavier
 

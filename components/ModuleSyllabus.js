@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { getSyllabus } from "@/lib/syllabus";
+import Icone from "@/components/Icone";
 
 /**
  * Affiche le cadre pédagogique d'un module : objectifs d'apprentissage,
@@ -16,15 +17,15 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
   if (!syllabus) return null;
 
   const { outcomes, prerequisites, books, problemSet } = syllabus;
-  const ring = accent === "blue" ? "border-blue-500/30 bg-blue-500/5" : "border-accent/25 bg-accent/5";
+  const ring = accent === "blue" ? "border-accent/30 bg-accent/5" : "border-accent/25 bg-accent/5";
   const totalPoints = problemSet?.rubric?.reduce((s, r) => s + r.points, 0) ?? 0;
 
   return (
     <div className="space-y-4 mb-8">
       {/* ── Objectifs d'apprentissage ──────────────────────────────────── */}
       <div className={`card p-6 ${ring}`}>
-        <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-1">
-          🎯 Objectifs d'apprentissage
+        <h2 className="text-sm font-bold text-white mb-1">
+          Objectifs d'apprentissage
         </h2>
         <p className="text-xs text-slate-500 mb-4">
           À l'issue de ce module, tu seras capable de :
@@ -32,8 +33,8 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
         <ul className="space-y-2">
           {outcomes.map((o, i) => (
             <li key={i} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
-              <span className="text-accent-light font-mono text-xs mt-0.5 shrink-0">
-                {String(i + 1).padStart(2, "0")}
+              <span className="text-accent-light tabular-nums text-xs mt-0.5 shrink-0">
+                {i + 1}
               </span>
               <span>{o}</span>
             </li>
@@ -42,8 +43,8 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
 
         {prerequisites?.length > 0 && (
           <div className="mt-5 pt-4 border-t border-ink-700">
-            <p className="text-xs text-slate-500 uppercase font-semibold mb-1.5">Prérequis</p>
-            <p className="text-sm text-slate-400">{prerequisites.join(" · ")}</p>
+            <p className="text-sm text-slate-500 font-semibold mb-1.5">Prérequis</p>
+            <p className="text-sm text-slate-400">{prerequisites.join(", ")}</p>
           </div>
         )}
       </div>
@@ -51,11 +52,11 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
       {/* ── Lectures de référence ──────────────────────────────────────── */}
       {books?.length > 0 && (
         <div className="card p-6">
-          <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-1">
-            📖 Lectures de référence
+          <h2 className="text-sm font-bold text-white mb-1">
+            Lectures de référence
           </h2>
           <p className="text-xs text-slate-500 mb-4">
-            Sélection d'expert — les ressources gratuites sont signalées.
+            Sélection d'expert : les ressources gratuites sont signalées.
           </p>
           <div className="space-y-3">
             {books.map((b, i) => (
@@ -97,18 +98,18 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
           >
             <div className="flex items-start justify-between gap-4">
               <div className="min-w-0">
-                <h2 className="text-sm font-bold text-white uppercase tracking-wider mb-1">
-                  🧪 Évaluation pratique
+                <h2 className="text-sm font-bold text-white mb-1">
+                  Évaluation pratique
                 </h2>
                 <p className="text-base font-semibold text-emerald-400 leading-snug">
                   {problemSet.title}
                 </p>
                 <p className="text-xs text-slate-500 mt-1">
-                  Domaine : {problemSet.domain} · Noté sur {totalPoints} points
+                  Domaine : {problemSet.domain}. Noté sur {totalPoints} points
                 </p>
               </div>
               <span className="text-emerald-500 text-sm shrink-0 mt-1">
-                {openPset ? "▲" : "▼"}
+                <Icone nom={openPset ? "haut" : "bas"} />
               </span>
             </div>
             {!openPset && (
@@ -121,13 +122,13 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
               <p className="text-sm text-slate-300 leading-relaxed">{problemSet.brief}</p>
 
               <div>
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-2">
+                <p className="text-sm text-slate-500 font-semibold mb-2">
                   Travail demandé
                 </p>
                 <ol className="space-y-2">
                   {problemSet.tasks.map((t, i) => (
                     <li key={i} className="flex gap-3 text-sm text-slate-300 leading-relaxed">
-                      <span className="text-emerald-500 font-mono text-xs mt-0.5 shrink-0">
+                      <span className="text-emerald-500 tabular-nums text-xs mt-0.5 shrink-0">
                         {i + 1}.
                       </span>
                       <span>{t}</span>
@@ -137,7 +138,7 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
               </div>
 
               <div>
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-2">
+                <p className="text-sm text-slate-500 font-semibold mb-2">
                   Grille de notation
                 </p>
                 <div className="rounded-xl border border-ink-700 overflow-hidden">
@@ -149,14 +150,14 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
                       }`}
                     >
                       <span className="text-slate-300">{r.criterion}</span>
-                      <span className="text-slate-500 font-mono text-xs shrink-0">
+                      <span className="text-slate-500 tabular-nums text-xs shrink-0">
                         {r.points} pts
                       </span>
                     </div>
                   ))}
                   <div className="flex items-center justify-between gap-4 px-4 py-2.5 text-sm border-t border-ink-700 bg-ink-800/50">
                     <span className="font-semibold text-white">Total</span>
-                    <span className="font-mono text-xs font-semibold text-emerald-400">
+                    <span className="tabular-nums text-xs font-semibold text-emerald-400">
                       {totalPoints} pts
                     </span>
                   </div>
@@ -164,8 +165,8 @@ export default function ModuleSyllabus({ moduleId, accent = "accent", showProble
               </div>
 
               <p className="text-xs text-slate-500 leading-relaxed border-t border-ink-700 pt-4">
-                💡 Le tuteur AI peut t'expliquer un concept ou t'aider à débloquer une erreur,
-                mais il ne fera pas ce travail à ta place — c'est en le faisant que tu apprends.
+                Le tuteur AI peut t'expliquer un concept ou t'aider à débloquer une erreur,
+                mais il ne fera pas ce travail à ta place : c'est en le faisant que tu apprends.
               </p>
             </div>
           )}

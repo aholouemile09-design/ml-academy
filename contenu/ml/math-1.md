@@ -2,7 +2,7 @@ Un modèle de machine learning ne sait pas ce qu'est une image, un mot ou un cli
 
 ## Pourquoi tout devient un vecteur
 
-Une image en niveaux de gris de 28 × 28 pixels, c'est 784 nombres. Un mot passé dans un modèle de langage devient une liste de 768 nombres. Un client, c'est son âge, son ancienneté, son panier moyen — trois nombres.
+Une image en niveaux de gris de 28 × 28 pixels, c'est 784 nombres. Un mot passé dans un modèle de langage devient une liste de 768 nombres. Un client, c'est son âge, son ancienneté, son panier moyen : trois nombres.
 
 L'intérêt n'est pas le rangement. C'est que, une fois tout exprimé en nombres, **« se ressembler » devient « être proche »**. La similarité, une notion floue et humaine, devient une distance, qu'on calcule. C'est le pari central du ML, et il explique pourquoi l'algèbre linéaire est le langage du domaine plutôt qu'un prérequis administratif.
 
@@ -35,7 +35,7 @@ Multiplier par un scalaire ne change **jamais** la direction (sauf si le scalair
 
 C'est Pythagore, en autant de dimensions qu'on veut. Pour `[3, 4]`, la norme vaut `√(9 + 16) = 5`.
 
-Celle-ci s'appelle la norme **L2**, ou euclidienne. Il existe aussi la norme **L1**, la somme des valeurs absolues — pour `[3, 4]`, elle vaut 7. Les deux reviendront en régularisation : L2 écrase doucement tous les poids, L1 en met beaucoup exactement à zéro, ce qui sélectionne les features. Retiens simplement que ce sont deux façons de mesurer « à quel point ce vecteur est gros ».
+Celle-ci s'appelle la norme **L2**, ou euclidienne. Il existe aussi la norme **L1**, la somme des valeurs absolues, pour `[3, 4]`, elle vaut 7. Les deux reviendront en régularisation : L2 écrase doucement tous les poids, L1 en met beaucoup exactement à zéro, ce qui sélectionne les features. Retiens simplement que ce sont deux façons de mesurer « à quel point ce vecteur est gros ».
 
 **Normaliser** un vecteur, c'est le diviser par sa norme pour obtenir une longueur de 1. On garde la direction, on jette l'échelle :
 
@@ -83,11 +83,11 @@ Le résultat vit entre −1 et 1 : 1 pour la même direction, 0 pour l'orthogona
 
 ## Les matrices
 
-Une matrice est une grille de nombres — et, comme le vecteur, elle a deux lectures.
+Une matrice est une grille de nombres, et, comme le vecteur, elle a deux lectures.
 
 **Un tableau de données.** C'est la lecture quotidienne : un jeu de données de 1 000 clients décrits par 5 features est une matrice (1 000 × 5). **Convention à ne jamais perdre : les lignes sont les exemples, les colonnes sont les features.** Toutes les bibliothèques ML la supposent.
 
-**Une transformation.** Une matrice prend un vecteur et en rend un autre — elle fait tourner, étire, projette, écrase l'espace. C'est cette lecture-là qui explique ce qu'une couche de réseau de neurones fabrique réellement.
+**Une transformation.** Une matrice prend un vecteur et en rend un autre : elle fait tourner, étire, projette, écrase l'espace. C'est cette lecture-là qui explique ce qu'une couche de réseau de neurones fabrique réellement.
 
 ### Le produit matriciel
 
@@ -120,7 +120,7 @@ Les dimensions racontent l'histoire : `W` est la machine qui transforme un espac
 
 ### La transposée
 
-`Aᵀ` échange lignes et colonnes : une (3 × 4) devient une (4 × 3). Son usage le plus courant est très prosaïque — retourner une matrice pour que les dimensions s'alignent enfin. `XᵀX`, qui apparaît partout en régression linéaire, est un exemple : `X` est (n × d), `Xᵀ` est (d × n), le produit est (d × d) quel que soit le nombre d'exemples.
+`Aᵀ` échange lignes et colonnes : une (3 × 4) devient une (4 × 3). Son usage le plus courant est très prosaïque : retourner une matrice pour que les dimensions s'alignent enfin. `XᵀX`, qui apparaît partout en régression linéaire, est un exemple : `X` est (n × d), `Xᵀ` est (d × n), le produit est (d × d) quel que soit le nombre d'exemples.
 
 ## Le broadcasting, ou pourquoi numpy accepte parfois l'impossible
 
@@ -136,13 +136,13 @@ X + b                          # marche : [[11, 22, 33], [14, 25, 36]]
 
 Additionner une (2 × 3) et un vecteur de 3 ne devrait pas marcher. numpy **étire** silencieusement le petit sur le grand : `b` est appliqué à chaque ligne. C'est le *broadcasting*, et c'est exactement ce dont on a besoin pour ajouter un biais.
 
-C'est commode et c'est dangereux, parce que le jour où ta forme est fausse, numpy ne proteste pas toujours — il étire et rend un résultat silencieusement absurde. D'où la discipline : affiche tes `.shape`.
+C'est commode et c'est dangereux, parce que le jour où ta forme est fausse, numpy ne proteste pas toujours : il étire et rend un résultat silencieusement absurde. D'où la discipline : affiche tes `.shape`.
 
 Le piège numpy le plus coûteux tient dans une virgule :
 
 ```python
-a = np.array([1, 2, 3])        # (3,)   — un vecteur 1D
-b = np.array([[1], [2], [3]])  # (3, 1) — une matrice colonne
+a = np.array([1, 2, 3])        # (3,) : un vecteur 1D
+b = np.array([[1], [2], [3]])  # (3, 1) : une matrice colonne
 a + b                          # (3, 3) !  pas ce que tu voulais
 ```
 
@@ -152,7 +152,7 @@ a + b                          # (3, 3) !  pas ce que tu voulais
 
 Le **rang** d'une matrice est le nombre de directions réellement indépendantes qu'elle contient. Une matrice (100 × 5) dont la cinquième colonne est le double de la deuxième n'a que 4 directions utiles : son rang est 4, pas 5.
 
-En ML, c'est un diagnostic. Deux features parfaitement corrélées — la taille en centimètres et la taille en pouces — n'apportent pas deux informations, mais une seule écrite deux fois. La matrice devient **singulière**, c'est-à-dire non inversible, et une régression linéaire classique ne peut plus être résolue : elle a une infinité de solutions équivalentes, donc aucune raison d'en choisir une.
+En ML, c'est un diagnostic. Deux features parfaitement corrélées (la taille en centimètres et la taille en pouces) n'apportent pas deux informations, mais une seule écrite deux fois. La matrice devient **singulière**, c'est-à-dire non inversible, et une régression linéaire classique ne peut plus être résolue : elle a une infinité de solutions équivalentes, donc aucune raison d'en choisir une.
 
 C'est la raison mathématique de deux choses que tu croiseras partout : on retire les colonnes redondantes, et on **régularise** pour que le problème redevienne soluble même quand les features sont presque colinéaires.
 
@@ -166,7 +166,7 @@ import numpy as np
 a = np.array([1, 2, 3])
 b = np.array([4, 5, 6])
 
-a @ b                 # 32  — produit scalaire, l'opérateur @
+a @ b                 # 32 : produit scalaire, l'opérateur @
 np.linalg.norm(a)     # 3.741...
 A = np.random.randn(3, 4)
 A.T.shape             # (4, 3)

@@ -20,7 +20,7 @@ avec `H` la taille d'entrée, `k` le noyau, `p` le remplissage (*padding*), `s` 
 | 224 | 7 | 3 | 2 | 112 |
 | 28 | 4 | 1 | 3 | 9 |
 
-Les deux lignes en gras donnent la règle la plus utile : **`p = (k−1)/2` conserve la taille** pour un noyau impair et un pas de 1. C'est pour ça que `padding=1` accompagne systématiquement les noyaux 3×3, et `padding=2` les 5×5. Sans remplissage, chaque convolution rogne `k−1` pixels, et vingt couches rognent quarante pixels — une image 28×28 n'y survit pas.
+Les deux lignes en gras donnent la règle la plus utile : **`p = (k−1)/2` conserve la taille** pour un noyau impair et un pas de 1. C'est pour ça que `padding=1` accompagne systématiquement les noyaux 3×3, et `padding=2` les 5×5. Sans remplissage, chaque convolution rogne `k−1` pixels, et vingt couches rognent quarante pixels : une image 28×28 n'y survit pas.
 
 PyTorch accepte aussi `padding="same"`, et il faut connaître ses deux limites, mesurées :
 
@@ -47,7 +47,7 @@ Mesuré en traçant quels pixels d'entrée influencent le pixel central de la so
 
 C'est l'argument de VGG, et c'est la raison pour laquelle **toutes les architectures modernes n'utilisent presque plus que des 3×3**. Les gros noyaux ne subsistent qu'en toute première couche, où le nombre de canaux d'entrée est petit (3) et où le coût reste donc faible.
 
-Le champ croît linéairement avec la profondeur — `2n+1` pour `n` couches 3×3 — et c'est lent :
+Le champ croît linéairement avec la profondeur (`2n+1` pour `n` couches 3×3) et c'est lent :
 
 ```
  10 couches 3x3 -> champ de  21 pixels
@@ -64,7 +64,7 @@ Le champ croît linéairement avec la profondeur — `2n+1` pour `n` couches 3×
 | deux convolutions de pas 2 | 9 pixels |
 | **deux `MaxPool2d(2)`** | **15 pixels** |
 
-**La réduction de résolution fait croître le champ multiplicativement au lieu de linéairement** : chaque pixel d'une carte réduite représente déjà deux pixels d'entrée, donc chaque convolution suivante couvre deux fois plus de terrain. C'est la vraie fonction du sous-échantillonnage dans un CNN — bien plus que l'économie de calcul.
+**La réduction de résolution fait croître le champ multiplicativement au lieu de linéairement** : chaque pixel d'une carte réduite représente déjà deux pixels d'entrée, donc chaque convolution suivante couvre deux fois plus de terrain. C'est la vraie fonction du sous-échantillonnage dans un CNN, bien plus que l'économie de calcul.
 
 Pooling ou convolution de pas 2 : les deux réduisent, le pooling donne un champ plus large à profondeur égale, la convolution de pas 2 **apprend** sa réduction au lieu de l'imposer. Les architectures récentes préfèrent le pas 2 ; le pooling reste plus simple et sans paramètre.
 
@@ -77,7 +77,7 @@ Après le tronc convolutif, il faut passer d'une carte de caractéristiques à u
 | `Flatten` + `Linear` | 60 458 | 40 970 | **67,8 %** |
 | `AdaptiveAvgPool2d(1)` + `Linear` | **20 138** | **650** | **3,2 %** |
 
-**La tête `Flatten` pèse plus que les deux tiers du modèle.** Elle relie chaque position de chaque canal à chaque classe, donc son coût est proportionnel à la surface de la carte — alors que le tronc, lui, est indépendant de la taille de l'image.
+**La tête `Flatten` pèse plus que les deux tiers du modèle.** Elle relie chaque position de chaque canal à chaque classe, donc son coût est proportionnel à la surface de la carte, alors que le tronc, lui, est indépendant de la taille de l'image.
 
 La **moyenne globale** (*global average pooling*) réduit chaque canal à sa moyenne spatiale : 64 canaux donnent 64 nombres, quelle que soit la taille de la carte. Elle divise ici le modèle par trois.
 
@@ -91,11 +91,11 @@ GAP      entree  32x32 -> sortie (2, 10)
 GAP      entree  64x64 -> sortie (2, 10)
 ```
 
-**Un réseau à tête `Flatten` est verrouillé sur une seule taille d'image** — changer la résolution d'entrée casse le modèle, et c'est un problème concret dès qu'on veut évaluer sur des images recadrées autrement. Un réseau à moyenne globale accepte n'importe quelle taille.
+**Un réseau à tête `Flatten` est verrouillé sur une seule taille d'image** : changer la résolution d'entrée casse le modèle, et c'est un problème concret dès qu'on veut évaluer sur des images recadrées autrement. Un réseau à moyenne globale accepte n'importe quelle taille.
 
 Le prix de la moyenne globale : elle jette l'information de position. Pour « y a-t-il un chat », c'est sans importance. Pour « où est le chat », il faut garder la carte.
 
-## Au-delà de trente couches, le gradient ne passe plus — et deux mécanismes le réparent
+## Au-delà de trente couches, le gradient ne passe plus : et deux mécanismes le réparent
 
 Empiler des couches a une limite, et elle n'est pas la mémoire. Mesuré sur des piles de blocs `Conv2d 3×3 → normalisation → ReLU`, norme du gradient de la **première** convolution :
 
@@ -108,9 +108,9 @@ Empiler des couches a une limite, et elle n'est pas la mémoire. Mesuré sur des
 
 Quatre lectures, et elles se contredisent utilement.
 
-**Première colonne : le problème est réel et brutal.** Sans normalisation ni raccourci, le gradient de la première couche atteint **exactement zéro** à 30 blocs — pas « très petit » : zéro machine en float32. Le réseau a 30 couches dont les premières ne recevront jamais rien.
+**Première colonne : le problème est réel et brutal.** Sans normalisation ni raccourci, le gradient de la première couche atteint **exactement zéro** à 30 blocs, pas « très petit » : zéro machine en float32. Le réseau a 30 couches dont les premières ne recevront jamais rien.
 
-**Deuxième colonne : les connexions résiduelles réparent l'évanouissement, et créent l'inverse.** `sortie = x + f(x)` donne au gradient un chemin additif qui traverse la pile sans être multiplié. Il survit — et il **explose** : 3,1·10⁴ à 50 blocs, parce que chaque bloc ajoute sa contribution à l'amplitude du signal.
+**Deuxième colonne : les connexions résiduelles réparent l'évanouissement, et créent l'inverse.** `sortie = x + f(x)` donne au gradient un chemin additif qui traverse la pile sans être multiplié. Il survit, et il **explose** : 3,1·10⁴ à 50 blocs, parce que chaque bloc ajoute sa contribution à l'amplitude du signal.
 
 **Troisième colonne : la BatchNorm seule suffit contre l'évanouissement.** Sans aucun raccourci, 494 à 50 blocs. Le récit habituel « les connexions résiduelles résolvent l'évanouissement du gradient » n'est donc pas ce que la mesure montre quand une normalisation est présente : les deux mécanismes répondent au même problème **indépendamment**.
 
@@ -130,7 +130,7 @@ Les architectures marquantes se lisent dans cet ordre : LeNet, AlexNet, VGG (l'e
 
 ## Le goulot 1×1, pour payer moins cher la profondeur
 
-Une convolution 1×1 ne regarde qu'un pixel — elle ne capte donc aucun motif spatial. Son rôle est de **recombiner les canaux** : passer de 256 canaux à 64 est une projection linéaire appliquée en chaque position.
+Une convolution 1×1 ne regarde qu'un pixel : elle ne capte donc aucun motif spatial. Son rôle est de **recombiner les canaux** : passer de 256 canaux à 64 est une projection linéaire appliquée en chaque position.
 
 C'est ce qui permet le *goulot* (*bottleneck*) de ResNet : réduire les canaux, faire le travail spatial sur peu de canaux, puis les restaurer. Mesuré à 256 canaux, même forme de sortie :
 
@@ -160,7 +160,7 @@ for p in tronc.parameters():
 
 Déplacement moyen : **2,2485 en mode `train()`, exactement 0,0000 en mode `eval()`**.
 
-**`running_mean` et `running_var` ne sont pas des paramètres**, ce sont des tampons (*buffers*). `requires_grad` ne les concerne pas : ils sont mis à jour par la **passe avant**, pas par la rétropropagation. Un tronc « gelé » laissé en mode `train()` voit donc ses statistiques de normalisation dériver vers celles de tes données à chaque lot — c'est-à-dire que le tronc pré-entraîné dont tu voulais préserver le savoir se dénature silencieusement.
+**`running_mean` et `running_var` ne sont pas des paramètres**, ce sont des tampons (*buffers*). `requires_grad` ne les concerne pas : ils sont mis à jour par la **passe avant**, pas par la rétropropagation. Un tronc « gelé » laissé en mode `train()` voit donc ses statistiques de normalisation dériver vers celles de tes données à chaque lot, c'est-à-dire que le tronc pré-entraîné dont tu voulais préserver le savoir se dénature silencieusement.
 
 C'est l'un des bugs les plus coûteux du transfert d'apprentissage, parce qu'il ne lève rien et ne se voit que sur le score. La parade tient en une ligne, à appliquer **après** chaque `model.train()` :
 
@@ -198,5 +198,5 @@ for i, mod in enumerate(reseau):
 Trois réflexes :
 
 1. **Empile des 3×3 plutôt qu'un gros noyau, et réduis la résolution tôt.** Deux 3×3 voient la même zone qu'une 5×5 pour 28 % de paramètres en moins, et sans sous-échantillonnage il faudrait 112 couches pour qu'un neurone voie une image 224×224 en entier.
-2. **Moyenne globale plutôt que `Flatten`.** La tête `Flatten` pesait 67,8 % du modèle mesuré, contre 3,2 % pour la moyenne globale — qui accepte en plus n'importe quelle taille d'image, là où `Flatten` lève une erreur de forme.
+2. **Moyenne globale plutôt que `Flatten`.** La tête `Flatten` pesait 67,8 % du modèle mesuré, contre 3,2 % pour la moyenne globale, qui accepte en plus n'importe quelle taille d'image, là où `Flatten` lève une erreur de forme.
 3. **En transfert, mets le tronc gelé en `eval()`, pas seulement en `requires_grad = False`.** Les statistiques de BatchNorm sont mises à jour par la passe avant : un tronc « gelé » en mode `train()` a vu sa `running_mean` dériver de 2,25 en vingt lots, sans aucune erreur.

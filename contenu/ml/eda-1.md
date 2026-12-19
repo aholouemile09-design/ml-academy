@@ -27,7 +27,7 @@ ax.set_title("Mon graphique")
 
 Une figure contient un ou plusieurs axes. `plt.subplots(2, 3)` en rend six, dans un tableau numpy que tu indexes.
 
-**La règle à adopter une fois pour toutes** : n'utilise `plt.` que pour quatre choses — `subplots`, `tight_layout`, `savefig`, `show`. Tout le reste passe par `ax` ou `fig`. Le code est un peu plus long et il ne te surprendra jamais.
+**La règle à adopter une fois pour toutes** : n'utilise `plt.` que pour quatre choses (`subplots`, `tight_layout`, `savefig`, `show`). Tout le reste passe par `ax` ou `fig`. Le code est un peu plus long et il ne te surprendra jamais.
 
 Un détail qui fait gagner du temps : les méthodes `set_*` d'un axe s'écrivent en une seule fois.
 
@@ -37,7 +37,7 @@ ax.set(title="Courbes d'apprentissage", xlabel="époque", ylabel="perte")
 
 ## Seaborn est une couche, pas un concurrent
 
-Seaborn ne remplace pas Matplotlib : il l'appelle. Chaque graphique Seaborn finit par dessiner sur un `ax` Matplotlib, et c'est pour ça qu'on peut mélanger les deux librement — tracer un `sns.boxplot` puis ajouter une ligne horizontale avec `ax.axhline()`.
+Seaborn ne remplace pas Matplotlib : il l'appelle. Chaque graphique Seaborn finit par dessiner sur un `ax` Matplotlib, et c'est pour ça qu'on peut mélanger les deux librement : tracer un `sns.boxplot` puis ajouter une ligne horizontale avec `ax.axhline()`.
 
 Mais Seaborn a **deux familles de fonctions**, et confondre les deux est l'erreur la plus fréquente du module.
 
@@ -76,13 +76,13 @@ Un histogramme ne montre pas les données, il montre les données **regroupées*
 
 Les trois images sont exactes. Aucune n'est la vérité.
 
-Il existe des règles automatiques — **Sturges** (le défaut historique, qui sous-estime dès que l'échantillon est gros) et **Freedman-Diaconis**, qui tient compte de la dispersion et résiste mieux aux valeurs extrêmes. `bins="auto"` dans numpy prend le maximum des deux. Ce sont des défauts raisonnables, pas des réponses.
+Il existe des règles automatiques : **Sturges** (le défaut historique, qui sous-estime dès que l'échantillon est gros) et **Freedman-Diaconis**, qui tient compte de la dispersion et résiste mieux aux valeurs extrêmes. `bins="auto"` dans numpy prend le maximum des deux. Ce sont des défauts raisonnables, pas des réponses.
 
-**La courbe de densité (KDE) n'est pas la solution**, contrairement à ce qu'on croit en la voyant si lisse. Elle remplace le choix du nombre de bacs par le choix d'une **largeur de fenêtre**, exactement aussi arbitraire. Et elle a un défaut propre : elle lisse au-delà des bornes. Une KDE sur des âges étale de la densité sous zéro, c'est-à-dire qu'elle affirme l'existence de passagers d'âge négatif. Sur des durées, des prix, des comptages — tout ce qui est positif par nature —, le bord gauche d'une KDE est faux.
+**La courbe de densité (KDE) n'est pas la solution**, contrairement à ce qu'on croit en la voyant si lisse. Elle remplace le choix du nombre de bacs par le choix d'une **largeur de fenêtre**, exactement aussi arbitraire. Et elle a un défaut propre : elle lisse au-delà des bornes. Une KDE sur des âges étale de la densité sous zéro, c'est-à-dire qu'elle affirme l'existence de passagers d'âge négatif. Sur des durées, des prix, des comptages (tout ce qui est positif par nature), le bord gauche d'une KDE est faux.
 
 **Le réflexe honnête** : avant de conclure sur une forme, regarde deux ou trois découpages. Si la bosse survit, elle existe. Si elle apparaît à 50 bacs et disparaît à 20, c'est du bruit.
 
-Et sur un petit échantillon — moins d'une centaine de points —, ne regroupe pas du tout : montre **les points eux-mêmes**. `sns.stripplot` ou `sns.swarmplot` affichent chaque observation. Vingt points dans un histogramme ne forment aucune distribution, ils forment vingt barres mensongères.
+Et sur un petit échantillon, moins d'une centaine de points, ne regroupe pas du tout : montre **les points eux-mêmes**. `sns.stripplot` ou `sns.swarmplot` affichent chaque observation. Vingt points dans un histogramme ne forment aucune distribution, ils forment vingt barres mensongères.
 
 ## Le sur-tracé : cent mille points font une tache
 
@@ -92,14 +92,14 @@ Quatre remèdes, par ordre de coût :
 
 - **La transparence.** `alpha=0.1` transforme l'opacité en densité : les zones sombres sont celles où les points s'empilent. Premier geste, presque toujours suffisant jusqu'à ~50 000 points.
 - **Réduire le marqueur.** `s=2` au lieu du défaut. Se combine avec l'alpha.
-- **Échantillonner.** 5 000 points tirés **au hasard** montrent la même structure. `df.sample(5000)`, jamais `df.head(5000)` — les premières lignes d'un fichier sont souvent triées, et un échantillon trié n'est pas un échantillon.
+- **Échantillonner.** 5 000 points tirés **au hasard** montrent la même structure. `df.sample(5000)`, jamais `df.head(5000)` : les premières lignes d'un fichier sont souvent triées, et un échantillon trié n'est pas un échantillon.
 - **Agréger en cases.** `ax.hexbin(x, y)` ou `sns.histplot(x=.., y=..)` comptent les points par cellule et encodent le compte en couleur. C'est la seule approche qui reste lisible au million de points, et c'est un histogramme à deux dimensions.
 
 Au-delà, Matplotlib n'est plus l'outil : il faut agréger avant de tracer.
 
 ## Les échelles
 
-**L'échelle logarithmique** est le geste qui rend lisible une variable à queue lourde — revenus, tailles de fichiers, nombre d'abonnés. Tu as vu au cours sur les distributions pourquoi : beaucoup de ces lois deviennent presque symétriques une fois le log pris.
+**L'échelle logarithmique** est le geste qui rend lisible une variable à queue lourde : revenus, tailles de fichiers, nombre d'abonnés. Tu as vu au cours sur les distributions pourquoi : beaucoup de ces lois deviennent presque symétriques une fois le log pris.
 
 ```python
 ax.set_xscale("log")
@@ -107,31 +107,31 @@ ax.set_xscale("log")
 
 Deux limites à connaître. Un axe log **ne peut pas afficher zéro** (log(0) est −∞) ni les négatifs : les points concernés disparaissent **silencieusement**. S'il y a des zéros légitimes, `set_xscale("symlog")` garde une zone linéaire autour de zéro.
 
-**Le rapport d'aspect change la pente perçue.** La même droite paraît douce dans une figure large et raide dans une figure haute. Quand l'enjeu du graphique *est* la pente — une croissance, une dégradation —, le `figsize` n'est pas un réglage esthétique, c'est une partie de l'argument.
+**Le rapport d'aspect change la pente perçue.** La même droite paraît douce dans une figure large et raide dans une figure haute. Quand l'enjeu du graphique *est* la pente (une croissance, une dégradation), le `figsize` n'est pas un réglage esthétique, c'est une partie de l'argument.
 
 ## Les couleurs, trois familles
 
 Un choix de palette n'est pas décoratif : il encode de l'information, ou il en invente.
 
-- **Séquentielle** — `viridis`, `magma`, `Blues`. Une seule direction, du clair au foncé. Pour une grandeur ordonnée : une densité, un comptage, une température.
-- **Divergente** — `coolwarm`, `RdBu`, `BrBG`. Deux directions autour d'un milieu qui a un sens. Pour tout ce qui est signé : un écart à la moyenne, une corrélation, une variation.
-- **Qualitative** — `tab10`, `Set2`. Des teintes distinctes sans ordre, pour des catégories.
+- **Séquentielle** : `viridis`, `magma`, `Blues`. Une seule direction, du clair au foncé. Pour une grandeur ordonnée : une densité, un comptage, une température.
+- **Divergente** : `coolwarm`, `RdBu`, `BrBG`. Deux directions autour d'un milieu qui a un sens. Pour tout ce qui est signé : un écart à la moyenne, une corrélation, une variation.
+- **Qualitative** : `tab10`, `Set2`. Des teintes distinctes sans ordre, pour des catégories.
 
 Utiliser une séquentielle sur des catégories suggère un classement qui n'existe pas. Utiliser une qualitative sur une grandeur continue détruit l'ordre.
 
 **Évite `jet` et les arcs-en-ciel.** Ils ne sont pas perceptuellement uniformes : la luminosité y monte et descend, ce qui crée des **frontières visuelles là où les données sont lisses**, et écrase les écarts dans les zones jaunes. Matplotlib a changé son défaut pour `viridis` en 2015 pour cette raison précise.
 
-**Environ 8 % des hommes distinguent mal le rouge du vert.** Un graphique dont la seule distinction est rouge/vert est illisible pour une personne sur treize dans ton auditoire. Deux garde-fous : `sns.set_palette("colorblind")`, et surtout **double encodage** — la catégorie porte à la fois une couleur et un marqueur, ou un style de trait. Le test le plus simple : imprime en niveaux de gris. Si le graphique survit, il est robuste.
+**Environ 8 % des hommes distinguent mal le rouge du vert.** Un graphique dont la seule distinction est rouge/vert est illisible pour une personne sur treize dans ton auditoire. Deux garde-fous : `sns.set_palette("colorblind")`, et surtout **double encodage** (la catégorie porte à la fois une couleur et un marqueur, ou un style de trait). Le test le plus simple : imprime en niveaux de gris. Si le graphique survit, il est robuste.
 
 ## Ce qui rend un graphique faux sans qu'il mente
 
 Trois constructions qui se glissent dans des rapports sérieux.
 
-**L'axe tronqué sur un diagramme en barres.** Une barre encode une valeur par sa **longueur** : sa base doit donc être à zéro. Un barplot qui commence à 90 transforme un écart de 2 % en un écart visuel de 70 %. Sur une courbe, en revanche, tronquer est légitime — une ligne encode une position, pas une longueur.
+**L'axe tronqué sur un diagramme en barres.** Une barre encode une valeur par sa **longueur** : sa base doit donc être à zéro. Un barplot qui commence à 90 transforme un écart de 2 % en un écart visuel de 70 %. Sur une courbe, en revanche, tronquer est légitime : une ligne encode une position, pas une longueur.
 
 **Les deux axes des ordonnées.** Superposer deux séries avec deux échelles indépendantes permet de fabriquer **n'importe quelle** corrélation apparente : il suffit de choisir les échelles. Préfère deux panneaux empilés qui partagent l'axe des x (`plt.subplots(2, 1, sharex=True)`). On perd l'effet, on garde la vérité.
 
-**Les données absentes qui ne se voient pas.** Matplotlib saute les `NaN` dans une courbe, ce qui laisse un trou — invisible si les points sont denses. Seaborn, lui, supprime souvent les lignes incomplètes sans rien dire. Dans les deux cas le graphique est beau et il manque des données. Compte les manquants **avant** de tracer, jamais après.
+**Les données absentes qui ne se voient pas.** Matplotlib saute les `NaN` dans une courbe, ce qui laisse un trou : invisible si les points sont denses. Seaborn, lui, supprime souvent les lignes incomplètes sans rien dire. Dans les deux cas le graphique est beau et il manque des données. Compte les manquants **avant** de tracer, jamais après.
 
 ## Enregistrer
 
@@ -148,7 +148,7 @@ Quatre points qui coûtent du temps quand on les ignore :
 
 **`dpi=150`** pour un écran, `300` pour une impression. Le défaut à 100 donne une image floue dès qu'on l'agrandit.
 
-**Vectoriel ou matriciel.** PDF et SVG restent nets à tout agrandissement : c'est le bon choix pour un rapport. Mais un nuage de 500 000 points en SVG produit un fichier qui contient 500 000 objets — des dizaines de mégaoctets qu'aucun lecteur n'ouvrira. Au-delà de quelques milliers de marqueurs, PNG.
+**Vectoriel ou matriciel.** PDF et SVG restent nets à tout agrandissement : c'est le bon choix pour un rapport. Mais un nuage de 500 000 points en SVG produit un fichier qui contient 500 000 objets : des dizaines de mégaoctets qu'aucun lecteur n'ouvrira. Au-delà de quelques milliers de marqueurs, PNG.
 
 Et dans une boucle qui génère des figures, `plt.close(fig)` à chaque tour. Sans ça la mémoire monte, et Matplotlib avertit à partir de vingt figures ouvertes.
 

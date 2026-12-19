@@ -4,9 +4,9 @@ Encoder une variable catégorielle n'est pas une conversion technique, c'est une
 
 Le même encodage n'a pas du tout le même effet selon la famille d'algorithme, et c'est le point qu'on saute toujours.
 
-**Un modèle linéaire** multiplie chaque variable par un coefficient et additionne. Il *ne peut rien faire d'autre*. Si tu encodes `couleur` en 0/1/2, il apprend un seul coefficient `w` et prédit `w × 0`, `w × 1`, `w × 2` — trois valeurs forcément alignées et régulièrement espacées. L'affirmation d'ordre et d'écart constant n'est pas une approximation : elle est **imposée par la forme du modèle**.
+**Un modèle linéaire** multiplie chaque variable par un coefficient et additionne. Il *ne peut rien faire d'autre*. Si tu encodes `couleur` en 0/1/2, il apprend un seul coefficient `w` et prédit `w × 0`, `w × 1`, `w × 2` : trois valeurs forcément alignées et régulièrement espacées. L'affirmation d'ordre et d'écart constant n'est pas une approximation : elle est **imposée par la forme du modèle**.
 
-**Un arbre de décision** ne multiplie rien. Il coupe : « cette variable est-elle inférieure à un seuil ? ». Sur un encodage 0/1/2, il peut découper à 0,5 puis à 1,5 et retrouver les trois catégories séparément. Il s'en sort donc — mais **au prix de la profondeur**, deux coupes là où une suffirait, et chaque coupe consomme du budget de modèle.
+**Un arbre de décision** ne multiplie rien. Il coupe : « cette variable est-elle inférieure à un seuil ? ». Sur un encodage 0/1/2, il peut découper à 0,5 puis à 1,5 et retrouver les trois catégories séparément. Il s'en sort donc, mais **au prix de la profondeur**, deux coupes là où une suffirait, et chaque coupe consomme du budget de modèle.
 
 La conséquence pratique : un encodage ordinal sur une variable nominale est **catastrophique** pour une régression linéaire ou logistique, et seulement **coûteux** pour une forêt ou un gradient boosting. C'est pour ça que les mêmes données, mal encodées, produisent un désastre avec un modèle et un résultat médiocre avec un autre.
 
@@ -14,11 +14,11 @@ La conséquence pratique : un encodage ordinal sur une variable nominale est **c
 
 L'inverse est vrai aussi, et beaucoup moins connu.
 
-Une colonne one-hot est binaire : elle n'offre à l'arbre **qu'une seule coupe possible**, « cette modalité, oui ou non ». Avec une variable à 40 modalités, l'arbre se retrouve devant 40 questions très déséquilibrées — chacune isole en moyenne 2,5 % des lignes.
+Une colonne one-hot est binaire : elle n'offre à l'arbre **qu'une seule coupe possible**, « cette modalité, oui ou non ». Avec une variable à 40 modalités, l'arbre se retrouve devant 40 questions très déséquilibrées : chacune isole en moyenne 2,5 % des lignes.
 
 Or un arbre choisit à chaque nœud la coupe qui réduit le plus l'impureté. Une coupe qui isole 2,5 % des données réduit peu, par construction. Donc **les colonnes one-hot perdent systématiquement** face à une variable continue qui, elle, offre des coupes équilibrées. La variable catégorielle est présente, elle est correctement encodée, et l'arbre ne l'utilise presque jamais.
 
-D'où la pratique des praticiens du gradient boosting : pour les arbres, préférer un encodage **compact** — ordinal (même sur du nominal, puisque l'arbre peut recouper) ou par la cible — plutôt qu'un one-hot large. LightGBM et CatBoost vont plus loin et traitent nativement les catégorielles, précisément pour éviter ce problème.
+D'où la pratique des praticiens du gradient boosting : pour les arbres, préférer un encodage **compact**, ordinal (même sur du nominal, puisque l'arbre peut recouper) ou par la cible, plutôt qu'un one-hot large. LightGBM et CatBoost vont plus loin et traitent nativement les catégorielles, précisément pour éviter ce problème.
 
 **La règle qui en découle : l'encodage dépend du modèle, pas seulement de la variable.** Un même jeu de données bien préparé pour une régression logistique est mal préparé pour un LightGBM.
 
@@ -26,9 +26,9 @@ D'où la pratique des praticiens du gradient boosting : pour les arbres, préfé
 
 Supprimer une modalité sur k n'est pas un détail cosmétique, et le bon choix s'inverse selon le modèle.
 
-**Pour une régression linéaire sans régularisation, c'est obligatoire.** Les k colonnes one-hot somment à 1 sur chaque ligne, exactement comme la colonne de constante du modèle. Il y a donc une dépendance linéaire parfaite : la matrice `XᵀX` devient **singulière**, et tu as vu au cours d'algèbre linéaire ce que ça implique — rang insuffisant, infinité de solutions équivalentes, aucune raison d'en choisir une. C'est le *dummy variable trap*, et ce n'est pas un problème statistique mais arithmétique.
+**Pour une régression linéaire sans régularisation, c'est obligatoire.** Les k colonnes one-hot somment à 1 sur chaque ligne, exactement comme la colonne de constante du modèle. Il y a donc une dépendance linéaire parfaite : la matrice `XᵀX` devient **singulière**, et tu as vu au cours d'algèbre linéaire ce que ça implique (rang insuffisant, infinité de solutions équivalentes, aucune raison d'en choisir une). C'est le *dummy variable trap*, et ce n'est pas un problème statistique mais arithmétique.
 
-**Pour un modèle régularisé — Ridge, Lasso, ElasticNet — c'est nuisible.** La régularisation pénalise la taille des coefficients, et la modalité supprimée devient la référence implicite : tous les autres coefficients expriment un écart par rapport à elle. La pénalité n'est donc plus symétrique entre modalités, et le résultat dépend de **laquelle** tu as retirée. Garde les k colonnes : la régularisation gère elle-même la redondance.
+**Pour un modèle régularisé (Ridge, Lasso, ElasticNet) c'est nuisible.** La régularisation pénalise la taille des coefficients, et la modalité supprimée devient la référence implicite : tous les autres coefficients expriment un écart par rapport à elle. La pénalité n'est donc plus symétrique entre modalités, et le résultat dépend de **laquelle** tu as retirée. Garde les k colonnes : la régularisation gère elle-même la redondance.
 
 **Pour un arbre, c'est sans objet et légèrement nuisible** : supprimer une colonne retire simplement une coupe possible.
 
@@ -89,13 +89,13 @@ train["marque_freq"] = train["marque"].map(freq)
 test["marque_freq"]  = test["marque"].map(freq).fillna(0)   # inconnue -> rare
 ```
 
-Une seule colonne, aucune fuite — l'effectif ne regarde pas la cible —, et l'hypothèse qu'il encode est souvent vraie : **la rareté est en elle-même informative**. Une marque vue trois fois sur cent mille lignes se comporte différemment d'une marque vue vingt mille fois, indépendamment de laquelle c'est.
+Une seule colonne, aucune fuite (l'effectif ne regarde pas la cible), et l'hypothèse qu'il encode est souvent vraie : **la rareté est en elle-même informative**. Une marque vue trois fois sur cent mille lignes se comporte différemment d'une marque vue vingt mille fois, indépendamment de laquelle c'est.
 
 Sa limite : deux modalités de même effectif reçoivent la même valeur et deviennent indistinguables. Sur une variable où les effectifs sont tous proches, l'encodage n'apporte rien.
 
 ## Le target encoding et sa fuite
 
-Remplacer chaque modalité par la moyenne de la cible pour cette modalité est puissant — une seule colonne, dense, directement alignée sur ce qu'on cherche à prédire. C'est aussi le seul encodage qui regarde la cible, donc le seul qui peut fuiter.
+Remplacer chaque modalité par la moyenne de la cible pour cette modalité est puissant : une seule colonne, dense, directement alignée sur ce qu'on cherche à prédire. C'est aussi le seul encodage qui regarde la cible, donc le seul qui peut fuiter.
 
 **Le mécanisme de la fuite, précisément.** Si la moyenne d'une modalité est calculée sur toutes les lignes du train, alors la ligne *i* a contribué à la valeur qu'on lui attribue. Dans le cas extrême d'une modalité présente une seule fois, la valeur encodée **est** la cible de cette ligne : la colonne contient la réponse. Le modèle apprend à la lire, obtient un score d'entraînement superbe, et s'effondre sur des données où cette correspondance n'existe pas.
 
@@ -144,7 +144,7 @@ Le prix est la **collision** : deux modalités différentes peuvent tomber dans 
 
 Une modalité jamais vue à l'entraînement signifie que **le monde a changé** : un nouveau pays d'opération, un nouveau produit au catalogue, un nouveau canal d'acquisition. Encodée en zéros, la ligne est traitée comme « aucune des modalités connues », et le modèle produit une prédiction sans jamais signaler qu'il extrapole.
 
-Le réflexe à installer : **compter les modalités inconnues en production** et déclencher une alerte au-delà d'un seuil. Un taux qui monte est le signal le plus précoce qu'un modèle est en train de se périmer — bien plus précoce qu'une baisse de performance, qui n'apparaît qu'une fois les vraies étiquettes connues, parfois des mois plus tard.
+Le réflexe à installer : **compter les modalités inconnues en production** et déclencher une alerte au-delà d'un seuil. Un taux qui monte est le signal le plus précoce qu'un modèle est en train de se périmer, bien plus précoce qu'une baisse de performance, qui n'apparaît qu'une fois les vraies étiquettes connues, parfois des mois plus tard.
 
 ## Les variables cycliques
 
@@ -162,7 +162,7 @@ df["mois_cos"] = np.cos(2 * np.pi * df["mois"] / 12)
 
 Décembre et janvier se retrouvent voisins sur le cercle, comme ils le sont dans le calendrier. Il faut **les deux** colonnes : le sinus seul confond deux positions symétriques, le couple sinus-cosinus identifie un point du cercle sans ambiguïté.
 
-À utiliser pour les modèles linéaires et les réseaux de neurones, qui raisonnent en distance. Pour un arbre, c'est moins utile — il peut découper 1–12 à plusieurs endroits — et parfois contre-productif, puisqu'il doit alors combiner deux variables pour retrouver une information qui en tenait dans une.
+À utiliser pour les modèles linéaires et les réseaux de neurones, qui raisonnent en distance. Pour un arbre, c'est moins utile (il peut découper 1–12 à plusieurs endroits) et parfois contre-productif, puisqu'il doit alors combiner deux variables pour retrouver une information qui en tenait dans une.
 
 ## Au clavier
 

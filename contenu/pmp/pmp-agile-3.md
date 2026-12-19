@@ -4,7 +4,7 @@ Cette page traite le reste : à quoi sert réellement chaque cérémonie et comm
 
 ## Les cérémonies, et leur dérive typique
 
-Chaque cérémonie répond à une question. Quand elle cesse d'y répondre, elle devient une réunion — et c'est ce que l'examen appelle une pratique vidée de son sens.
+Chaque cérémonie répond à une question. Quand elle cesse d'y répondre, elle devient une réunion, et c'est ce que l'examen appelle une pratique vidée de son sens.
 
 | Cérémonie | La question à laquelle elle répond | Sa dérive habituelle |
 | --- | --- | --- |
@@ -16,7 +16,7 @@ Chaque cérémonie répond à une question. Quand elle cesse d'y répondre, elle
 
 Trois dérives méritent le détail, parce qu'elles correspondent à des questions d'examen.
 
-**Le point quotidien n'est pas un reporting.** Il est pour l'équipe, entre les membres de l'équipe. Dès qu'il devient un rapport adressé à une autorité, chacun décrit son activité pour se justifier au lieu de signaler ce qui bloque — et le dispositif perd exactement sa fonction. C'est pourquoi la présence d'un manager y est délicate, et pourquoi la bonne réponse à « le point quotidien dure 40 minutes » est de sortir les sujets de fond de la réunion, pas de la rallonger.
+**Le point quotidien n'est pas un reporting.** Il est pour l'équipe, entre les membres de l'équipe. Dès qu'il devient un rapport adressé à une autorité, chacun décrit son activité pour se justifier au lieu de signaler ce qui bloque, et le dispositif perd exactement sa fonction. C'est pourquoi la présence d'un manager y est délicate, et pourquoi la bonne réponse à « le point quotidien dure 40 minutes » est de sortir les sujets de fond de la réunion, pas de la rallonger.
 
 **La revue d'itération sert à recueillir, pas à montrer.** Une revue dont personne ne ressort avec une information nouvelle sur le besoin n'a pas servi. La question à poser en fin de revue est « qu'est-ce qui change dans la suite ? ».
 
@@ -26,7 +26,7 @@ Trois dérives méritent le détail, parce qu'elles correspondent à des questio
 
 C'est le travail de préparation des éléments à venir : clarifier, découper, estimer, identifier les dépendances. Il occupe environ un dixième de la capacité de l'équipe, en continu.
 
-C'est aussi le premier sacrifié quand l'équipe est sous pression, et cela produit une mécanique prévisible : une planification interminable parce qu'on découvre les éléments au moment de s'engager, puis des éléments mal compris qui ne se terminent pas, puis davantage de pression — et moins de temps pour affiner.
+C'est aussi le premier sacrifié quand l'équipe est sous pression, et cela produit une mécanique prévisible : une planification interminable parce qu'on découvre les éléments au moment de s'engager, puis des éléments mal compris qui ne se terminent pas, puis davantage de pression, et moins de temps pour affiner.
 
 Le dispositif qui le rend tenable est la **définition de prêt** : les conditions pour qu'un élément puisse entrer dans une itération. Typiquement : la valeur est comprise, les critères d'acceptation sont écrits, les dépendances sont identifiées, l'élément est assez petit pour tenir dans une itération, l'équipe l'a estimé.
 
@@ -53,7 +53,7 @@ Trois techniques :
 
 **Les tailles de vêtement.** Très petit à très grand, pour un niveau de granularité grossier, typiquement en amont d'une version.
 
-Et une suite numérique non linéaire — 1, 2, 3, 5, 8, 13 — est utilisée volontairement : elle empêche de débattre entre 7 et 8, écart que personne ne peut estimer de façon fiable. Un élément estimé au-delà de la plage haute n'est pas estimé, il est **à découper**.
+Et une suite numérique non linéaire (1, 2, 3, 5, 8, 13) est utilisée volontairement : elle empêche de débattre entre 7 et 8, écart que personne ne peut estimer de façon fiable. Un élément estimé au-delà de la plage haute n'est pas estimé, il est **à découper**.
 
 ## Ce que la vélocité ne dit pas
 
@@ -93,7 +93,7 @@ valeur acquise     = points reellement termines x cout unitaire
 cout reel          = depense reelle
 ```
 
-La difficulté est que le périmètre total d'un projet agile évolue, donc le budget de référence aussi. En pratique, on applique l'EVM à un **périmètre figé** — une version, un incrément de programme — et on recalcule à chaque jalon de planification. C'est le pont le plus courant entre une équipe agile et une gouvernance qui demande des indicateurs classiques, sujet traité dans la leçon suivante.
+La difficulté est que le périmètre total d'un projet agile évolue, donc le budget de référence aussi. En pratique, on applique l'EVM à un **périmètre figé** (une version, un incrément de programme) et on recalcule à chaque jalon de planification. C'est le pont le plus courant entre une équipe agile et une gouvernance qui demande des indicateurs classiques, sujet traité dans la leçon suivante.
 
 ## Au clavier
 
@@ -103,4 +103,4 @@ La difficulté est que le périmètre total d'un projet agile évolue, donc le b
 4. Écris la définition de prêt avec l'équipe et mesure la durée de la planification suivante.
 5. Calcule la vélocité moyenne et sa dispersion sur cinq itérations, puis formule ta prochaine prévision en fourchette.
 
-**Ressource** : PMI Study Hall, questions agiles — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, questions agiles : https://studyhall.pmi.org/login

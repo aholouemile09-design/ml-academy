@@ -1,16 +1,16 @@
-Ton modèle B fait 86,3 % là où A faisait 84,3 %. Deux points de mieux. Est-ce que B est meilleur, ou est-ce que tu as eu de la chance sur ce découpage-là ? Les tests d'hypothèses répondent à cette question — et à une seule autre, qu'il faut bien identifier pour ne pas leur faire dire n'importe quoi.
+Ton modèle B fait 86,3 % là où A faisait 84,3 %. Deux points de mieux. Est-ce que B est meilleur, ou est-ce que tu as eu de la chance sur ce découpage-là ? Les tests d'hypothèses répondent à cette question, et à une seule autre, qu'il faut bien identifier pour ne pas leur faire dire n'importe quoi.
 
 ## Le cadre
 
 Quatre pièces, toujours les mêmes.
 
-**H₀, l'hypothèse nulle** — « il n'y a pas de différence ». C'est l'hypothèse ennuyeuse, celle qu'on cherche à mettre en défaut.
+**H₀, l'hypothèse nulle** : « il n'y a pas de différence ». C'est l'hypothèse ennuyeuse, celle qu'on cherche à mettre en défaut.
 
-**H₁, l'alternative** — « il y a une différence ».
+**H₁, l'alternative** : « il y a une différence ».
 
-**La p-value** — la probabilité d'observer un écart **au moins aussi grand** que celui qu'on a, **si H₀ était vraie**.
+**La p-value** : la probabilité d'observer un écart **au moins aussi grand** que celui qu'on a, **si H₀ était vraie**.
 
-**Le seuil α** — fixé à 0,05 par convention pure. Si p < α, on rejette H₀.
+**Le seuil α** : fixé à 0,05 par convention pure. Si p < α, on rejette H₀.
 
 La logique est celle du raisonnement par l'absurde : on suppose qu'il n'y a rien, on calcule à quel point nos données seraient surprenantes dans ce monde-là, et si elles sont trop surprenantes, on abandonne la supposition.
 
@@ -22,13 +22,13 @@ Voici l'erreur la plus répandue de toute la statistique appliquée, et tu as d�
 
 C'est exactement l'inversion contre laquelle Bayes t'a mis en garde au cours de probabilités. « Si personne ne fraude, quelle est la probabilité de voir cette alarme ? » et « vu cette alarme, quelle est la probabilité qu'on fraude ? » sont deux questions différentes, et tu as vu qu'elles peuvent donner 99 % et 0,98 %.
 
-Une p-value de 0,03 ne dit **pas** qu'il y a 97 % de chances que ton modèle B soit meilleur. Elle dit : si B n'était pas meilleur, un écart comme celui-ci arriverait 3 fois sur 100. Pour passer de l'une à l'autre, il faudrait connaître la probabilité a priori que B soit meilleur — ce que le test ne contient pas.
+Une p-value de 0,03 ne dit **pas** qu'il y a 97 % de chances que ton modèle B soit meilleur. Elle dit : si B n'était pas meilleur, un écart comme celui-ci arriverait 3 fois sur 100. Pour passer de l'une à l'autre, il faudrait connaître la probabilité a priori que B soit meilleur, ce que le test ne contient pas.
 
 ## Les quatre pièges
 
 **Significatif ne veut pas dire important.** Avec assez de données, une amélioration de 0,01 % devient statistiquement significative. Elle reste sans intérêt. La significativité parle de la **fiabilité** de la mesure, jamais de son **ampleur**.
 
-**Avec assez de données, tout devient significatif.** Corollaire du précédent : sur un million de lignes, à peu près toutes les différences ressortent. Si ton critère de décision est « p < 0,05 », tu ne décides plus rien — tu valides tout.
+**Avec assez de données, tout devient significatif.** Corollaire du précédent : sur un million de lignes, à peu près toutes les différences ressortent. Si ton critère de décision est « p < 0,05 », tu ne décides plus rien : tu valides tout.
 
 **p = 0,049 et p = 0,051 sont le même résultat.** Le seuil de 0,05 est une convention, pas une frontière de la nature. Traiter l'un comme une découverte et l'autre comme un échec est une erreur de raisonnement, pas une rigueur.
 
@@ -64,7 +64,7 @@ Une expérience sous-dimensionnée est pire qu'inutile : elle ne détecte rien, 
 
 L'ordre des opérations est donc imposé, et c'est le point que l'on saute le plus souvent :
 
-1. décider quel écart minimal vaudrait la peine d'être détecté — une décision **métier**, pas statistique ;
+1. décider quel écart minimal vaudrait la peine d'être détecté : une décision **métier**, pas statistique ;
 2. calculer combien d'observations il faut pour l'attraper avec 80 % de chances ;
 3. collecter ce nombre ;
 4. tester une fois.
@@ -75,11 +75,11 @@ Le calcul de taille d'échantillon se fait **avant** l'expérience. Fait après,
 
 Le critère principal tient en une question : **tes deux séries sont-elles appariées ?**
 
-- **Test t apparié** — deux modèles évalués sur les **mêmes** folds de validation croisée. Chaque score de A a son jumeau chez B, mesuré sur exactement les mêmes données. Le test travaille sur les différences fold par fold, ce qui élimine la variabilité propre à chaque découpage. C'est le cas de loin le plus fréquent en ML, et utiliser un test indépendant ici jette de l'information et perd en puissance.
-- **Test t indépendant (Welch)** — deux groupes sans correspondance, comme deux cohortes d'utilisateurs distinctes. Garde la variante de Welch par défaut : elle ne suppose pas des variances égales, hypothèse rarement vraie et jamais vérifiée.
-- **McNemar** — deux classifieurs sur le **même** jeu de test. Il ne regarde que les désaccords : les exemples que A réussit et que B rate, et inversement. Les cas où les deux ont raison ou les deux ont tort n'apportent rien à la comparaison.
-- **Wilcoxon** — l'alternative quand la normalité ne tient pas. Il travaille sur les rangs plutôt que sur les valeurs, donc il résiste aux valeurs aberrantes. Un peu moins puissant quand la normalité tenait vraiment.
-- **Chi²** — indépendance entre deux variables catégorielles.
+- **Test t apparié** : deux modèles évalués sur les **mêmes** folds de validation croisée. Chaque score de A a son jumeau chez B, mesuré sur exactement les mêmes données. Le test travaille sur les différences fold par fold, ce qui élimine la variabilité propre à chaque découpage. C'est le cas de loin le plus fréquent en ML, et utiliser un test indépendant ici jette de l'information et perd en puissance.
+- **Test t indépendant (Welch)** : deux groupes sans correspondance, comme deux cohortes d'utilisateurs distinctes. Garde la variante de Welch par défaut : elle ne suppose pas des variances égales, hypothèse rarement vraie et jamais vérifiée.
+- **McNemar** : deux classifieurs sur le **même** jeu de test. Il ne regarde que les désaccords : les exemples que A réussit et que B rate, et inversement. Les cas où les deux ont raison ou les deux ont tort n'apportent rien à la comparaison.
+- **Wilcoxon** : l'alternative quand la normalité ne tient pas. Il travaille sur les rangs plutôt que sur les valeurs, donc il résiste aux valeurs aberrantes. Un peu moins puissant quand la normalité tenait vraiment.
+- **Chi²** : indépendance entre deux variables catégorielles.
 - **ANOVA**, ou Kruskal-Wallis en non-paramétrique, dès qu'il y a trois groupes ou plus. Surtout pas une série de tests deux à deux, pour la raison qui suit.
 
 ## Les comparaisons multiples
@@ -94,8 +94,8 @@ P(au moins un faux positif) = 1 − 0,95²⁰ ≈ 64 %
 
 Deux corrections :
 
-- **Bonferroni** — divise α par le nombre de tests. Simple, très conservateur, fait rater de vrais effets quand les tests sont nombreux.
-- **Benjamini-Hochberg** — contrôle la proportion de faux positifs parmi les découvertes plutôt que leur existence. Moins brutal, c'est le choix usuel dès qu'on teste beaucoup d'hypothèses.
+- **Bonferroni** : divise α par le nombre de tests. Simple, très conservateur, fait rater de vrais effets quand les tests sont nombreux.
+- **Benjamini-Hochberg** : contrôle la proportion de faux positifs parmi les découvertes plutôt que leur existence. Moins brutal, c'est le choix usuel dès qu'on teste beaucoup d'hypothèses.
 
 C'est aussi, formulé autrement, la raison d'une règle que tu connais déjà : **le jeu de test ne se regarde qu'une fois.** Chaque coup d'œil est une comparaison de plus, et le meilleur score obtenu après trente essais est optimiste d'autant.
 
@@ -105,11 +105,11 @@ Le piège le plus coûteux en production, et le plus tentant.
 
 Si tu consultes les résultats chaque jour et que tu t'arrêtes dès que p passe sous 0,05, ton taux d'erreur réel n'est plus 5 %. Il monte très au-dessus, parce que la p-value fluctue et finit par traverser le seuil par hasard si on la regarde assez souvent.
 
-Le remède simple : **fixer n à l'avance et n'analyser qu'à la fin.** Si tu as vraiment besoin de surveiller en continu — pour arrêter une variante nuisible —, il existe des méthodes séquentielles conçues pour ça, qui ajustent le seuil à chaque coup d'œil. Un test classique regardé dix fois n'en est pas une.
+Le remède simple : **fixer n à l'avance et n'analyser qu'à la fin.** Si tu as vraiment besoin de surveiller en continu, pour arrêter une variante nuisible, il existe des méthodes séquentielles conçues pour ça, qui ajustent le seuil à chaque coup d'œil. Un test classique regardé dix fois n'en est pas une.
 
 ## Au clavier
 
-Le chiffre des comparaisons multiples mérite d'être vu tourner — c'est le plus contre-intuitif de la leçon.
+Le chiffre des comparaisons multiples mérite d'être vu tourner : c'est le plus contre-intuitif de la leçon.
 
 ```python
 import numpy as np

@@ -32,7 +32,7 @@ Ces quinze lignes marchent. Elles ne disent rien de ce qui décide de la latence
 | en flux | un message dans une file | secondes | détection de fraude sur transaction |
 | embarqué | l'appareil lui-même | millisecondes | classification d'image sur téléphone |
 
-Le choix n'est pas technique, il est dicté par le moment où la décision est prise. Si personne n'attend la réponse, le temps réel est un coût sans contrepartie — et, comme la suite le montre, un coût de deux ordres de grandeur.
+Le choix n'est pas technique, il est dicté par le moment où la décision est prise. Si personne n'attend la réponse, le temps réel est un coût sans contrepartie, et, comme la suite le montre, un coût de deux ordres de grandeur.
 
 ## Où passe le temps d'une requête à une ligne
 
@@ -49,7 +49,7 @@ Une charge utile JSON de 268 octets, huit colonnes, un `Pipeline` scaler + régr
 | `predict_proba`, forêt de 300 arbres | 10,3236 |
 | `json.dumps` de la réponse | 0,0014 |
 
-Total d'une requête servie avec un `DataFrame` : **1,0459 ms**, dont 0,6285 ms « dans le modèle » — 60,1 %. Ce 60,1 % est un mensonge d'attribution, et la ligne suivante le démasque : le même modèle appelé sur un tableau numpy répond en **0,1739 ms**. La différence, 0,45 ms, n'est pas du calcul.
+Total d'une requête servie avec un `DataFrame` : **1,0459 ms**, dont 0,6285 ms « dans le modèle » (60,1 %). Ce 60,1 % est un mensonge d'attribution, et la ligne suivante le démasque : le même modèle appelé sur un tableau numpy répond en **0,1739 ms**. La différence, 0,45 ms, n'est pas du calcul.
 
 Décomposons-la, modèle linéaire, une ligne :
 
@@ -62,14 +62,14 @@ Décomposons-la, modèle linéaire, une ligne :
 
 La conversion coûte **0,9 microseconde**. Les 0,45 ms sont la vérification des noms de colonnes de scikit-learn, celle-là même qui, dans la leçon précédente, refuse un `DataFrame` mélangé. Elle coûte **trois fois le calcul du modèle**, par requête.
 
-Il y a là une tension réelle entre les deux leçons, et la résolution n'est pas « supprimer la vérification » : c'est la déplacer. On valide une fois, explicitement, avec le contrat enregistré à côté du modèle — ce qui vérifie plus de choses que scikit-learn (colonnes manquantes, bornes métier) — puis on passe le tableau numpy dans l'ordre que le contrat impose :
+Il y a là une tension réelle entre les deux leçons, et la résolution n'est pas « supprimer la vérification » : c'est la déplacer. On valide une fois, explicitement, avec le contrat enregistré à côté du modèle, ce qui vérifie plus de choses que scikit-learn (colonnes manquantes, bornes métier), puis on passe le tableau numpy dans l'ordre que le contrat impose :
 
 ```python
 X = valider(donnees, contrat)          # lève une erreur si le contrat est violé
 proba = modele.predict_proba(X.to_numpy())[:, 1]
 ```
 
-Le garde-fou devient le nôtre. 0,0009 ms pour la conversion, et la vérification que nous écrivons est plus stricte que celle que nous avons contournée. Faire l'un sans l'autre, en revanche, c'est exactement l'erreur silencieuse de la leçon précédente — 24,7 points d'exactitude perdus sans un mot dans les journaux.
+Le garde-fou devient le nôtre. 0,0009 ms pour la conversion, et la vérification que nous écrivons est plus stricte que celle que nous avons contournée. Faire l'un sans l'autre, en revanche, c'est exactement l'erreur silencieuse de la leçon précédente : 24,7 points d'exactitude perdus sans un mot dans les journaux.
 
 Deux chiffres à retenir de ce tableau pour plus tard : la construction d'un `DataFrame` coûte **0,4132 ms**, soit 142 fois l'analyse du JSON qui l'a produit ; et la forêt de 300 arbres coûte **10,3236 ms** pour une seule ligne. Ce second chiffre est le sujet de la section suivante.
 
@@ -108,7 +108,7 @@ Pour la forêt, ce coût par appel se mesure arbre par arbre :
 
 Tous les chronométrages de cette leçon varient de 1 à 8 % d'une exécution à l'autre : la même forêt mesurée plus haut sur une ligne donnait 10,037 ms avec son scaler, et 9,945 ms ici sans lui. Les ordres de grandeur et les rapports, eux, se reproduisent ; ce sont eux qui portent les conclusions.
 
-C'est linéaire en nombre d'arbres, environ 0,033 ms par arbre. Et un arbre appelé directement, hors de l'ensemble, coûte 0,0436 ms pour une ligne — alors que parcourir un arbre de décision, c'est une vingtaine de comparaisons de flottants. Le temps ne part pas dans la forêt : il part dans **300 appels Python**, chacun payant sa propre vérification d'entrée. Passer `n_jobs=1` ne change rien (9,755 ms contre 9,945) : ce n'est pas un problème de parallélisme, c'est un problème de granularité.
+C'est linéaire en nombre d'arbres, environ 0,033 ms par arbre. Et un arbre appelé directement, hors de l'ensemble, coûte 0,0436 ms pour une ligne, alors que parcourir un arbre de décision, c'est une vingtaine de comparaisons de flottants. Le temps ne part pas dans la forêt : il part dans **300 appels Python**, chacun payant sa propre vérification d'entrée. Passer `n_jobs=1` ne change rien (9,755 ms contre 9,945) : ce n'est pas un problème de parallélisme, c'est un problème de granularité.
 
 La conséquence pratique : **un modèle qui coûte 10 ms par requête en temps réel coûte 17,98 µs par ligne en traitement par lots**. Un travail nocturne sur un million de clients prend 18 secondes par lots et 2 heures 47 en appelant l'API une ligne à la fois. Avant d'optimiser une API de prédiction, il faut vérifier qu'elle avait besoin d'exister.
 
@@ -136,7 +136,7 @@ Réduire la précision des entrées de moitié devrait accélérer le calcul. Su
 | float32 | 0,15 Mo | 102,7 ms | 0,296 ms |
 | écart | ÷2 | **−2,3 %** | **−1,2 %** |
 
-Écart maximal entre les probabilités des deux versions : **0,000e+00**. Zéro décision différente sur 5 000 au seuil 0,5. La mémoire est bien divisée par deux, et le temps ne bouge pas, pour une raison simple : scikit-learn reconvertit les entrées en float64 avant de calculer. Le gain de float32 existe — en mémoire GPU, en taille de modèle quantifié, en bande passante réseau — mais pas ici, et pas sur le temps de calcul.
+Écart maximal entre les probabilités des deux versions : **0,000e+00**. Zéro décision différente sur 5 000 au seuil 0,5. La mémoire est bien divisée par deux, et le temps ne bouge pas, pour une raison simple : scikit-learn reconvertit les entrées en float64 avant de calculer. Le gain de float32 existe (en mémoire GPU, en taille de modèle quantifié, en bande passante réseau) mais pas ici, et pas sur le temps de calcul.
 
 Ces deux sections ne sont pas du remplissage. Une optimisation dont le gain n'a pas été mesuré est une complexité ajoutée au hasard, et `float32` partout est la complexité la plus souvent ajoutée au hasard dans un service de prédiction.
 
@@ -144,7 +144,7 @@ Ces deux sections ne sont pas du remplissage. Une optimisation dont le gain n'a 
 
 Voici ce qui décide vraiment de la latence sous charge, et ce que les quinze lignes du début font mal.
 
-`uvicorn` exécute une boucle d'événements : un seul fil d'exécution qui passe d'une requête à l'autre à chaque `await`. Un gestionnaire déclaré `def` — pas `async def` — est exécuté par FastAPI dans un fil séparé ; un gestionnaire déclaré `async def` qui appelle `modele.predict` tourne **dans la boucle**, et rien ne peut s'y intercaler jusqu'à ce qu'il rende la main.
+`uvicorn` exécute une boucle d'événements : un seul fil d'exécution qui passe d'une requête à l'autre à chaque `await`. Un gestionnaire déclaré `def`, pas `async def`, est exécuté par FastAPI dans un fil séparé ; un gestionnaire déclaré `async def` qui appelle `modele.predict` tourne **dans la boucle**, et rien ne peut s'y intercaler jusqu'à ce qu'il rende la main.
 
 Mesure directe avec `asyncio` seul, sans serveur web, sur un calcul de 48,7 ms :
 
@@ -165,7 +165,7 @@ Le second effet est celui qui fabrique les queues de distribution. Une petite t�
 | gestionnaire bloquant | **45,4 ms** |
 | via `asyncio.to_thread` | **11,0 ms** |
 
-Une tâche qui devait prendre 5 ms en prend 50,4. Ce n'est pas une prédiction qui est lente : c'est **tout le reste du serveur** qui s'arrête pendant qu'une prédiction calcule — la sonde de vivacité, la réponse déjà prête d'une autre requête, l'écriture d'un journal. Un seul gestionnaire mal déclaré suffit à ce que la latence de l'ensemble du service dépende de la requête la plus lourde en cours, et c'est invisible sur une machine de développement où l'on envoie une requête à la fois.
+Une tâche qui devait prendre 5 ms en prend 50,4. Ce n'est pas une prédiction qui est lente : c'est **tout le reste du serveur** qui s'arrête pendant qu'une prédiction calcule (la sonde de vivacité, la réponse déjà prête d'une autre requête, l'écriture d'un journal). Un seul gestionnaire mal déclaré suffit à ce que la latence de l'ensemble du service dépende de la requête la plus lourde en cours, et c'est invisible sur une machine de développement où l'on envoie une requête à la fois.
 
 Trois façons de ne pas avoir ce problème, par ordre de préférence :
 

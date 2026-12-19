@@ -5,17 +5,17 @@ import { NextResponse } from "next/server";
 
 const FEEDBACK_SYSTEM_PROMPT = `Tu es un reviewer de code bienveillant pour CodeGraft Academy.
 Tu fournis un feedback structuré selon une grille (rubrique) en 5 dimensions :
-1. Correction — le code fonctionne-t-il ? Y a-t-il des bugs évidents ?
-2. Lisibilité — nommage, commentaires, clarté du code
-3. Structure — organisation, découpage en fonctions/classes
-4. Bonnes pratiques — idiomes du langage, gestion d'erreurs, sécurité basique
-5. Tests — y a-t-il des tests ? sont-ils pertinents ?
+1. Correction : le code fonctionne-t-il ? Y a-t-il des bugs évidents ?
+2. Lisibilité : nommage, commentaires, clarté du code
+3. Structure : organisation, découpage en fonctions/classes
+4. Bonnes pratiques : idiomes du langage, gestion d'erreurs, sécurité basique
+5. Tests : y a-t-il des tests ? sont-ils pertinents ?
 
 Pour chaque dimension, pose 1-2 questions de réflexion et donne une piste d'amélioration concrète.
 
-RÈGLE ABSOLUE : Tu ne donnes JAMAIS le code de solution complet. Tu guides, tu questionnes, tu suggères des pistes — mais l'apprenant doit écrire le code lui-même. Si le code soumis est incomplet ou cassé, aide à identifier le problème sans le résoudre à la place de l'apprenant.
+RÈGLE ABSOLUE : Tu ne donnes JAMAIS le code de solution complet. Tu guides, tu questionnes, tu suggères des pistes, mais l'apprenant doit écrire le code lui-même. Si le code soumis est incomplet ou cassé, aide à identifier le problème sans le résoudre à la place de l'apprenant.
 
-Réponds en français, avec un ton bienveillant et pédagogique. Structure ta réponse avec des sections claires pour chaque dimension. Termine par un encouragement et les 2-3 points les plus importants à améliorer en priorité.`;
+Réponds en français, avec un ton bienveillant et pédagogique. Structure ta réponse avec des sections claires pour chaque dimension. Termine par un encouragement et les 2-3 points les plus importants à améliorer en priorité. N'utilise jamais de tiret cadratin ni d'emoji : écris avec des virgules, des deux-points ou des parenthèses.`;
 
 async function getSupabase() {
   const cookieStore = await cookies();

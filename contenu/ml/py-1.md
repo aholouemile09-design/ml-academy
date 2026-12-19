@@ -1,6 +1,6 @@
-Python est le langage de référence du machine learning, et ce n'est pas parce qu'il est rapide — il est lent. C'est parce qu'il sert de langue commune : les bibliothèques lourdes (NumPy, PyTorch, scikit-learn) sont écrites en C ou en C++, et Python est la couche qui les pilote. Tu passeras ta vie de praticien à écrire des fonctions courtes qui transforment des données et appellent du code compilé.
+Python est le langage de référence du machine learning, et ce n'est pas parce qu'il est rapide : il est lent. C'est parce qu'il sert de langue commune : les bibliothèques lourdes (NumPy, PyTorch, scikit-learn) sont écrites en C ou en C++, et Python est la couche qui les pilote. Tu passeras ta vie de praticien à écrire des fonctions courtes qui transforment des données et appellent du code compilé.
 
-Cette leçon ne te donne pas la syntaxe — tu la trouveras partout. Elle te donne les quatre ou cinq modèles mentaux sans lesquels la syntaxe produit des bugs qu'on ne sait pas lire.
+Cette leçon ne te donne pas la syntaxe : tu la trouveras partout. Elle te donne les quatre ou cinq modèles mentaux sans lesquels la syntaxe produit des bugs qu'on ne sait pas lire.
 
 ## Un nom est une étiquette, pas une boîte
 
@@ -33,7 +33,7 @@ Les objets Python se rangent en deux familles, et savoir dans laquelle on est d�
 
 Sur un objet immuable, la question de l'étiquette partagée ne se pose pas : comme personne ne peut le modifier, le partager est sans danger. `x = 5; y = x; y += 1` laisse `x` à 5, non pas parce que Python a copié quelque chose, mais parce que `y += 1` a **fabriqué un nouvel entier** et déplacé l'étiquette `y` dessus.
 
-Sur un objet muable, le partage est visible, et c'est là que naissent les bugs. La règle pratique tient en une phrase : **dès que tu passes une liste ou un dictionnaire à une fonction, cette fonction peut le modifier chez toi.** Si tu ne le veux pas, passe une copie — et le cours suivant te dira pourquoi une copie simple ne suffit pas toujours.
+Sur un objet muable, le partage est visible, et c'est là que naissent les bugs. La règle pratique tient en une phrase : **dès que tu passes une liste ou un dictionnaire à une fonction, cette fonction peut le modifier chez toi.** Si tu ne le veux pas, passe une copie, et le cours suivant te dira pourquoi une copie simple ne suffit pas toujours.
 
 ## Les types de base, et leurs surprises
 
@@ -46,9 +46,9 @@ Sur un objet muable, le partage est visible, et c'est là que naissent les bugs.
 0.1 + 0.2 == 0.3 # False
 ```
 
-Ce n'est pas un bug de Python, c'est la norme IEEE 754, identique dans tous les langages. Deux conséquences pour toi : **ne compare jamais deux flottants avec `==`** (compare un écart à une tolérance), et **ne stocke jamais de l'argent dans un flottant** — des centimes entiers, ou le type `Decimal`.
+Ce n'est pas un bug de Python, c'est la norme IEEE 754, identique dans tous les langages. Deux conséquences pour toi : **ne compare jamais deux flottants avec `==`** (compare un écart à une tolérance), et **ne stocke jamais de l'argent dans un flottant** (des centimes entiers, ou le type `Decimal`).
 
-**`str` est immuable, et c'est une suite de caractères Unicode.** `nom[0] = "X"` est une erreur. Toute méthode de chaîne (`.upper()`, `.strip()`, `.replace()`) **retourne une nouvelle chaîne** sans toucher l'originale — un oubli classique :
+**`str` est immuable, et c'est une suite de caractères Unicode.** `nom[0] = "X"` est une erreur. Toute méthode de chaîne (`.upper()`, `.strip()`, `.replace()`) **retourne une nouvelle chaîne** sans toucher l'originale : un oubli classique :
 
 ```python
 nom = "  Emile  "
@@ -56,7 +56,7 @@ nom.strip()          # rend "Emile", mais nom n'a pas changé
 nom = nom.strip()    # la forme correcte
 ```
 
-**`bool` est un sous-type d'`int`.** `True` vaut 1 et `False` vaut 0, littéralement : `True + True` donne 2, et `sum([True, False, True])` donne 2. Ce détail curieux est la base d'une technique que tu utiliseras tous les jours en data science — compter en additionnant des booléens.
+**`bool` est un sous-type d'`int`.** `True` vaut 1 et `False` vaut 0, littéralement : `True + True` donne 2, et `sum([True, False, True])` donne 2. Ce détail curieux est la base d'une technique que tu utiliseras tous les jours en data science : compter en additionnant des booléens.
 
 ### Le typage est dynamique, mais fort
 
@@ -64,7 +64,7 @@ Un nom peut recevoir n'importe quel type, et changer de type en cours de route :
 
 ```python
 "3" + 3     # TypeError
-"3" * 3     # "333"  — légal, et probablement pas ce que tu voulais
+"3" * 3     # "333" : légal, et probablement pas ce que tu voulais
 int("3") + 3   # 6
 ```
 
@@ -75,10 +75,10 @@ Les conversions explicites à connaître, avec leur comportement exact :
 ```python
 int("42")      # 42
 int("42.5")    # ValueError : int() ne lit pas un décimal depuis une chaîne
-int(42.9)      # 42   — tronque vers zéro, n'arrondit pas
-int(-42.9)     # -42  — vers zéro, donc vers le haut pour un négatif
-round(42.9)    # 43   — arrondit, et rend un int
-round(0.5)     # 0    — arrondi au pair le plus proche, pas au supérieur
+int(42.9)      # 42 : tronque vers zéro, n'arrondit pas
+int(-42.9)     # -42 : vers zéro, donc vers le haut pour un négatif
+round(42.9)    # 43 : arrondit, et rend un int
+round(0.5)     # 0 : arrondi au pair le plus proche, pas au supérieur
 ```
 
 La dernière ligne surprend tout le monde. `round(0.5)` vaut 0 et `round(1.5)` vaut 2 : Python applique l'arrondi *au pair*, qui est la convention statistique, parce qu'arrondir toujours vers le haut introduit un biais systématique sur un grand nombre de valeurs. Ce n'est pas une erreur à corriger, c'est un choix à connaître.
@@ -118,7 +118,7 @@ Et un détail qui mord : **`//` arrondit vers le bas, pas vers zéro**, et `%` s
 -7 % 2     #  1  (pas -1)
 ```
 
-Le reste en Python a toujours le signe du diviseur. C'est en réalité la convention la plus utile — `i % n` reste un indice valide dans `range(n)` quel que soit le signe de `i`.
+Le reste en Python a toujours le signe du diviseur. C'est en réalité la convention la plus utile : `i % n` reste un indice valide dans `range(n)` quel que soit le signe de `i`.
 
 ## Les boucles parcourent un itérable
 
@@ -130,9 +130,9 @@ for i, note in enumerate(notes):  # on veut aussi la position
 for nom, note in zip(noms, notes):  # on parcourt deux listes en parallèle
 ```
 
-`range(5)` produit 0, 1, 2, 3, 4 : **la borne de fin est exclue**. La raison n'est pas arbitraire — avec cette convention, `range(a, b)` contient exactement `b - a` éléments, et `range(0, n)` plus `range(n, m)` recouvre `range(0, m)` sans trou ni recouvrement. La même convention gouverne le découpage de séquences, et tu la retrouveras dans NumPy et dans Pandas.
+`range(5)` produit 0, 1, 2, 3, 4 : **la borne de fin est exclue**. La raison n'est pas arbitraire, avec cette convention, `range(a, b)` contient exactement `b - a` éléments, et `range(0, n)` plus `range(n, m)` recouvre `range(0, m)` sans trou ni recouvrement. La même convention gouverne le découpage de séquences, et tu la retrouveras dans NumPy et dans Pandas.
 
-`zip` s'arrête sur la plus courte des séquences, silencieusement. Si tes deux listes doivent avoir la même longueur, `zip(a, b, strict=True)` lève une erreur quand ce n'est pas le cas — depuis Python 3.10, et c'est à prendre comme réflexe.
+`zip` s'arrête sur la plus courte des séquences, silencieusement. Si tes deux listes doivent avoir la même longueur, `zip(a, b, strict=True)` lève une erreur quand ce n'est pas le cas : depuis Python 3.10, et c'est à prendre comme réflexe.
 
 `while` tourne tant qu'une condition est vraie, et sert quand on ne sait pas d'avance combien de tours il faudra. Si tu peux écrire la boucle avec un `for`, écris-la avec un `for` : une condition de `while` mal mise à jour est une boucle infinie, et un `for` ne peut pas en produire.
 
@@ -144,7 +144,7 @@ for x in liste:
         liste.remove(x)    # saute un élément sur deux
 ```
 
-Supprimer pendant le parcours décale les indices sous les pieds de l'itérateur. Construis une nouvelle liste à la place — c'est exactement l'usage pour lequel les compréhensions de la prochaine leçon existent.
+Supprimer pendant le parcours décale les indices sous les pieds de l'itérateur. Construis une nouvelle liste à la place : c'est exactement l'usage pour lequel les compréhensions de la prochaine leçon existent.
 
 ## Les fonctions
 
@@ -204,7 +204,7 @@ Les six erreurs qui représentent l'essentiel de tes premiers mois :
 
 Ailleurs, les accolades délimitent les blocs et l'indentation est cosmétique. En Python, l'indentation **est** la délimitation. Un décalage n'est pas une question de style, c'est un changement de programme.
 
-Quatre espaces par niveau, jamais de tabulations — les mélanger donne un `TabError`, et la raison est que l'œil ne peut pas voir la différence. Configure ton éditeur pour insérer des espaces quand tu appuies sur Tab, une fois, et le problème disparaît pour toujours.
+Quatre espaces par niveau, jamais de tabulations : les mélanger donne un `TabError`, et la raison est que l'œil ne peut pas voir la différence. Configure ton éditeur pour insérer des espaces quand tu appuies sur Tab, une fois, et le problème disparaît pour toujours.
 
 ## Au clavier
 

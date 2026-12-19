@@ -24,9 +24,9 @@ const DAYS = [
 const TRACK_LABELS = { ml: "ML & Data Science", web: "Web Full Stack", pmp: "PMP 2026" };
 
 const TYPE_STYLES = {
-  lesson: { icon: "📖", color: "border-accent/30 bg-accent/5", badge: "bg-accent/10 text-accent-light" },
-  quiz: { icon: "✅", color: "border-emerald-500/30 bg-emerald-500/5", badge: "bg-emerald-500/10 text-emerald-400" },
-  review: { icon: "🃏", color: "border-amber-500/30 bg-amber-500/5", badge: "bg-amber-500/10 text-amber-400" },
+  lesson: { color: "border-accent/30 bg-accent/5", badge: "bg-accent/10 text-accent-light" },
+  quiz: { color: "border-emerald-500/30 bg-emerald-500/5", badge: "bg-emerald-500/10 text-emerald-400" },
+  review: { color: "border-amber-500/30 bg-amber-500/5", badge: "bg-amber-500/10 text-amber-400" },
 };
 
 function formatDate(str) {
@@ -62,7 +62,7 @@ export default function PlanPage() {
     return (
       <div className="max-w-md mx-auto px-6 py-20 text-center">
         <p className="text-slate-400 mb-4">Connecte-toi pour générer ton plan d'étude.</p>
-        <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+        <Link href="/connexion" className="btn-primary">Se connecter</Link>
       </div>
     );
   }
@@ -107,7 +107,7 @@ export default function PlanPage() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">📅 Plan d'étude personnalisé</h1>
+        <h1 className="text-3xl font-bold text-white mb-2">Plan d'étude personnalisé</h1>
         <p className="text-slate-400">Génère un planning daté en fonction de ta disponibilité et de ta date cible.</p>
       </div>
 
@@ -119,7 +119,7 @@ export default function PlanPage() {
             <div className="flex gap-2 flex-wrap">
               {TRACKS.map(t => (
                 <button key={t.value} onClick={() => setTrack(t.value)}
-                  className={`px-4 py-2 rounded-xl border text-sm font-medium transition-all ${
+                  className={`px-4 py-2 rounded-xl border text-sm font-medium transition-colors ${
                     track === t.value ? "border-accent bg-accent/15 text-white" : "border-ink-700 text-slate-400 hover:border-accent/40"
                   }`}>
                   {t.label}
@@ -151,7 +151,7 @@ export default function PlanPage() {
             <div className="flex gap-2 flex-wrap">
               {DAYS.map(d => (
                 <button key={d.value} onClick={() => toggleDay(d.value)}
-                  className={`w-12 h-10 rounded-xl border text-xs font-medium transition-all ${
+                  className={`w-12 h-10 rounded-xl border text-xs font-medium transition-colors ${
                     preferredDays.includes(d.value)
                       ? "border-accent bg-accent/15 text-white"
                       : "border-ink-700 text-slate-500 hover:border-accent/40"
@@ -165,13 +165,13 @@ export default function PlanPage() {
           {savedPlan && (
             <div className="bg-ink-800 rounded-xl px-4 py-3 text-sm text-slate-400 flex items-center justify-between">
               <span>Tu as déjà un plan sauvegardé ({TRACK_LABELS[savedPlan.track]}, généré le {formatDate(savedPlan.generatedAt)}).</span>
-              <button onClick={() => setPlan(savedPlan)} className="text-accent-light hover:underline ml-3 shrink-0">Voir →</button>
+              <button onClick={() => setPlan(savedPlan)} className="text-accent-light hover:underline ml-3 shrink-0">Voir</button>
             </div>
           )}
 
           <button onClick={handleGenerate} disabled={preferredDays.length === 0}
             className="btn-primary w-full disabled:opacity-40">
-            Générer mon plan →
+            Générer mon plan
           </button>
         </div>
       )}
@@ -182,13 +182,13 @@ export default function PlanPage() {
           {/* Header */}
           <div className="card p-5 flex items-start justify-between gap-4 flex-wrap">
             <div>
-              <p className="text-white font-semibold">{TRACK_LABELS[plan.track]} — objectif {formatDate(plan.targetDate)}</p>
-              <p className="text-xs text-slate-500 mt-0.5">{plan.items.length} sessions planifiées · ~{plan.weeksNeeded} semaine(s)</p>
+              <p className="text-white font-semibold">{TRACK_LABELS[plan.track]} : objectif {formatDate(plan.targetDate)}</p>
+              <p className="text-xs text-slate-500 mt-0.5">{plan.items.length} sessions planifiées, environ {plan.weeksNeeded} semaine(s)</p>
             </div>
             <div className="flex gap-2 flex-wrap">
-              <button onClick={handleExportIcs} className="btn-secondary text-sm">⬇ Export .ics</button>
+              <button onClick={handleExportIcs} className="btn-secondary text-sm">Export .ics</button>
               <button onClick={handleSave} disabled={saving || saved} className="btn-primary text-sm disabled:opacity-50">
-                {saving ? "Sauvegarde…" : saved ? "✓ Sauvegardé !" : "💾 Sauvegarder"}
+                {saving ? "Sauvegarde…" : saved ? "Sauvegardé !" : "Sauvegarder"}
               </button>
               <button onClick={handleReset} className="btn-secondary text-sm text-slate-500">Recréer</button>
             </div>
@@ -204,20 +204,19 @@ export default function PlanPage() {
           <div className="space-y-3">
             {groups.map(([date, items]) => (
               <div key={date}>
-                <p className="text-xs text-slate-500 font-semibold uppercase tracking-wide mb-2">{formatDate(date)}</p>
+                <p className="text-sm text-slate-500 font-semibold mb-2">{formatDate(date)}</p>
                 <div className="space-y-2">
                   {items.map((item, i) => {
                     const style = TYPE_STYLES[item.type] || TYPE_STYLES.lesson;
                     return (
                       <div key={i} className={`flex items-center gap-3 card p-3 ${style.color}`}>
-                        <span className="text-lg">{style.icon}</span>
                         <div className="flex-1 min-w-0">
                           <p className="text-sm text-white truncate">{item.title}</p>
                           {item.moduleTitle && item.type !== "review" && (
                             <p className="text-xs text-slate-500 truncate">{item.moduleTitle}</p>
                           )}
                         </div>
-                        <span className={`text-xs px-2 py-0.5 rounded-full shrink-0 ${style.badge}`}>
+                        <span className={`text-xs px-2 py-0.5 rounded-md shrink-0 ${style.badge}`}>
                           {item.minutes} min
                         </span>
                       </div>

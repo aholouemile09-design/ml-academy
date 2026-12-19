@@ -32,7 +32,7 @@ En inversant un pourcentage croissant des étiquettes du jeu du cancer du sein, 
  20 %                         →  train = 1,000   test = 0,749
 ```
 
-Le modèle atteint toujours 100 % sur le train — il mémorise le bruit sans broncher. Mais le test plafonne, et le plafond descend à mesure que les étiquettes se dégradent. **À 20 % de bruit, aucun modèle au monde ne dépassera les 80 %.**
+Le modèle atteint toujours 100 % sur le train : il mémorise le bruit sans broncher. Mais le test plafonne, et le plafond descend à mesure que les étiquettes se dégradent. **À 20 % de bruit, aucun modèle au monde ne dépassera les 80 %.**
 
 C'est ce qu'on appelle l'**erreur irréductible**, ou erreur de Bayes : la part d'incertitude qui vient des données elles-mêmes et qu'aucune architecture ne rattrape. Elle a une conséquence pratique immédiate : avant de passer trois semaines à optimiser un modèle bloqué à 0,86, il faut se demander si 0,86 n'est pas simplement le plafond. Et la façon d'en avoir une idée n'est pas statistique, elle est humaine : fais réétiqueter cinq cents lignes par deux personnes indépendamment et mesure leur taux de désaccord.
 
@@ -53,7 +53,7 @@ En dupliquant chaque patient trois fois avec un léger bruit de mesure, puis en 
   découpage par patient (GroupKFold)  →  test = 0,9688
 ```
 
-Trois points d'illusion pure, et rien ne les signale. Le remède est un découpage par groupe — `GroupShuffleSplit` ou `GroupKFold`, avec la colonne d'identité comme groupe. La règle : **si deux lignes peuvent venir du même individu, l'individu doit être entier d'un seul côté de la frontière.**
+Trois points d'illusion pure, et rien ne les signale. Le remède est un découpage par groupe : `GroupShuffleSplit` ou `GroupKFold`, avec la colonne d'identité comme groupe. La règle : **si deux lignes peuvent venir du même individu, l'individu doit être entier d'un seul côté de la frontière.**
 
 ### Le temps
 
@@ -61,7 +61,7 @@ Si tes données sont datées et que tu prédis l'avenir, un découpage aléatoir
 
 ### Les classes rares
 
-Avec 2 % de positifs et un test de 200 lignes, un tirage aléatoire peut livrer un test à 0,5 % de positifs — ou à 4 %. L'argument `stratify=y` force chaque jeu à conserver les proportions d'origine. Ce n'est pas une option de confort : sans lui, la variance de ton score vient autant du tirage que du modèle.
+Avec 2 % de positifs et un test de 200 lignes, un tirage aléatoire peut livrer un test à 0,5 % de positifs, ou à 4 %. L'argument `stratify=y` force chaque jeu à conserver les proportions d'origine. Ce n'est pas une option de confort : sans lui, la variance de ton score vient autant du tirage que du modèle.
 
 ## La taille du test détermine ce que ton score veut dire
 
@@ -87,13 +87,13 @@ b = rng.binomial(200, 0.91, 20_000) / 200   # vraie accuracy 91 %
 
 Un classement de modèles établi sur un petit jeu de test est en bonne partie un classement de chance. C'est pour ça qu'on compare par validation croisée, en regardant la dispersion entre les plis et pas seulement la moyenne.
 
-**Le compromis à arbitrer** : chaque ligne versée au test est une ligne retirée à l'entraînement. Sur 500 lignes au total, un test de 20 % ne permet de distinguer que des écarts énormes, et il n'y a pas de solution — seulement la validation croisée, qui réutilise chaque ligne tour à tour pour l'entraînement et l'évaluation.
+**Le compromis à arbitrer** : chaque ligne versée au test est une ligne retirée à l'entraînement. Sur 500 lignes au total, un test de 20 % ne permet de distinguer que des écarts énormes, et il n'y a pas de solution, seulement la validation croisée, qui réutilise chaque ligne tour à tour pour l'entraînement et l'évaluation.
 
 ## Sous-apprentissage et surapprentissage, et le troisième cas
 
 Les deux régimes classiques sont connus : modèle trop simple, mauvais partout ; modèle trop complexe, parfait sur le train et médiocre ailleurs. C'est l'objet de l'exercice de cette leçon, et le voir sur un graphique vaut mieux que le lire.
 
-Ce qu'il faut ajouter ici, c'est qu'il existe un troisième cas qu'on confond souvent avec le surapprentissage : **le problème n'est pas soluble avec ces données**. Les deux courbes sont basses, l'écart est faible, et aucun modèle plus puissant n'y change rien — parce que l'information nécessaire n'est pas dans les colonnes.
+Ce qu'il faut ajouter ici, c'est qu'il existe un troisième cas qu'on confond souvent avec le surapprentissage : **le problème n'est pas soluble avec ces données**. Les deux courbes sont basses, l'écart est faible, et aucun modèle plus puissant n'y change rien, parce que l'information nécessaire n'est pas dans les colonnes.
 
 La différence avec le sous-apprentissage se mesure : si passer d'un modèle linéaire à un boosting ne change rien, ce n'est pas la capacité du modèle qui manque. C'est le signal. Et le remède n'est jamais algorithmique, il est dans la collecte de données ou dans la définition du problème.
 
@@ -125,7 +125,7 @@ L'intérêt de la décomposition est qu'elle oriente le remède, et que les deux
 
 Ce qu'il fixe : le découpage train/test, l'initialisation des centres de K-means, les échantillons bootstrap d'une forêt, l'ordre des lots d'un réseau.
 
-Ce qu'il ne fixe pas : la réalité. Un score de 0,94 obtenu avec `random_state=42` et de 0,89 avec `random_state=7` ne signifie pas que 42 est meilleur, mais que ton estimation est instable — et c'est une information sur ton protocole, pas sur ta graine.
+Ce qu'il ne fixe pas : la réalité. Un score de 0,94 obtenu avec `random_state=42` et de 0,89 avec `random_state=7` ne signifie pas que 42 est meilleur, mais que ton estimation est instable, et c'est une information sur ton protocole, pas sur ta graine.
 
 Le réflexe professionnel est donc double : **fixer la graine pour que les résultats soient reproductibles, et faire varier la graine pour savoir à quel point ils sont fragiles.** Un résultat qui change beaucoup entre deux graines n'est pas un résultat, c'est un tirage.
 
@@ -144,7 +144,7 @@ Trois distinctions reviennent dans toutes les conversations de métier.
 
 **Capacité.** La richesse des fonctions qu'un modèle peut représenter. Une capacité trop faible donne du biais, trop forte de la variance. La plupart des hyperparamètres de régularisation ne font qu'une chose : réduire la capacité.
 
-**Fuite de données.** Toute information présente à l'entraînement qui ne sera pas disponible au moment de la prédiction. Les lignes du même individu de tout à l'heure en sont une. Il y en a de plus discrètes — une moyenne calculée sur l'ensemble du jeu, une colonne remplie après l'événement qu'on prédit — et le module Feature Engineering y revient en détail. La fuite est la première cause de modèles qui brillent en développement et s'effondrent en production.
+**Fuite de données.** Toute information présente à l'entraînement qui ne sera pas disponible au moment de la prédiction. Les lignes du même individu de tout à l'heure en sont une. Il y en a de plus discrètes (une moyenne calculée sur l'ensemble du jeu, une colonne remplie après l'événement qu'on prédit) et le module Feature Engineering y revient en détail. La fuite est la première cause de modèles qui brillent en développement et s'effondrent en production.
 
 ## Au clavier
 

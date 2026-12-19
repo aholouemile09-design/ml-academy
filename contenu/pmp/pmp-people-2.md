@@ -1,4 +1,4 @@
-Les théories de la motivation — McGregor, Maslow, Herzberg, McClelland — et le diagnostic d'une équipe qui se démobilise sont construits dans les exercices de cette leçon.
+Les théories de la motivation (McGregor, Maslow, Herzberg, McClelland) et le diagnostic d'une équipe qui se démobilise sont construits dans les exercices de cette leçon.
 
 Cette page traite les deux autres piliers du sujet : les **styles de leadership** et le choix du bon selon la situation, et l'**intelligence émotionnelle**, qui est le mécanisme par lequel tout le reste fonctionne ou non.
 
@@ -20,9 +20,9 @@ Il n'y a pas de bon style, il y a des styles adaptés à des situations. Un chef
 
 Mais l'examen teste surtout **l'adaptation**. Trois repères :
 
-**L'urgence justifie le directif.** Une question qui décrit un incident de sécurité, une panne en production, un risque immédiat n'attend pas une facilitation collective. Le mode « imposer » devient la bonne réponse — temporairement.
+**L'urgence justifie le directif.** Une question qui décrit un incident de sécurité, une panne en production, un risque immédiat n'attend pas une facilitation collective. Le mode « imposer » devient la bonne réponse : temporairement.
 
-**La maturité de l'équipe décide du reste.** Une équipe nouvelle a besoin de cadre ; une équipe mûre a besoin d'espace. Déléguer à une équipe qui n'est pas prête n'est pas de la confiance, c'est de l'abandon — et c'est un distracteur que l'examen propose volontiers.
+**La maturité de l'équipe décide du reste.** Une équipe nouvelle a besoin de cadre ; une équipe mûre a besoin d'espace. Déléguer à une équipe qui n'est pas prête n'est pas de la confiance, c'est de l'abandon, et c'est un distracteur que l'examen propose volontiers.
 
 **Le style évolue avec la phase de l'équipe.** C'est le lien avec Tuckman : plutôt directif au démarrage, plus participatif quand les tensions se régulent, délégatif quand l'équipe performe. Un chef de projet qui reste directif en phase de performance détruit ce qu'il a construit.
 
@@ -47,7 +47,7 @@ Trois applications concrètes, testables à l'examen :
 
 **Le découplage du fait et de la personne.** « Le livrable est en retard » et « tu es en retard » décrivent la même réalité et produisent deux conversations opposées. La première ouvre un diagnostic, la seconde une défense.
 
-**Le choix du moment et du lieu.** Un retour difficile se donne en privé, jamais devant le groupe. Faire perdre la face à quelqu'un est, dans le vocabulaire PMI, une faute de leadership — et une option qui le propose est toujours un distracteur.
+**Le choix du moment et du lieu.** Un retour difficile se donne en privé, jamais devant le groupe. Faire perdre la face à quelqu'un est, dans le vocabulaire PMI, une faute de leadership, et une option qui le propose est toujours un distracteur.
 
 ## La confiance, et comment elle se construit
 
@@ -59,7 +59,7 @@ La confiance est le capital qui rend le reste possible, et elle a trois sources 
 
 **L'intention perçue.** Que les autres croient que tu cherches aussi leur intérêt. C'est ce qui distingue un chef de projet dont on accepte les demandes d'un chef de projet dont on se protège.
 
-Une conséquence pratique que l'examen teste indirectement : **la transparence est un instrument de confiance, pas une faiblesse.** Annoncer un retard tôt, reconnaître une erreur, dire qu'on ne sait pas encore augmentent la confiance. Dissimuler pour protéger l'équipe la détruit le jour où ça se sait — et ça se sait toujours.
+Une conséquence pratique que l'examen teste indirectement : **la transparence est un instrument de confiance, pas une faiblesse.** Annoncer un retard tôt, reconnaître une erreur, dire qu'on ne sait pas encore augmentent la confiance. Dissimuler pour protéger l'équipe la détruit le jour où ça se sait, et ça se sait toujours.
 
 ## Reconnaître et récompenser sans se tromper
 
@@ -83,4 +83,4 @@ Et le point le plus contre-intuitif : **l'argent motive moins qu'on ne le croit*
 4. Reprends un retour difficile que tu as donné. Était-il sur le fait ou sur la personne ? En privé ou devant d'autres ?
 5. Demande à trois membres de ton équipe sous quelle forme ils préfèrent la reconnaissance. Les réponses ne seront pas les mêmes.
 
-**Ressource** : David McLachlan, leadership et motivation — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : David McLachlan, leadership et motivation : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

@@ -4,7 +4,7 @@ Un modèle de ML ne dit jamais « c'est un chat ». Il dit « P(chat) = 0.92 ».
 
 Une **variable aléatoire** est une quantité dont la valeur dépend du hasard : le résultat d'un dé, la taille d'une personne tirée au sort, la prédiction d'un modèle sur un exemple inconnu.
 
-L'**espérance** E[X] est sa moyenne à long terme — ce vers quoi tend la moyenne empirique quand on répète l'expérience une infinité de fois. Pour un dé à six faces, E[X] = 3.5, une valeur que le dé ne produit jamais. L'espérance est une propriété de la **loi**, pas un résultat possible.
+L'**espérance** E[X] est sa moyenne à long terme : ce vers quoi tend la moyenne empirique quand on répète l'expérience une infinité de fois. Pour un dé à six faces, E[X] = 3.5, une valeur que le dé ne produit jamais. L'espérance est une propriété de la **loi**, pas un résultat possible.
 
 La **variance** Var(X) mesure l'étalement autour de l'espérance : la moyenne des carrés des écarts. On lui préfère souvent sa racine, l'**écart-type** σ, parce qu'elle est dans la même unité que les données. Une variance en euros carrés ne parle à personne ; un écart-type en euros, si.
 
@@ -12,13 +12,13 @@ Ces deux nombres te suivront partout, y compris dans le nom du problème central
 
 ## Les lois qu'on croise vraiment
 
-**Bernoulli** — une épreuve à deux issues, de probabilité p. C'est la loi que suit la sortie d'un classifieur binaire.
+**Bernoulli** : une épreuve à deux issues, de probabilité p. C'est la loi que suit la sortie d'un classifieur binaire.
 
-**Binomiale** — le nombre de succès sur n épreuves de Bernoulli. C'est la loi du nombre de bonnes prédictions sur un jeu de test, et c'est pour ça qu'elle sert à calculer l'incertitude d'une accuracy.
+**Binomiale** : le nombre de succès sur n épreuves de Bernoulli. C'est la loi du nombre de bonnes prédictions sur un jeu de test, et c'est pour ça qu'elle sert à calculer l'incertitude d'une accuracy.
 
-**Uniforme** — toutes les valeurs également probables. Celle des générateurs aléatoires et de l'initialisation naïve des poids.
+**Uniforme** : toutes les valeurs également probables. Celle des générateurs aléatoires et de l'initialisation naïve des poids.
 
-**Normale** 𝒩(μ, σ²) — la courbe en cloche, définie par sa moyenne μ et sa variance σ². Elle est partout : initialisation des poids, modélisation du bruit, hypothèses de la plupart des tests statistiques.
+**Normale** 𝒩(μ, σ²) : la courbe en cloche, définie par sa moyenne μ et sa variance σ². Elle est partout : initialisation des poids, modélisation du bruit, hypothèses de la plupart des tests statistiques.
 
 Sa règle d'usage, à connaître par cœur, parce qu'elle permet de juger un écart en une seconde :
 
@@ -79,7 +79,7 @@ Ce qui précède porte un nom, l'**oubli du taux de base**, et c'est la raison p
 
 Sur ces mêmes données, un modèle qui répond « jamais de fraude » sans rien regarder obtient **99.99 % d'accuracy**. Il est parfaitement inutile. Son score est pourtant meilleur que celui de ton détecteur.
 
-Retiens la conséquence pratique plus que la formule : **dès que les classes sont déséquilibrées, l'accuracy ne veut rien dire.** Il faut regarder la précision — parmi les alarmes, combien sont vraies, ici 0.98 % — et le rappel — parmi les fraudes, combien sont attrapées, ici 99 %. Les deux ensemble, jamais l'une sans l'autre.
+Retiens la conséquence pratique plus que la formule : **dès que les classes sont déséquilibrées, l'accuracy ne veut rien dire.** Il faut regarder la précision (parmi les alarmes, combien sont vraies, ici 0.98 %) et le rappel : parmi les fraudes, combien sont attrapées, ici 99 %. Les deux ensemble, jamais l'une sans l'autre.
 
 Et une performance anormalement bonne est une hypothèse à réfuter, pas une bonne nouvelle. Les deux causes à vérifier en premier : un déséquilibre de classes comme ici, ou une fuite de données.
 
@@ -89,7 +89,7 @@ La **moyenne** se laisse tirer par les valeurs extrêmes ; la **médiane**, qui 
 
 Dix salaires de 40 000 € et un de 10 millions : la moyenne dépasse 900 000 €, la médiane reste à 40 000 €. Lequel décrit la réalité du groupe ?
 
-Règle simple : si la distribution est asymétrique ou contient des valeurs aberrantes, la médiane dit la vérité et la moyenne ment. Avant de calculer quoi que ce soit, **regarde la distribution** — un histogramme coûte une ligne de code et évite des conclusions fausses.
+Règle simple : si la distribution est asymétrique ou contient des valeurs aberrantes, la médiane dit la vérité et la moyenne ment. Avant de calculer quoi que ce soit, **regarde la distribution** : un histogramme coûte une ligne de code et évite des conclusions fausses.
 
 ## Corrélation
 
@@ -125,7 +125,7 @@ Les fonctions de coût que tu utiliseras ne sont pas des inventions arbitraires,
 - Si on suppose un bruit **gaussien** autour de la prédiction, maximiser la vraisemblance revient exactement à minimiser l'**erreur quadratique moyenne**.
 - Si on suppose une sortie **de Bernoulli**, ça revient exactement à minimiser l'**entropie croisée**.
 
-Autrement dit, choisir une fonction de coût, c'est faire une hypothèse sur la distribution de tes données — que tu le saches ou non. Utiliser la MSE sur un problème de classification binaire n'est pas « moins pratique », c'est supposer quelque chose de faux sur la nature des données.
+Autrement dit, choisir une fonction de coût, c'est faire une hypothèse sur la distribution de tes données, que tu le saches ou non. Utiliser la MSE sur un problème de classification binaire n'est pas « moins pratique », c'est supposer quelque chose de faux sur la nature des données.
 
 ## Au clavier
 
@@ -134,8 +134,8 @@ import numpy as np
 
 x = np.array([40, 41, 39, 42, 38, 40, 10000])
 
-x.mean()        # 1465.7  — tirée par la valeur extrême
-np.median(x)    # 40.0    — insensible
+x.mean()        # 1465.7 : tirée par la valeur extrême
+np.median(x)    # 40.0 : insensible
 x.std()         # grand, et c'est l'alerte
 
 # L'incertitude d'une accuracy de 94 % selon la taille du test

@@ -30,7 +30,7 @@ const CLE_STOCKAGE = "codegraft:examen-blanc:v1";
 
 const DOMAINES = {
   people: { label: "People", couleur: "text-accent-light", anneau: "border-accent/40" },
-  process: { label: "Process", couleur: "text-accent-light", anneau: "border-sky-500/40" },
+  process: { label: "Process", couleur: "text-accent-light", anneau: "border-accent/40" },
   business: { label: "Business Environment", couleur: "text-emerald-400", anneau: "border-emerald-500/40" },
 };
 
@@ -194,14 +194,14 @@ export default function ExamenBlanc() {
     return (
       <div className="card p-6 sm:p-8 space-y-6">
         <div>
-          <p className="text-xs font-bold uppercase tracking-wider text-emerald-400 mb-2">
-            🎯 Examen blanc complet
+          <p className="text-sm font-bold text-emerald-400 mb-2">
+            Examen blanc complet
           </p>
           <h2 className="text-2xl font-bold text-white">
-            {QUESTIONS.length} questions · {META.dureeMinutes} minutes
+            {QUESTIONS.length} questions, {META.dureeMinutes} minutes
           </h2>
           <p className="text-sm text-slate-400 mt-2">
-            Calibré sur l'ECO 2026. Énoncés en anglais avec la traduction française — comme l'aide à
+            Calibré sur l'ECO 2026. Énoncés en anglais avec la traduction française, comme l'aide à
             la traduction proposée le jour J.
           </p>
         </div>
@@ -209,7 +209,7 @@ export default function ExamenBlanc() {
         <div className="grid sm:grid-cols-3 gap-3">
           {Object.entries(DOMAINES).map(([cle, d]) => (
             <div key={cle} className={`rounded-xl border ${d.anneau} p-4`}>
-              <p className={`text-xs font-bold uppercase ${d.couleur}`}>{d.label}</p>
+              <p className={`text-sm font-bold ${d.couleur}`}>{d.label}</p>
               <p className="text-2xl font-bold text-white mt-1">{rep[cle].pct} %</p>
               <p className="text-xs text-slate-500">{rep[cle].n} questions</p>
             </div>
@@ -218,19 +218,19 @@ export default function ExamenBlanc() {
 
         <div className="rounded-xl border border-ink-700 bg-ink-900/50 p-5 text-sm text-slate-400 space-y-2">
           <p className="text-white font-semibold">Conditions réelles</p>
-          <p>→ {META.dureeMinutes} minutes, soit environ 1 min 20 par question.</p>
+          <p>{META.dureeMinutes} minutes, soit environ 1 min 20 par question.</p>
           <p>
-            → Deux pauses de {META.dureePauseMinutes} minutes sont proposées après les questions{" "}
+            Deux pauses de {META.dureePauseMinutes} minutes sont proposées après les questions{" "}
             {META.pausesApres.join(" et ")}. Le chronomètre est suspendu pendant les pauses.
           </p>
           <p>
-            → {META.nonNotees} questions ne sont pas notées, et tu ne peux pas les identifier — comme
+            {META.nonNotees} questions ne sont pas notées, et tu ne peux pas les identifier, comme
             à l'examen.
           </p>
-          <p>→ Aucune correction avant la fin. Tu ne sauras pas si tu as juste.</p>
-          <p>→ Ta progression est sauvegardée : un rechargement de page ne perd rien.</p>
+          <p>Aucune correction avant la fin. Tu ne sauras pas si tu as juste.</p>
+          <p>Ta progression est sauvegardée : un rechargement de page ne perd rien.</p>
           <p className="text-amber-400 pt-1">
-            ⚠️ Fais-le d'une traite, sans interruption. Un examen blanc fractionné ne mesure rien.
+            Fais-le d'une traite, sans interruption. Un examen blanc fractionné ne mesure rien.
           </p>
         </div>
 
@@ -252,11 +252,10 @@ export default function ExamenBlanc() {
   if (phase === "pause") {
     return (
       <div className="card p-8 text-center space-y-4">
-        <div className="text-5xl">☕</div>
         <h3 className="text-2xl font-bold text-white">Pause</h3>
-        <p className="text-4xl font-mono text-emerald-400">{chrono(restantPause)}</p>
+        <p className="text-4xl tabular-nums text-emerald-400">{chrono(restantPause)}</p>
         <p className="text-sm text-slate-400 max-w-md mx-auto">
-          Le chronomètre de l'examen est suspendu. Cette pause ne te coûte aucune minute — lève-toi,
+          Le chronomètre de l'examen est suspendu. Cette pause ne te coûte aucune minute : lève-toi,
           bois quelque chose, repose tes yeux. La baisse de vigilance après 90 minutes de
           concentration est réelle.
         </p>
@@ -296,7 +295,7 @@ export default function ExamenBlanc() {
           )}
         </div>
         <div className="flex items-center gap-3">
-          <span className={`font-mono text-lg ${enRetard ? "text-rose-400" : "text-slate-300"}`}>
+          <span className={`tabular-nums text-lg ${enRetard ? "text-rose-400" : "text-slate-300"}`}>
             {chrono(restant)}
           </span>
           <button
@@ -310,7 +309,7 @@ export default function ExamenBlanc() {
 
       <div className="w-full h-1.5 bg-ink-800 rounded-full overflow-hidden">
         <div
-          className="h-full bg-gradient-to-r from-accent to-accent-cyan transition-all"
+          className="h-full bg-accent transition-colors"
           style={{ width: `${((index + 1) / QUESTIONS.length) * 100}%` }}
         />
       </div>
@@ -329,7 +328,7 @@ export default function ExamenBlanc() {
                     setIndex(i);
                     setGrilleOuverte(false);
                   }}
-                  className={`w-8 h-8 rounded text-xs font-mono border transition-colors ${
+                  className={`w-8 h-8 rounded text-xs tabular-nums border transition-colors ${
                     i === index
                       ? "border-accent bg-accent text-white"
                       : marquee
@@ -345,17 +344,17 @@ export default function ExamenBlanc() {
             })}
           </div>
           <p className="text-xs text-slate-600 mt-3">
-            Blanc = sans réponse · gris = répondue · orange = marquée
+            Blanc = sans réponse, gris = répondue, orange = marquée
           </p>
         </div>
       )}
 
       {/* Scénario d'étude de cas */}
       {cas && (
-        <div className="card p-6 border-sky-500/25">
+        <div className="card p-6 border-accent/25">
           <div className="flex items-baseline justify-between gap-3 mb-3 flex-wrap">
-            <p className="text-xs font-bold uppercase tracking-wider text-accent-light">
-              📋 Étude de cas
+            <p className="text-sm font-bold text-accent-light">
+              Étude de cas
             </p>
             <span className="text-xs text-slate-500">
               Question {positionCas.n} sur {positionCas.total} de ce cas
@@ -398,7 +397,7 @@ export default function ExamenBlanc() {
               }`}
             >
               <span className="text-sm text-slate-200">
-                <span className="font-mono text-slate-500 mr-2">
+                <span className="tabular-nums text-slate-500 mr-2">
                   {String.fromCharCode(65 + i)}.
                 </span>
                 {opt}
@@ -419,7 +418,7 @@ export default function ExamenBlanc() {
                 : "border-ink-700 text-slate-400 hover:border-amber-500/50"
             }`}
           >
-            {marquees[question.id] ? "🔖 Marquée" : "🔖 Marquer pour revenir"}
+            {marquees[question.id] ? "Marquée" : "Marquer pour revenir"}
           </button>
 
           <div className="flex gap-2">
@@ -428,11 +427,11 @@ export default function ExamenBlanc() {
               disabled={index === 0}
               className="btn-secondary disabled:opacity-40"
             >
-              ← Précédente
+              Précédente
             </button>
             {index + 1 < QUESTIONS.length ? (
               <button onClick={suivant} className="btn-primary">
-                Suivante →
+                Suivante
               </button>
             ) : (
               <button onClick={() => setPhase("resultat")} className="btn-primary">
@@ -448,7 +447,7 @@ export default function ExamenBlanc() {
           onClick={() => {
             if (
               window.confirm(
-                `Terminer maintenant ? ${QUESTIONS.length - nbRepondues} question(s) sans réponse — elles compteront comme fausses.`
+                `Terminer maintenant ? ${QUESTIONS.length - nbRepondues} question(s) sans réponse : elles compteront comme fausses.`
               )
             ) {
               setPhase("resultat");
@@ -499,24 +498,23 @@ function Resultat({ reponses, restant }) {
   return (
     <div className="space-y-4">
       <div className="card p-6 sm:p-8 text-center space-y-3">
-        <div className="text-5xl">{pctGlobal >= 75 ? "🏆" : pctGlobal >= 65 ? "🎯" : "📖"}</div>
         <h2 className="text-3xl font-bold text-white">
-          {totalJustes} / {notees.length} — {pctGlobal} %
+          {totalJustes} / {notees.length}, soit {pctGlobal} %
         </h2>
         <p className={`text-sm font-semibold ${couleurNiveau(pctGlobal)}`}>{niveau(pctGlobal)}</p>
         <p className="text-xs text-slate-500">
           Temps restant à la fin : {chrono(restant)}
-          {sansReponse > 0 && ` · ${sansReponse} question(s) sans réponse`}
+          {sansReponse > 0 && `, ${sansReponse} question(s) sans réponse`}
         </p>
       </div>
 
       {/* Le rapport par domaine — l'information qui compte */}
       <div className="card p-6">
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-1">
-          📊 Score par domaine ECO
+        <h3 className="text-sm font-bold text-white mb-1">
+          Score par domaine ECO
         </h3>
         <p className="text-xs text-slate-500 mb-4">
-          C'est ce tableau qui dit où réviser — pas le score global.
+          C'est ce tableau qui dit où réviser, pas le score global.
         </p>
         <div className="space-y-3">
           {Object.entries(DOMAINES).map(([cle, d]) => {
@@ -526,9 +524,9 @@ function Resultat({ reponses, restant }) {
                 <div className="flex items-center justify-between text-sm mb-1">
                   <span className={d.couleur}>{d.label}</span>
                   <span className="text-slate-400">
-                    {r.justes}/{r.n} —{" "}
+                    {r.justes}/{r.n},{" "}
                     <span className={couleurNiveau(r.pct)}>
-                      {r.pct} % · {niveau(r.pct)}
+                      {r.pct} %, {niveau(r.pct)}
                     </span>
                   </span>
                 </div>
@@ -550,8 +548,8 @@ function Resultat({ reponses, restant }) {
       <div
         className={`card p-6 ${pret ? "border-emerald-500/30" : "border-amber-500/30"}`}
       >
-        <h3 className="text-sm font-bold text-white uppercase tracking-wider mb-3">
-          {pret ? "✅ Critère de réservation atteint" : "⚠️ Critère de réservation non atteint"}
+        <h3 className="text-sm font-bold text-white mb-3">
+          {pret ? "Critère de réservation atteint" : "Critère de réservation non atteint"}
         </h3>
         <p className="text-sm text-slate-400 leading-relaxed">
           Le critère est <strong className="text-white">≥ 70 % de façon stable</strong> sur plusieurs
@@ -562,11 +560,11 @@ function Resultat({ reponses, restant }) {
               Ici, <strong className={DOMAINES[domaineFaible[0]].couleur}>
                 {DOMAINES[domaineFaible[0]].label}
               </strong>{" "}
-              est à {domaineFaible[1].pct} % — c'est la priorité, même si ce n'est pas le domaine où
+              est à {domaineFaible[1].pct} % : c'est la priorité, même si ce n'est pas le domaine où
               tu as le plus d'erreurs en valeur absolue. On travaille l'écart, pas la taille.
             </>
           )}
-          {pret && " Ce résultat le remplit — vérifie qu'il se reproduit sur un second examen blanc avant de réserver."}
+          {pret && " Ce résultat le remplit : vérifie qu'il se reproduit sur un second examen blanc avant de réserver."}
         </p>
         <p className="text-xs text-slate-500 mt-3">
           Rappel : le PMI ne publie pas de seuil chiffré et tient compte de la difficulté des
@@ -577,8 +575,8 @@ function Resultat({ reponses, restant }) {
       {/* Revue des questions */}
       <div className="card p-6">
         <div className="flex items-center justify-between gap-3 mb-4 flex-wrap">
-          <h3 className="text-sm font-bold text-white uppercase tracking-wider">
-            🔍 Revue des questions
+          <h3 className="text-sm font-bold text-white">
+            Revue des questions
           </h3>
           <div className="flex gap-2">
             {[
@@ -602,7 +600,7 @@ function Resultat({ reponses, restant }) {
 
         <p className="text-xs text-slate-500 mb-4 leading-relaxed">
           Pour chaque erreur, écris <strong className="text-slate-300">pourquoi</strong> ta réponse
-          te semblait juste et pourquoi la bonne l'est davantage. Lire la correction ne suffit pas —
+          te semblait juste et pourquoi la bonne l'est davantage. Lire la correction ne suffit pas : 
           c'est l'écriture qui grave.
         </p>
 
@@ -618,7 +616,7 @@ function Resultat({ reponses, restant }) {
                 }`}
               >
                 <div className="flex items-center gap-2 mb-2 flex-wrap">
-                  <span className={`text-xs font-bold uppercase ${DOMAINES[q.domain].couleur}`}>
+                  <span className={`text-sm font-bold ${DOMAINES[q.domain].couleur}`}>
                     {DOMAINES[q.domain].label}
                   </span>
                   {q.approach && (
@@ -627,7 +625,7 @@ function Resultat({ reponses, restant }) {
                   {q.scored === false && (
                     <span className="text-xs text-slate-600">· non notée</span>
                   )}
-                  <span className="text-xs ml-auto">{juste ? "✅" : "❌"}</span>
+                  <span className="text-xs ml-auto">{juste ? "Juste" : "Faux"}</span>
                 </div>
 
                 <p className="text-sm font-medium text-white whitespace-pre-line">{q.en.q}</p>
@@ -645,10 +643,10 @@ function Resultat({ reponses, restant }) {
                           : "border-ink-700 text-slate-500"
                       }`}
                     >
-                      <span className="font-mono mr-2">{String.fromCharCode(65 + i)}.</span>
+                      <span className="tabular-nums mr-2">{String.fromCharCode(65 + i)}.</span>
                       {opt}
-                      {i === q.answer && <span className="ml-2">← bonne réponse</span>}
-                      {i === donnee && i !== q.answer && <span className="ml-2">← ta réponse</span>}
+                      {i === q.answer && <span className="ml-2">(bonne réponse)</span>}
+                      {i === donnee && i !== q.answer && <span className="ml-2">(ta réponse)</span>}
                     </div>
                   ))}
                 </div>

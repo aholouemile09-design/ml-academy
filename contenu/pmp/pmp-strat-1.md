@@ -36,7 +36,7 @@ La discipline qui fonctionne tient en trois décisions prises **au moment où la
 
 Le point commun aux trois lignes : **on répond toujours avant de marquer.** Une marque n'est pas une promesse de revenir, c'est un souhait. Si le temps manque, la question marquée garde au moins une réponse plausible.
 
-Et une limite à poser avant l'examen : au-delà d'une dizaine de marques par bloc, le marquage ne sert plus — il signale simplement que le bloc était difficile, information dont on ne fait rien.
+Et une limite à poser avant l'examen : au-delà d'une dizaine de marques par bloc, le marquage ne sert plus ; il signale simplement que le bloc était difficile, information dont on ne fait rien.
 
 ## Le tableau numérique : quoi écrire
 
@@ -44,7 +44,7 @@ Un espace de brouillon numérique est disponible pendant tout l'examen. Il sert,
 
 **Ce qui vaut la peine d'y être écrit en début d'examen**, avant la première question, pendant que la tête est claire : les formules qu'on redoute d'oublier, les pondérations de l'ECO, et au besoin l'ordre des étapes du circuit de changement. Trois minutes investies une fois, utilisables pendant quatre heures.
 
-**Ce qui s'y écrit question par question** : pour une question chiffrée, les données extraites de l'énoncé et le calcul ; pour une étude de cas, le résumé en quatre éléments — l'approche, le rôle qu'on te donne, la phase du projet, et les chiffres.
+**Ce qui s'y écrit question par question** : pour une question chiffrée, les données extraites de l'énoncé et le calcul ; pour une étude de cas, le résumé en quatre éléments ; l'approche, le rôle qu'on te donne, la phase du projet, et les chiffres.
 
 **Ce qui n'a rien à y faire** : la recopie de l'énoncé, les options, les raisonnements rédigés. Le temps passé à écrire est pris sur le temps de réflexion.
 
@@ -54,7 +54,7 @@ Et un point à préparer : **le tableau numérique s'utilise à la souris, et c'
 
 C'est la compétence la plus rentable de l'examen, parce qu'elle s'applique à plus de questions que n'importe quelle connaissance précise.
 
-**Sur une question à réponse unique**, chaque option éliminée vaut des points en espérance. Passer de quatre options à deux fait monter la chance de 25 % à 50 % — et les filtres d'élimination, traités dans la leçon suivante, s'appliquent même sans connaître le sujet.
+**Sur une question à réponse unique**, chaque option éliminée vaut des points en espérance. Passer de quatre options à deux fait monter la chance de 25 % à 50 %, et les filtres d'élimination, traités dans la leçon suivante, s'appliquent même sans connaître le sujet.
 
 **Sur une question à réponses multiples**, le fonctionnement est différent et il faut le savoir : il n'y a **pas de point partiel**. Trois bonnes réponses sur quatre attendues valent zéro, exactement comme aucune. L'énoncé indique le nombre à sélectionner, et il est impératif de le respecter.
 
@@ -70,7 +70,7 @@ Les ensembles de questions rattachés à un même scénario sont la nouveauté 2
 
 Trois caractéristiques à intégrer :
 
-**Le scénario se lit une fois, pour plusieurs questions.** L'investissement de lecture est amorti — ce qui change complètement l'arbitrage de temps. Lire soigneusement un scénario long est rentable ici, alors que ce serait du gaspillage sur une question isolée.
+**Le scénario se lit une fois, pour plusieurs questions.** L'investissement de lecture est amorti, ce qui change complètement l'arbitrage de temps. Lire soigneusement un scénario long est rentable ici, alors que ce serait du gaspillage sur une question isolée.
 
 **Les questions peuvent porter sur des phases différentes du même projet.** Une question sur le cadrage, une sur l'exécution, une sur la clôture. Le scénario fournit le contexte, pas la chronologie de la réponse.
 
@@ -86,4 +86,4 @@ La méthode de lecture est celle que l'exercice de cette leçon fait pratiquer, 
 4. Trouve un simulateur qui propose un tableau de brouillon et utilise-le au moins une fois en conditions.
 5. Sur une question à réponses multiples, entraîne-toi à chercher ce qui est **faux** plutôt que ce qui est vrai. C'est plus rapide et plus fiable.
 
-**Ressource** : PMI Study Hall, examens blancs en conditions — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, examens blancs en conditions : https://studyhall.pmi.org/login

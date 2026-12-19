@@ -18,7 +18,7 @@ app/
 | --- | --- |
 | `page.js` | Rend la route. Sans lui, le segment existe dans l'URL mais n'est pas accessible |
 | `layout.js` | Enveloppe le segment et ses enfants. **Ne se réaffiche pas** lors d'une navigation interne |
-| `template.js` | Comme un layout, mais remonté à chaque navigation — pour rejouer une animation d'entrée |
+| `template.js` | Comme un layout, mais remonté à chaque navigation, pour rejouer une animation d'entrée |
 | `loading.js` | Interface de repli pendant le chargement, via une frontière `Suspense` automatique |
 | `error.js` | Attrape les erreurs du segment. **Doit être un composant client** |
 | `not-found.js` | Rendu par l'appel à `notFound()` ou pour une URL inconnue |
@@ -26,14 +26,14 @@ app/
 
 La propriété la plus utile est celle des **layouts qui ne se réaffichent pas** : une barre latérale avec son défilement, un lecteur audio, un état ouvert/fermé survivent à la navigation entre pages enfants. C'est ce qui donne la sensation d'application plutôt que de site.
 
-Deux conventions de nommage complètent le tableau. Un dossier entre parenthèses — `(marketing)` — **groupe** des routes sans apparaître dans l'URL, ce qui permet de donner deux layouts différents à deux familles de pages. Un dossier préfixé d'un tiret bas — `_composants` — est ignoré par le routeur, pratique pour ranger du code à côté de la page qui l'utilise.
+Deux conventions de nommage complètent le tableau. Un dossier entre parenthèses, `(marketing)`, **groupe** des routes sans apparaître dans l'URL, ce qui permet de donner deux layouts différents à deux familles de pages. Un dossier préfixé d'un tiret bas (`_composants`) est ignoré par le routeur, pratique pour ranger du code à côté de la page qui l'utilise.
 
 ## Composants serveur et composants client
 
 Un composant serveur s'exécute **uniquement sur le serveur**. Son code n'est jamais envoyé au navigateur.
 
 ```jsx
-// app/modules/page.js — composant serveur par défaut
+// app/modules/page.js : composant serveur par défaut
 import { db } from "@/lib/db";
 
 export default async function Modules() {
@@ -48,7 +48,7 @@ Trois conséquences concrètes :
 
 **Ses dépendances ne pèsent rien côté client.** Une bibliothèque de rendu Markdown de 300 ko utilisée dans un composant serveur n'est pas téléchargée par le visiteur. C'est le gain de performance le plus direct du modèle.
 
-**Les secrets y sont en sécurité.** Une clé d'API lue dans un composant serveur ne fuit pas — à condition de ne jamais la passer en prop à un composant client, où elle se retrouverait dans la charge utile envoyée au navigateur.
+**Les secrets y sont en sécurité.** Une clé d'API lue dans un composant serveur ne fuit pas, à condition de ne jamais la passer en prop à un composant client, où elle se retrouverait dans la charge utile envoyée au navigateur.
 
 En échange, il ne peut pas utiliser d'état, d'effet, de gestionnaire d'événement, ni aucune API du navigateur. Pour cela, il faut `"use client"` :
 
@@ -78,10 +78,10 @@ Voici le point qui change la façon d'architecturer une page, et qu'on découvre
 
 `"use client"` marque un **point d'entrée** dans le graphe des imports : tout ce que ce fichier importe bascule aussi côté client. D'où le conseil de ne pas en mettre en haut d'une page.
 
-Mais un composant serveur peut parfaitement être rendu **à l'intérieur** d'un composant client — à condition de lui être passé en prop, et non importé par lui :
+Mais un composant serveur peut parfaitement être rendu **à l'intérieur** d'un composant client, à condition de lui être passé en prop, et non importé par lui :
 
 ```jsx
-// app/page.js — composant serveur
+// app/page.js : composant serveur
 import { Onglets } from "./onglets";          // client
 import { ContenuLourd } from "./contenu";     // serveur
 
@@ -134,7 +134,7 @@ revalidateTag("modules");        // tous les fetch portant cette étiquette
 
 ## Statique ou dynamique
 
-Par défaut, Next essaie de rendre chaque route **au build**, une fois pour toutes. Une route bascule en dynamique — rendue à chaque requête — dès qu'elle utilise `cookies()`, `headers()`, `searchParams`, ou un `fetch` en `no-store`.
+Par défaut, Next essaie de rendre chaque route **au build**, une fois pour toutes. Une route bascule en dynamique (rendue à chaque requête) dès qu'elle utilise `cookies()`, `headers()`, `searchParams`, ou un `fetch` en `no-store`.
 
 Pour une route dynamique dont on connaît les valeurs à l'avance :
 
@@ -147,7 +147,7 @@ export async function generateStaticParams() {
 export const revalidate = 3600;   // regénération en arrière-plan toutes les heures
 ```
 
-C'est la régénération incrémentale : les pages sont servies instantanément depuis le cache, et rafraîchies en arrière-plan. Pour un catalogue de cours ou un blog, c'est le bon réglage — rapidité du statique, fraîcheur du dynamique.
+C'est la régénération incrémentale : les pages sont servies instantanément depuis le cache, et rafraîchies en arrière-plan. Pour un catalogue de cours ou un blog, c'est le bon réglage : rapidité du statique, fraîcheur du dynamique.
 
 Savoir ce qui a été produit : à la fin de `npm run build`, Next affiche la liste des routes avec un symbole par stratégie. C'est le premier endroit à regarder quand une page est plus lente que prévu.
 
@@ -186,7 +186,7 @@ export default function Contact() {
 
 L'intérêt réel est l'**amélioration progressive** : le formulaire fonctionne même si le JavaScript n'a pas chargé, parce qu'il s'agit d'une vraie soumission HTML. Et il n'y a plus de route à écrire, plus d'URL à maintenir, plus de type à synchroniser entre les deux côtés.
 
-**Une Server Action est un point d'entrée public.** Next lui attribue une URL, et n'importe qui peut l'appeler avec n'importe quel argument — sans passer par ton formulaire. Elle a donc exactement les mêmes obligations qu'une route : valider ses entrées par un schéma, et vérifier que l'appelant a le droit d'agir sur la ressource visée. Le fait qu'elle s'écrive comme une fonction locale ne change rien.
+**Une Server Action est un point d'entrée public.** Next lui attribue une URL, et n'importe qui peut l'appeler avec n'importe quel argument, sans passer par ton formulaire. Elle a donc exactement les mêmes obligations qu'une route : valider ses entrées par un schéma, et vérifier que l'appelant a le droit d'agir sur la ressource visée. Le fait qu'elle s'écrive comme une fonction locale ne change rien.
 
 | Choisir | Quand |
 | --- | --- |
@@ -202,7 +202,7 @@ export default function Chargement() {
 }
 ```
 
-`loading.js` n'est pas un message d'attente : il place une frontière `Suspense` autour du segment, ce qui permet à Next d'**envoyer immédiatement** la coquille de la page — en-tête, navigation, mise en page — et de diffuser le contenu quand il est prêt. L'utilisateur voit une page structurée en quelques dizaines de millisecondes au lieu d'un écran blanc.
+`loading.js` n'est pas un message d'attente : il place une frontière `Suspense` autour du segment, ce qui permet à Next d'**envoyer immédiatement** la coquille de la page (en-tête, navigation, mise en page) et de diffuser le contenu quand il est prêt. L'utilisateur voit une page structurée en quelques dizaines de millisecondes au lieu d'un écran blanc.
 
 Pour un contrôle plus fin, on pose ses propres frontières :
 
@@ -232,7 +232,7 @@ Il n'attrape pas tout : les erreurs d'un layout remontent au segment parent, et 
 
 **`next/link`** fait de la navigation côté client et **précharge** la route au survol ou dès qu'elle entre dans la fenêtre. Remplacer un `<Link>` par un `<a>` annule les deux et recharge la page entière.
 
-**`next/image`** génère `srcset`, `sizes`, les formats modernes et réserve la place avant le chargement. Les attributs `width` et `height`, ou `fill` avec un parent positionné, sont obligatoires — c'est ce qui évite le saut de contenu.
+**`next/image`** génère `srcset`, `sizes`, les formats modernes et réserve la place avant le chargement. Les attributs `width` et `height`, ou `fill` avec un parent positionné, sont obligatoires : c'est ce qui évite le saut de contenu.
 
 **`next/font`** télécharge la police au build, la sert depuis ton domaine et génère le `font-display` adéquat. Pas de requête vers Google, pas de clignotement de texte, un point de conformité au RGPD en moins.
 
@@ -240,13 +240,13 @@ Il n'attrape pas tout : les erreurs d'un layout remontent au segment parent, et 
 
 ```js
 export const metadata = {
-  title: "Modules — CodeGraft",
+  title: "Modules : CodeGraft",
   description: "Le parcours complet, module par module.",
   openGraph: { images: ["/apercu.png"] },
 };
 ```
 
-**Le middleware** s'exécute avant chaque requête, sur un environnement d'exécution restreint : pas de modules Node, pas d'accès direct à une base. Il sert à rediriger, réécrire, ou poser un en-tête — pas à faire du travail.
+**Le middleware** s'exécute avant chaque requête, sur un environnement d'exécution restreint : pas de modules Node, pas d'accès direct à une base. Il sert à rediriger, réécrire, ou poser un en-tête, pas à faire du travail.
 
 ## Au clavier
 
@@ -257,4 +257,4 @@ export const metadata = {
 5. Enveloppe un composant lent dans un `Suspense` et compare le moment où la page devient visible, avant et après.
 6. Lance `npm run build` et lis le tableau des routes : repère celles qui sont dynamiques et demande-toi pourquoi.
 
-**Ressources** : la documentation de l'App Router — https://nextjs.org/docs/app · le guide du cache, à lire une fois en entier — https://nextjs.org/docs/app/building-your-application/caching
+**Ressources** : la documentation de l'App Router : https://nextjs.org/docs/app · le guide du cache, à lire une fois en entier : https://nextjs.org/docs/app/building-your-application/caching

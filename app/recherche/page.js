@@ -78,7 +78,7 @@ export default function RecherchePage() {
 
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-12">
-      <h1 className="text-3xl font-extrabold text-white tracking-tight mb-2">Recherche</h1>
+      <h1 className="text-3xl font-bold text-white tracking-tight mb-2">Recherche</h1>
       <p className="text-slate-400 mb-7">
         Cherchez dans les leçons des trois formations.
       </p>
@@ -159,7 +159,7 @@ export default function RecherchePage() {
               >
                 <div className="flex items-start justify-between gap-4">
                   <div className="min-w-0">
-                    <p className="text-[11px] font-bold uppercase tracking-[0.09em] text-accent-light mb-1">
+                    <p className="text-sm font-bold text-accent-light mb-1">
                       {LIBELLE[r.piste]}
                     </p>
                     <p className="font-bold text-white">{surligner(r.titreLecon, requete.trim())}</p>

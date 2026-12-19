@@ -9,7 +9,7 @@ Une série temporelle est une séquence de valeurs indexées dans le temps. Ce q
 | **Cyclicité** | oscillation à **période variable et inconnue** | cycles économiques, 5 à 10 ans |
 | **Résidu** | ce qui reste une fois les trois retirés | fluctuation imprévisible |
 
-La ligne qui compte est la différence entre les deux du milieu, et elle est presque toujours escamotée. **La saisonnalité a une période que tu connais d'avance** — 12 mois, 7 jours, 24 heures — donc elle se modélise et se prévoit. **La cyclicité a une période qui change** à chaque occurrence, donc elle ne se prévoit pas : aucun modèle de ce module ne prédit un retournement de cycle.
+La ligne qui compte est la différence entre les deux du milieu, et elle est presque toujours escamotée. **La saisonnalité a une période que tu connais d'avance** (12 mois, 7 jours, 24 heures) donc elle se modélise et se prévoit. **La cyclicité a une période qui change** à chaque occurrence, donc elle ne se prévoit pas : aucun modèle de ce module ne prédit un retournement de cycle.
 
 Conséquence pratique : si ta série est dominée par du cyclique, la bonne réponse n'est pas un meilleur modèle, c'est un horizon plus court et un intervalle d'incertitude honnête.
 
@@ -41,13 +41,13 @@ Mesuré sur une série mensuelle de 120 points (tendance douce, saisonnalité an
 | moyenne historique | 25,14 |
 | dernière valeur + dérive | 22,73 |
 
-Le naïf saisonnier est **trois fois meilleur** que les trois autres, et il n'a aucun paramètre. C'est lui la référence à battre, et un modèle qui ne la bat pas est à jeter — peu importe sa sophistication.
+Le naïf saisonnier est **trois fois meilleur** que les trois autres, et il n'a aucun paramètre. C'est lui la référence à battre, et un modèle qui ne la bat pas est à jeter, peu importe sa sophistication.
 
 **Et la bonne référence dépend de la série.** Sur une série sans saisonnalité mais à forte inertie, c'est la dernière valeur connue qui gagne. Sur une série stationnaire autour d'une valeur fixe, c'est la moyenne. D'où la règle : **calcule les quatre**, regarde laquelle gagne, et ce que ça t'apprend sur la structure de ta série. C'est un diagnostic gratuit.
 
 ## MASE : la seule métrique comparable entre séries
 
-MAE et RMSE sont en unités métier, ce qui les rend lisibles — et incomparables. Un MAE de 42 est-il bon ? Impossible à dire sans connaître l'échelle. Et sur un portefeuille de cinq cents magasins aux volumes très différents, additionner des MAE n'a aucun sens.
+MAE et RMSE sont en unités métier, ce qui les rend lisibles, et incomparables. Un MAE de 42 est-il bon ? Impossible à dire sans connaître l'échelle. Et sur un portefeuille de cinq cents magasins aux volumes très différents, additionner des MAE n'a aucun sens.
 
 Le **MASE** (*Mean Absolute Scaled Error*) résout ça en divisant le MAE par celui du naïf saisonnier **calculé en entraînement** :
 
@@ -66,9 +66,9 @@ La lecture est immédiate et universelle : **MASE < 1, le modèle bat le naïf s
 
 Noter que le naïf saisonnier lui-même affiche 1,099 et non 1,000 : son erreur hors échantillon est légèrement plus grande que son erreur en échantillon, ce qui est normal et donne l'ordre de grandeur de l'écart attendu entre les deux régimes.
 
-Le MASE est sans unité, défini même quand la série passe par zéro — contrairement à tout ce qui divise par `y` — et il s'agrège proprement sur plusieurs séries. C'est la métrique de référence des compétitions de prévision.
+Le MASE est sans unité, défini même quand la série passe par zéro (contrairement à tout ce qui divise par `y`) et il s'agrège proprement sur plusieurs séries. C'est la métrique de référence des compétitions de prévision.
 
-Les trois autres se calculent en deux lignes et gardent leur usage : le MAE pour parler au métier, le RMSE quand une grosse erreur coûte plus que plusieurs petites, le MAPE pour un pourcentage — avec les réserves que l'exercice de la leçon Prophet te fera constater.
+Les trois autres se calculent en deux lignes et gardent leur usage : le MAE pour parler au métier, le RMSE quand une grosse erreur coûte plus que plusieurs petites, le MAPE pour un pourcentage, avec les réserves que l'exercice de la leçon Prophet te fera constater.
 
 ```python
 from sklearn.metrics import mean_absolute_error, mean_squared_error
@@ -95,12 +95,12 @@ seasonal_decompose : 12 NaN de tendance  (6 au début, 6 à la fin)
 STL                :  0 NaN
 ```
 
-Les six derniers points sont précisément ceux qui t'intéressent le plus — ce sont les plus récents. Et l'estimation de la saisonnalité y est la plus fragile.
+Les six derniers points sont précisément ceux qui t'intéressent le plus : ce sont les plus récents. Et l'estimation de la saisonnalité y est la plus fragile.
 
 **STL** (*Seasonal-Trend decomposition using LOESS*) n'a pas ce défaut, et il en corrige deux autres :
 
 - il est **robuste aux valeurs aberrantes** avec `robust=True` : un pic exceptionnel ne contamine pas le profil saisonnier de toutes les autres années ;
-- il autorise une **saisonnalité qui évolue** (`seasonal_deg`, `period`), alors que `seasonal_decompose` impose un profil saisonnier identique d'un cycle à l'autre — hypothèse souvent fausse sur plusieurs années.
+- il autorise une **saisonnalité qui évolue** (`seasonal_deg`, `period`), alors que `seasonal_decompose` impose un profil saisonnier identique d'un cycle à l'autre : hypothèse souvent fausse sur plusieurs années.
 
 Son prix : il ne gère qu'une seule saisonnalité (voir `MSTL` pour plusieurs) et il est plus lent. En pratique, **STL par défaut, `seasonal_decompose` pour un coup d'œil rapide.**
 
@@ -110,7 +110,7 @@ Et dans les deux cas, garde en tête que **la décomposition est un modèle, pas
 
 Un processus est **stationnaire** si sa moyenne, sa variance et son autocovariance ne dépendent pas de la date. ARIMA le suppose, et c'est pour ça qu'on le teste.
 
-Le réflexe habituel est l'ADF seul. Le problème : **l'ADF et le KPSS n'ont pas la même hypothèse nulle** — elles sont même opposées, et c'est le sujet du premier exercice. En les croisant on obtient quatre situations, dont deux appellent des remèdes différents.
+Le réflexe habituel est l'ADF seul. Le problème : **l'ADF et le KPSS n'ont pas la même hypothèse nulle** ; elles sont même opposées, et c'est le sujet du premier exercice. En les croisant on obtient quatre situations, dont deux appellent des remèdes différents.
 
 ```python
 from statsmodels.tsa.stattools import adfuller, kpss
@@ -127,7 +127,7 @@ Mesuré sur trois séries de 300 points dont on connaît la nature par construct
 | marche aléatoire | 0,6578 | 0,0100 | 0,0117 |
 | tendance déterministe | 0,9684 | 0,0100 | **0,1000** |
 
-**La troisième ligne est celle qui compte.** L'ADF annonce une série non stationnaire et pousse à différencier. Le KPSS en version « ct », qui teste la stationnarité *autour d'une tendance*, dit que la série est parfaitement stable une fois la tendance retirée. Le bon remède ici n'est pas la différenciation mais la **suppression de la tendance** — une régression sur `t`, ou une composante de tendance explicite dans le modèle.
+**La troisième ligne est celle qui compte.** L'ADF annonce une série non stationnaire et pousse à différencier. Le KPSS en version « ct », qui teste la stationnarité *autour d'une tendance*, dit que la série est parfaitement stable une fois la tendance retirée. Le bon remède ici n'est pas la différenciation mais la **suppression de la tendance** : une régression sur `t`, ou une composante de tendance explicite dans le modèle.
 
 La distinction a un nom : **tendance déterministe** (une droite, qu'on retire) contre **tendance stochastique** (une racine unitaire, qu'on différencie). Les confondre produit des modèles sur-différenciés, dont la section suivante donne le coût.
 
@@ -141,7 +141,7 @@ Mesuré sur la série mensuelle de 120 points :
 
 | Série | variance | autocorrélation au lag 1 |
 |---|---|---|
-| niveau | 1 111,4 | — |
+| niveau | 1 111,4 | - |
 | après `diff(1)` | 140,9 | +0,244 |
 | après `diff(2)` | **213,0** | **−0,540** |
 
@@ -172,7 +172,7 @@ rolling('7D').mean() = 17.00   -> 7 JOURS, soit 5 points seulement
 
 Deux valeurs différentes, aucun avertissement, et la première est fausse si ton intention était « les sept derniers jours ». La parade est double : **`asfreq` pour rendre les trous visibles**, et **une fenêtre temporelle (`'7D'`, `'30D'`) plutôt qu'un nombre de lignes** dès que la régularité n'est pas garantie.
 
-Ce que `asfreq` fait apparaître est d'ailleurs une information en soi, et la façon de traiter ces trous n'est pas une question technique mais une question métier — le second exercice de la leçon sur Prophet y est entièrement consacré.
+Ce que `asfreq` fait apparaître est d'ailleurs une information en soi, et la façon de traiter ces trous n'est pas une question technique mais une question métier : le second exercice de la leçon sur Prophet y est entièrement consacré.
 
 ## La bande de l'ACF n'est pas un seuil de vérité
 
@@ -183,7 +183,7 @@ plot_acf(serie.dropna(),  lags=36, ax=axes[0])
 plot_pacf(serie.dropna(), lags=36, ax=axes[1])
 ```
 
-La bande bleue est à **±1,96/√n** : c'est l'intervalle dans lequel l'autocorrélation d'un **bruit blanc** tombe 95 fois sur 100. Une barre qui en sort n'est donc pas « significative » au sens courant — c'est une barre qui sort, et sur vingt lags il en sort une par hasard.
+La bande bleue est à **±1,96/√n** : c'est l'intervalle dans lequel l'autocorrélation d'un **bruit blanc** tombe 95 fois sur 100. Une barre qui en sort n'est donc pas « significative » au sens courant : c'est une barre qui sort, et sur vingt lags il en sort une par hasard.
 
 Vérifié sur 200 tirages de bruit blanc pur de 200 points, 20 lags chacun :
 
@@ -192,11 +192,11 @@ Vérifié sur 200 tirages de bruit blanc pur de 200 points, 20 lags chacun :
 attendu : 20 lags x 5 % = 1,00
 ```
 
-**Presque une barre hors bande par graphique, sur des données qui ne contiennent rigoureusement aucune structure.** Donc : une barre isolée au lag 17 n'est pas un signal, c'est du bruit. Ce qui est interprétable, c'est un **motif** — une décroissance régulière, une coupure nette, un pic qui revient exactement tous les `m` lags. La lecture de ces motifs est le sujet du second exercice de la leçon ARIMA.
+**Presque une barre hors bande par graphique, sur des données qui ne contiennent rigoureusement aucune structure.** Donc : une barre isolée au lag 17 n'est pas un signal, c'est du bruit. Ce qui est interprétable, c'est un **motif** : une décroissance régulière, une coupure nette, un pic qui revient exactement tous les `m` lags. La lecture de ces motifs est le sujet du second exercice de la leçon ARIMA.
 
 ## Le découpage est chronologique, sans exception
 
-La règle tient en une ligne : **le jeu de test est strictement postérieur au jeu d'entraînement.** Jamais de mélange, jamais de `train_test_split` avec `shuffle=True` — qui est le comportement par défaut.
+La règle tient en une ligne : **le jeu de test est strictement postérieur au jeu d'entraînement.** Jamais de mélange, jamais de `train_test_split` avec `shuffle=True`, qui est le comportement par défaut.
 
 ```python
 coupe = int(len(s) * 0.8)
@@ -239,5 +239,5 @@ STL(s.dropna(), period=m, robust=True).fit().plot()
 Trois réflexes :
 
 1. **Calcule les quatre références naïves avant tout modèle, et exprime tes scores en MASE.** Un modèle à MASE supérieur à 1 perd contre une ligne de code sans paramètre, et aucune sophistication ne rachète ça.
-2. **Croise l'ADF et le KPSS « ct » avant de différencier.** Une tendance déterministe se retire, une racine unitaire se différencie — et sur-différencier se paie en variance et en autocorrélation négative au lag 1.
+2. **Croise l'ADF et le KPSS « ct » avant de différencier.** Une tendance déterministe se retire, une racine unitaire se différencie, et sur-différencier se paie en variance et en autocorrélation négative au lag 1.
 3. **Appelle `asfreq` dès le chargement.** Sans fréquence déclarée, `rolling(7)` compte des lignes et non des jours, et l'écart ne lève aucune erreur.

@@ -1,6 +1,6 @@
 Un chef de projet n'a presque jamais d'autorité hiérarchique sur son équipe. C'est le fait structurant du métier, et c'est ce qui rend la question « d'où vient ton autorité ? » plus utile que la question « quelle est ta place dans l'organigramme ? ».
 
-Le tableau comparatif des cinq structures — fonctionnelle, matricielle faible, équilibrée, forte, projetisée — est construit dans l'exercice d'application de cette leçon, avec le niveau d'autorité, le contrôle du budget et la propriété des ressources. Cette page traite ce qui le précède : le continuum derrière ces cinq cases, et les sources réelles du pouvoir d'un chef de projet.
+Le tableau comparatif des cinq structures (fonctionnelle, matricielle faible, équilibrée, forte, projetisée) est construit dans l'exercice d'application de cette leçon, avec le niveau d'autorité, le contrôle du budget et la propriété des ressources. Cette page traite ce qui le précède : le continuum derrière ces cinq cases, et les sources réelles du pouvoir d'un chef de projet.
 
 ## Un continuum, pas cinq cases
 
@@ -42,7 +42,7 @@ L'autorité d'un chef de projet ne vient pas d'une seule source. En reconnaître
 
 **Le pouvoir coercitif est presque toujours la mauvaise réponse à l'examen.** Menacer, signaler à la hiérarchie pour faire pression, retirer une mission en sanction : ces options figurent comme distracteurs et sont rarement correctes. Elles ne sont pas « interdites », elles sont inefficaces dans un contexte où tu ne commandes pas.
 
-Et une conséquence pratique dans les structures faibles : quand ton pouvoir formel est quasi nul, **il te reste l'expertise et la relation**. C'est pour cela que le travail d'influence — comprendre les intérêts de chacun, construire des alliances, soigner la communication — n'est pas du vernis mais le cœur du métier.
+Et une conséquence pratique dans les structures faibles : quand ton pouvoir formel est quasi nul, **il te reste l'expertise et la relation**. C'est pour cela que le travail d'influence (comprendre les intérêts de chacun, construire des alliances, soigner la communication) n'est pas du vernis mais le cœur du métier.
 
 ## La charte de projet : l'acte qui crée ton autorité
 
@@ -65,17 +65,17 @@ Ce qu'elle contient, et pourquoi chaque élément compte :
 
 **Sans charte, ton mandat n'existe que dans une conversation.** C'est la raison pour laquelle, dans un scénario où l'on te demande de « coordonner » un projet sans budget, sans équipe et sans écrit, la première action attendue est d'obtenir une charte signée. Ce n'est pas de la bureaucratie : c'est la seule façon de rendre ton autorité invocable auprès de gens qui ne te doivent rien.
 
-Une charte n'est pas un plan de projet. Elle est courte — quelques pages —, elle précède la planification, et elle ne se modifie pas à chaque changement. Un changement qui remettrait en cause la charte remet en cause le projet lui-même.
+Une charte n'est pas un plan de projet. Elle est courte (quelques pages), elle précède la planification, et elle ne se modifie pas à chaque changement. Un changement qui remettrait en cause la charte remet en cause le projet lui-même.
 
 ## Les deux familles de contexte : OPA et EEF
 
 Deux termes du vocabulaire PMI reviennent constamment dans les énoncés, et leur distinction départage régulièrement deux réponses plausibles.
 
-**Les actifs organisationnels (OPA — organizational process assets)** sont ce que l'organisation possède et que tu peux **utiliser et enrichir** : modèles de documents, procédures, référentiels de coûts, registres de risques d'anciens projets, bases de leçons apprises.
+**Les actifs organisationnels (OPA, organizational process assets)** sont ce que l'organisation possède et que tu peux **utiliser et enrichir** : modèles de documents, procédures, référentiels de coûts, registres de risques d'anciens projets, bases de leçons apprises.
 
-**Les facteurs environnementaux (EEF — enterprise environmental factors)** sont les conditions que tu **subis et dois prendre en compte** : la culture de l'entreprise, sa structure, le marché, la réglementation, les systèmes d'information imposés, la disponibilité des compétences.
+**Les facteurs environnementaux (EEF, enterprise environmental factors)** sont les conditions que tu **subis et dois prendre en compte** : la culture de l'entreprise, sa structure, le marché, la réglementation, les systèmes d'information imposés, la disponibilité des compétences.
 
-La distinction utile tient en une phrase : **les actifs t'aident, les facteurs te contraignent.** Et un réflexe d'examen en découle, souvent gagnant : devant un problème nouveau, la bonne première action est fréquemment de **consulter les actifs organisationnels** — les leçons apprises, un modèle existant, les archives d'un projet similaire — avant d'inventer une solution. Le PMI valorise de réutiliser ce que l'organisation sait déjà.
+La distinction utile tient en une phrase : **les actifs t'aident, les facteurs te contraignent.** Et un réflexe d'examen en découle, souvent gagnant : devant un problème nouveau, la bonne première action est fréquemment de **consulter les actifs organisationnels** (les leçons apprises, un modèle existant, les archives d'un projet similaire) avant d'inventer une solution. Le PMI valorise de réutiliser ce que l'organisation sait déjà.
 
 ## Le PMO, et pourquoi son type change la réponse
 
@@ -105,4 +105,4 @@ C'est le même mécanisme que le critère de réservation de ton examen, décid�
 4. Liste trois actifs organisationnels disponibles chez toi et trois facteurs environnementaux qui te contraignent. Vérifie que tu les utilises ou les prends en compte.
 5. Identifie le type de ton PMO, s'il y en a un. Vérifie que ta façon de travailler correspond à son niveau de contrôle.
 
-**Ressource** : PMI Study Hall, domaines People et Process — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, domaines People et Process : https://studyhall.pmi.org/login

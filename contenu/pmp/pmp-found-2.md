@@ -1,10 +1,10 @@
 Candidater au PMP n'est pas un formulaire, c'est une procédure avec des fenêtres de temps, des frais et des règles d'irréversibilité. Les connaître à l'avance évite de perdre de l'argent ou plusieurs mois.
 
-Les deux voies d'éligibilité — 36 mois d'expérience avec un diplôme de niveau licence, 60 mois sans — sont construites dans l'exercice d'application de cette leçon, avec le calcul des mois et le format de description attendu. Cette page traite ce que l'exercice ne couvre pas : ce que « diriger » veut dire pour le PMI, et la mécanique administrative de bout en bout.
+Les deux voies d'éligibilité (36 mois d'expérience avec un diplôme de niveau licence, 60 mois sans) sont construites dans l'exercice d'application de cette leçon, avec le calcul des mois et le format de description attendu. Cette page traite ce que l'exercice ne couvre pas : ce que « diriger » veut dire pour le PMI, et la mécanique administrative de bout en bout.
 
 ## Ce que « diriger un projet » signifie, et ce que ça exclut
 
-C'est le vrai filtre de l'éligibilité, et c'est là que les candidatures se font rejeter — pas sur l'arithmétique des mois.
+C'est le vrai filtre de l'éligibilité, et c'est là que les candidatures se font rejeter, pas sur l'arithmétique des mois.
 
 Le PMI ne demande pas d'avoir porté le titre de chef de projet. Il demande d'avoir **exercé les responsabilités** : cadrer le périmètre, construire et tenir un échéancier, coordonner des personnes, gérer des risques, communiquer avec les parties prenantes, arbitrer des changements. Quelqu'un dont la carte de visite dit « analyste » mais qui a fait tout cela est éligible. Quelqu'un dont le titre dit « chef de projet » mais qui n'a fait que du suivi de tâches ne l'est pas vraiment.
 
@@ -60,7 +60,7 @@ Quatre points de cette chaîne méritent attention, parce qu'ils coûtent cher q
 
 **Les trois tentatives sont dans cette même année.** Si tu échoues, tu peux repasser dans la période d'un an, en payant à chaque fois des frais de repassage réduits. Après **trois échecs**, il faut attendre **un an** avant de redéposer une candidature. C'est la vraie raison de ne pas tenter sa chance « pour voir à quoi ça ressemble ».
 
-**L'audit n'est pas une sanction.** Une part des candidatures est tirée au sort, indépendamment de leur contenu. Tu disposes alors de 90 jours pour fournir les justificatifs : attestations signées par un supérieur ou un collègue ayant connaissance du projet, copie du diplôme, certificat des 35 heures. Le traitement reprend ensuite en quelques jours. La seule chose qui rend un audit dangereux est un dossier inexact — ce que travaille le cas situationnel de cette leçon.
+**L'audit n'est pas une sanction.** Une part des candidatures est tirée au sort, indépendamment de leur contenu. Tu disposes alors de 90 jours pour fournir les justificatifs : attestations signées par un supérieur ou un collègue ayant connaissance du projet, copie du diplôme, certificat des 35 heures. Le traitement reprend ensuite en quelques jours. La seule chose qui rend un audit dangereux est un dossier inexact, ce que travaille le cas situationnel de cette leçon.
 
 ## L'arithmétique de l'adhésion
 
@@ -71,7 +71,7 @@ Sans adhesion : frais d'examen non-membre
 Avec adhesion : cotisation + frais d'examen membre
 ```
 
-L'écart entre le tarif membre et le tarif non-membre dépasse généralement le prix de la cotisation. L'adhésion se rembourse donc dès la première inscription, et elle apporte en plus l'accès numérique aux normes du PMI — dont le PMBOK et l'Agile Practice Guide — et le tarif membre sur les frais de repassage et de renouvellement.
+L'écart entre le tarif membre et le tarif non-membre dépasse généralement le prix de la cotisation. L'adhésion se rembourse donc dès la première inscription, et elle apporte en plus l'accès numérique aux normes du PMI, dont le PMBOK et l'Agile Practice Guide, et le tarif membre sur les frais de repassage et de renouvellement.
 
 L'ordre des opérations compte : **adhérer avant de payer l'examen.** L'inverse ne donne droit à aucun remboursement de la différence.
 
@@ -111,4 +111,4 @@ Garde le certificat dans un endroit que tu retrouveras. C'est la première pièc
 3. Retrouve dès maintenant ton certificat des 35 heures et vérifie qu'il mentionne le nombre d'heures. Si non, demande-le à l'organisme.
 4. Identifie pour chaque projet la personne qui pourrait signer une attestation, et vérifie que tu sais la joindre. Fais-le avant de déposer, pas pendant l'audit.
 
-**Ressource** : exigences officielles — https://www.pmi.org/certifications/project-management-pmp · le manuel du candidat, qui contient les règles de report et d'audit — https://www.pmi.org/certifications/certification-resources/handbooks
+**Ressource** : exigences officielles : https://www.pmi.org/certifications/project-management-pmp · le manuel du candidat, qui contient les règles de report et d'audit : https://www.pmi.org/certifications/certification-resources/handbooks

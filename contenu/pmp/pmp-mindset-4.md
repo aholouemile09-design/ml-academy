@@ -13,7 +13,7 @@ Toute question de ce type a quatre parties, et les confondre fait perdre du temp
 [4] OPTIONS     quatre actions, souvent toutes defendables
 ```
 
-**Le contexte est de l'information, pas du décor.** L'approche — prédictif, agile, hybride —, la phase, la structure organisationnelle, le type de PMO, la présence d'un Product Owner : chacun de ces éléments change la réponse. Quand une question précise « en approche agile », elle élimine les réponses qui passent par un comité de maîtrise des modifications. Quand elle précise « organisation fonctionnelle », elle élimine celles qui supposent que tu peux décider de l'affectation.
+**Le contexte est de l'information, pas du décor.** L'approche (prédictif, agile, hybride), la phase, la structure organisationnelle, le type de PMO, la présence d'un Product Owner : chacun de ces éléments change la réponse. Quand une question précise « en approche agile », elle élimine les réponses qui passent par un comité de maîtrise des modifications. Quand elle précise « organisation fonctionnelle », elle élimine celles qui supposent que tu peux décider de l'affectation.
 
 À l'inverse, beaucoup de détails sont du remplissage : le secteur d'activité, le nombre de personnes, le montant du budget sont souvent là pour rendre le scénario crédible. Le discernement vient avec la pratique, et le repère est utilitaire : **un élément de contexte qui n'élimine aucune option est du décor.**
 
@@ -36,9 +36,9 @@ Chaque formulation demande quelque chose de différent. Les reconnaître est le 
 
 Trois de ces lignes méritent un développement, parce qu'elles piègent même des candidats avancés.
 
-**« En premier » contre « la meilleure ».** Une question demandant la première action admet souvent une réponse modeste — demander, évaluer, consulter — alors que trois autres options décrivent des actions plus décisives et parfaitement correctes **plus tard**. Inversement, « la MEILLEURE » peut écarter une investigation déjà implicite pour choisir l'action qui traite la cause.
+**« En premier » contre « la meilleure ».** Une question demandant la première action admet souvent une réponse modeste (demander, évaluer, consulter) alors que trois autres options décrivent des actions plus décisives et parfaitement correctes **plus tard**. Inversement, « la MEILLEURE » peut écarter une investigation déjà implicite pour choisir l'action qui traite la cause.
 
-**« Le prochain » dépend de la position dans le scénario.** Si l'énoncé dit qu'on a déjà analysé l'écart, la réponse « analyser l'écart » devient fausse — non pas en soi, mais parce que c'est déjà fait. Lire ce que le scénario a déjà consommé est indispensable.
+**« Le prochain » dépend de la position dans le scénario.** Si l'énoncé dit qu'on a déjà analysé l'écart, la réponse « analyser l'écart » devient fausse, non pas en soi, mais parce que c'est déjà fait. Lire ce que le scénario a déjà consommé est indispensable.
 
 **« Qu'aurait-il fallu faire » inverse la temporalité.** La bonne réponse est en amont du problème : une pratique de planification, un registre tenu, une communication initiale. Proposer une correction est hors sujet.
 
@@ -46,13 +46,13 @@ Trois de ces lignes méritent un développement, parce qu'elles piègent même d
 
 La méthode qui fonctionne tient en trois gestes.
 
-**Lire la consigne avant le scénario.** Deux secondes pour savoir si on cherche une première action, un diagnostic ou une prévention — puis lire le contexte en sachant ce qu'on y cherche. Lire quatre paragraphes sans savoir ce qui est demandé oblige à les relire.
+**Lire la consigne avant le scénario.** Deux secondes pour savoir si on cherche une première action, un diagnostic ou une prévention, puis lire le contexte en sachant ce qu'on y cherche. Lire quatre paragraphes sans savoir ce qui est demandé oblige à les relire.
 
 **Repérer les mots de contexte en lisant.** L'approche, la phase, les rôles présents, la structure. Trois ou quatre mots suffisent, et ils éliminent souvent deux options avant même de les avoir lues.
 
 **Lire les quatre options en entier avant d'en choisir une.** C'est contre-intuitif sous pression, et c'est indispensable : la première option plausible oriente la lecture des suivantes. Les questions PMP sont construites pour que l'option B paraisse bonne jusqu'à ce qu'on lise C.
 
-Pour les **études de cas** de 2026 — un scénario long suivi de 3 à 5 questions —, l'ordre change : on lit le scénario **une seule fois, attentivement**, puis les questions. Relire les paragraphes avant chaque question fait lire le contexte quatre fois, et c'est la première source de dérapage horaire de ce format.
+Pour les **études de cas** de 2026 (un scénario long suivi de 3 à 5 questions), l'ordre change : on lit le scénario **une seule fois, attentivement**, puis les questions. Relire les paragraphes avant chaque question fait lire le contexte quatre fois, et c'est la première source de dérapage horaire de ce format.
 
 ## Trancher entre les deux dernières options
 
@@ -62,7 +62,7 @@ L'élimination laisse presque toujours deux réponses. C'est là que les points 
 
 **Le respect des rôles.** Si l'une des deux fait décider le chef de projet ce qui appartient au Product Owner, au sponsor, à l'équipe ou à un comité, elle est fausse. Celle qui **fait décider le bon acteur** gagne.
 
-**La trace et le processus.** Entre une action unilatérale et la même action passant par le circuit prévu — demande de changement, registre des risques, plan de communication —, le processus gagne. Non par bureaucratie : parce qu'il rend la décision traçable et partagée.
+**La trace et le processus.** Entre une action unilatérale et la même action passant par le circuit prévu (demande de changement, registre des risques, plan de communication), le processus gagne. Non par bureaucratie : parce qu'il rend la décision traçable et partagée.
 
 **La proactivité.** Entre attendre et agir à information égale, agir gagne. Entre informer tôt et informer quand on sera sûr, informer tôt gagne.
 
@@ -84,7 +84,7 @@ Six constructions reviennent, et les connaître évite des erreurs mécaniques.
 
 **L'option techniquement exacte mais hors rôle.** Elle décrit une bonne pratique réelle, exécutée par la mauvaise personne. C'est le distracteur le plus difficile.
 
-**La question à deux détentes.** L'énoncé décrit une situation déjà avancée — « après avoir analysé l'écart, vous constatez… ». La bonne réponse se situe à l'étape suivante, et toutes les options qui refont l'étape précédente sont fausses.
+**La question à deux détentes.** L'énoncé décrit une situation déjà avancée, « après avoir analysé l'écart, vous constatez… ». La bonne réponse se situe à l'étape suivante, et toutes les options qui refont l'étape précédente sont fausses.
 
 **Le scénario qui contient déjà la faute.** Parfois le chef de projet du scénario a mal agi, et la question demande quoi faire maintenant. La bonne réponse corrige la trajectoire, elle ne juge pas rétrospectivement.
 
@@ -96,7 +96,7 @@ Trois règles qui valent autant que la méthode d'analyse.
 
 **Jamais de case vide.** Il n'y a pas de points négatifs. Une réponse au hasard a une espérance non nulle, une absence de réponse vaut zéro.
 
-**Ne pas changer une réponse sans raison nouvelle.** Revenir sur une question marquée est utile si on a trouvé une information manquante — un énoncé ultérieur qui éclaire, un terme dont le sens revient. Changer par doute, sans élément nouveau, dégrade statistiquement le résultat.
+**Ne pas changer une réponse sans raison nouvelle.** Revenir sur une question marquée est utile si on a trouvé une information manquante : un énoncé ultérieur qui éclaire, un terme dont le sens revient. Changer par doute, sans élément nouveau, dégrade statistiquement le résultat.
 
 ## Au clavier
 
@@ -106,4 +106,4 @@ Trois règles qui valent autant que la méthode d'analyse.
 4. Entraîne-toi sur une étude de cas en lisant le scénario une seule fois, chronomètre en main. Mesure l'écart avec ta méthode habituelle.
 5. Repère dans une banque de questions trois options contenant un absolu. Vérifie si elles étaient fausses.
 
-**Ressource** : séries de questions corrigées avec le raisonnement explicité — David McLachlan https://www.youtube.com/playlist?list=PLEWFSKHjyrwywWx6mri0ooX5YVjDPrgX1 · PMI Study Hall, pour le mode mesure https://studyhall.pmi.org/login
+**Ressource** : séries de questions corrigées avec le raisonnement explicité, David McLachlan https://www.youtube.com/playlist?list=PLEWFSKHjyrwywWx6mri0ooX5YVjDPrgX1 · PMI Study Hall, pour le mode mesure https://studyhall.pmi.org/login

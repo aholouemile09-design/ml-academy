@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useParams } from "next/navigation";
 import { CERT_PREP, getCertPrep } from "@/lib/certPrep";
 import { useUserProgress as useProgress } from "@/lib/userProgress";
+import Icone from "@/components/Icone";
 
 const DIFFICULTY_LABELS = { 1: "Très facile", 2: "Facile", 3: "Moyen", 4: "Difficile", 5: "Expert" };
 const DIFF_COLORS = {
@@ -45,12 +46,12 @@ function QuizSection({ questions, certId }) {
     const pct = Math.round((finalScore / questions.length) * 100);
     return (
       <div className="text-center py-10">
-        <div className={`text-6xl font-extrabold mb-3 ${pct >= 80 ? "text-emerald-400" : pct >= 60 ? "text-amber-400" : "text-rose-400"}`}>
+        <div className={`text-6xl font-bold mb-3 ${pct >= 80 ? "text-emerald-400" : pct >= 60 ? "text-amber-400" : "text-rose-400"}`}>
           {pct}%
         </div>
         <p className="text-white font-bold text-xl mb-1">{finalScore}/{questions.length} bonnes réponses</p>
         <p className="text-slate-400 mb-6">
-          {pct >= 80 ? "🎯 Excellent ! Tu es prêt pour l'examen." : pct >= 60 ? "📚 Bon début — encore quelques révisions." : "🔁 Revois les concepts et réessaie."}
+          {pct >= 80 ? "Excellent ! Tu es prêt pour l'examen." : pct >= 60 ? "Bon début : encore quelques révisions." : "Revois les concepts et réessaie."}
         </p>
         <button onClick={() => { setCurrent(0); setSelected(null); setValidated(false); setScore(0); setFinished(false); }}
           className="btn-primary">
@@ -64,12 +65,12 @@ function QuizSection({ questions, certId }) {
     <div>
       <div className="flex items-center justify-between mb-4">
         <span className="text-sm text-slate-500">Question {current + 1} / {questions.length}</span>
-        <span className={`text-xs px-2 py-0.5 rounded-full border ${DIFF_COLORS[q.difficulty] || DIFF_COLORS.moyen}`}>
+        <span className={`text-xs px-2 py-0.5 rounded-md border ${DIFF_COLORS[q.difficulty] || DIFF_COLORS.moyen}`}>
           {q.difficulty}
         </span>
       </div>
       <div className="h-1.5 bg-ink-800 rounded-full mb-6 overflow-hidden">
-        <div className="h-full bg-gradient-to-r from-accent to-accent-cyan transition-all"
+        <div className="h-full bg-accent transition-colors"
           style={{ width: `${((current) / questions.length) * 100}%` }} />
       </div>
 
@@ -77,7 +78,7 @@ function QuizSection({ questions, certId }) {
 
       <div className="space-y-3 mb-6">
         {q.options.map((opt, i) => {
-          let cls = "card p-4 text-sm cursor-pointer transition-all border-2 text-left w-full ";
+          let cls = "card p-4 text-sm cursor-pointer transition-colors border-2 text-left w-full ";
           if (!validated) {
             cls += selected === i ? "border-accent bg-accent/10 text-white" : "border-ink-700 text-slate-300 hover:border-accent/50";
           } else {
@@ -87,7 +88,7 @@ function QuizSection({ questions, certId }) {
           }
           return (
             <button key={i} onClick={() => !validated && setSelected(i)} className={cls}>
-              <span className="font-mono text-xs mr-3 text-slate-500">{String.fromCharCode(65 + i)}.</span>
+              <span className="tabular-nums text-xs mr-3 text-slate-500">{String.fromCharCode(65 + i)}.</span>
               {opt}
             </button>
           );
@@ -97,7 +98,7 @@ function QuizSection({ questions, certId }) {
       {validated && (
         <div className="card p-4 mb-4 border-accent/20 bg-accent/5">
           <p className="text-sm text-slate-300 leading-relaxed">
-            <span className="font-bold text-white">💡 Explication : </span>{q.explanation}
+            <span className="font-bold text-white">Explication : </span>{q.explanation}
           </p>
         </div>
       )}
@@ -109,7 +110,7 @@ function QuizSection({ questions, certId }) {
           </button>
         ) : (
           <button onClick={next} className="btn-primary">
-            {current + 1 < questions.length ? "Question suivante →" : "Voir le résultat"}
+            {current + 1 < questions.length ? "Question suivante" : "Voir le résultat"}
           </button>
         )}
       </div>
@@ -132,24 +133,24 @@ export default function CertPrepPage() {
         <p className="text-slate-500 text-sm mb-6">
           Les préparations disponibles : {Object.values(CERT_PREP).map((p) => p.title).join(", ")}.
         </p>
-        <Link href="/certifications" className="btn-primary">← Retour aux certifications</Link>
+        <Link href="/certifications" className="btn-primary">Retour aux certifications</Link>
       </div>
     );
   }
 
   const quizScore = progress?.quizScores?.[`cert-${certId}`];
   const tabs = [
-    { id: "plan", label: "📅 Plan d'étude" },
-    { id: "topics", label: "📌 Topics clés" },
-    { id: "quiz", label: "🧪 Examens blancs" },
-    { id: "cheat", label: "📋 Fiches" },
-    { id: "tips", label: "💬 Conseils" },
+    { id: "plan", label: "Plan d'étude" },
+    { id: "topics", label: "Topics clés" },
+    { id: "quiz", label: "Examens blancs" },
+    { id: "cheat", label: "Fiches" },
+    { id: "tips", label: "Conseils" },
   ];
 
   const colorMap = {
     emerald: { ring: "ring-emerald-500/30", badge: "bg-emerald-500/10 text-emerald-400 border-emerald-500/30" },
-    blue: { ring: "ring-blue-500/30", badge: "bg-blue-500/10 text-blue-400 border-blue-500/30" },
-    purple: { ring: "ring-purple-500/30", badge: "bg-purple-500/10 text-purple-400 border-purple-500/30" },
+    blue: { ring: "ring-accent/30", badge: "bg-accent/10 text-accent-light border-accent/30" },
+    purple: { ring: "ring-accent/30", badge: "bg-accent/10 text-accent-light border-accent/30" },
     amber: { ring: "ring-amber-500/30", badge: "bg-amber-500/10 text-amber-400 border-amber-500/30" },
   };
   const colors = colorMap[cert.color] || colorMap.blue;
@@ -157,25 +158,24 @@ export default function CertPrepPage() {
   return (
     <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10">
       <Link href="/certifications" className="text-sm text-slate-500 hover:text-accent-light">
-        ← Certifications
+        Certifications
       </Link>
 
       {/* Header */}
       <div className={`card p-6 mt-4 mb-6 ring-1 ${colors.ring}`}>
         <div className="flex items-center gap-4 flex-wrap">
-          <span className="text-5xl">{cert.icon}</span>
           <div className="flex-1">
             <div className="flex items-center gap-3 flex-wrap mb-1">
-              <span className={`text-xs px-2 py-0.5 rounded-full border font-semibold ${colors.badge}`}>
+              <span className={`text-xs px-2 py-0.5 rounded-md border font-semibold ${colors.badge}`}>
                 {cert.provider}
               </span>
-              <span className="text-xs text-slate-500">⏱ {cert.duration}</span>
+              <span className="text-xs text-slate-500">{cert.duration}</span>
               <span className="text-xs text-slate-500">
-                Difficulté : {"★".repeat(cert.difficulty)}{"☆".repeat(5 - cert.difficulty)}
+                Difficulté : {cert.difficulty} sur 5
               </span>
             </div>
             <h1 className="text-2xl font-bold text-white">{cert.title}</h1>
-            <p className="text-sm text-slate-400 mt-1">Préparation complète — plan semaine par semaine, quiz style examen réel, fiches et conseils de réussite</p>
+            <p className="text-sm text-slate-400 mt-1">Préparation complète : plan semaine par semaine, quiz style examen réel, fiches et conseils de réussite</p>
           </div>
           <div className="flex flex-col items-end gap-2">
             {quizScore && (
@@ -186,7 +186,7 @@ export default function CertPrepPage() {
             )}
             <a href={cert.officialExamUrl} target="_blank" rel="noopener noreferrer"
               className="btn-primary text-sm">
-              S'inscrire à l'examen →
+              S'inscrire à l'examen
             </a>
           </div>
         </div>
@@ -217,16 +217,16 @@ export default function CertPrepPage() {
                 </div>
                 <div className="flex-1">
                   <h3 className="font-bold text-white">{week.theme}</h3>
-                  <span className="text-xs text-slate-500">⏱ ~{week.hours}h cette semaine</span>
+                  <span className="text-xs text-slate-500">~{week.hours}h cette semaine</span>
                 </div>
               </div>
 
               <div className="mb-4">
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-2">Objectifs</p>
+                <p className="text-sm text-slate-500 font-semibold mb-2">Objectifs</p>
                 <ul className="space-y-1">
                   {week.objectives.map((obj, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-slate-300">
-                      <span className="text-accent-light mt-0.5 shrink-0">✓</span>
+                      <span className="text-accent-light mt-0.5 shrink-0"><Icone nom="coche" /></span>
                       {obj}
                     </li>
                   ))}
@@ -234,19 +234,19 @@ export default function CertPrepPage() {
               </div>
 
               <div className="mb-4">
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-2">Ressources</p>
+                <p className="text-sm text-slate-500 font-semibold mb-2">Ressources</p>
                 <div className="flex flex-wrap gap-2">
                   {week.resources.map((r, i) => (
                     <a key={i} href={r.url} target="_blank" rel="noopener noreferrer"
-                      className="text-xs px-3 py-1 rounded-full border border-ink-700 text-accent-light hover:border-accent transition-colors">
-                      🔗 {r.label}
+                      className="text-xs px-3 py-1 rounded-md border border-ink-700 text-accent-light hover:border-accent transition-colors">
+                      {r.label}
                     </a>
                   ))}
                 </div>
               </div>
 
               <div className="bg-ink-950/60 rounded-xl p-3 border border-ink-700">
-                <p className="text-xs text-slate-500 uppercase font-semibold mb-1">Exercice de la semaine</p>
+                <p className="text-sm text-slate-500 font-semibold mb-1">Exercice de la semaine</p>
                 <p className="text-sm text-slate-300">{week.exercise}</p>
               </div>
             </div>
@@ -300,7 +300,7 @@ export default function CertPrepPage() {
         <div className="space-y-5">
           <div className="card p-4 bg-amber-500/5 border-amber-500/20">
             <p className="text-sm text-amber-300">
-              📌 Ces fiches sont un aide-mémoire pour la révision finale — pas un substitut au cours. Assure-toi de comprendre chaque ligne avant l'examen.
+              Ces fiches sont un aide-mémoire pour la révision finale, pas un substitut au cours. Assure-toi de comprendre chaque ligne avant l'examen.
             </p>
           </div>
           {cert.cheatsheet.map((section, i) => (
@@ -309,7 +309,7 @@ export default function CertPrepPage() {
               <div className="space-y-2">
                 {section.items.map((item, j) => (
                   <div key={j} className="flex items-start gap-2 p-2 rounded-lg bg-ink-950/60 border border-ink-700">
-                    <span className="text-accent-light text-xs mt-0.5 shrink-0 font-mono">›</span>
+                    <span className="text-accent-light text-xs mt-0.5 shrink-0 tabular-nums">›</span>
                     <code className="text-sm text-slate-300 font-mono leading-relaxed">{item}</code>
                   </div>
                 ))}
@@ -337,21 +337,21 @@ export default function CertPrepPage() {
           </div>
 
           <div className="card p-6 bg-accent/5 border-accent/20">
-            <h3 className="font-bold text-white mb-3">📐 Règle du 85%</h3>
+            <h3 className="font-bold text-white mb-3">Règle du 85%</h3>
             <p className="text-sm text-slate-400 leading-relaxed">
               Ne t'inscris à l'examen que lorsque tu obtiens <strong className="text-white">85% ou plus</strong> sur 3 examens blancs consécutifs.
-              En dessous, tu risques l'échec et des frais inutiles. Sois patient — une semaine de plus de préparation vaut mieux qu'une tentative ratée.
+              En dessous, tu risques l'échec et des frais inutiles. Sois patient : une semaine de plus de préparation vaut mieux qu'une tentative ratée.
             </p>
           </div>
 
           <div className="card p-6">
-            <h3 className="font-bold text-white mb-3">📅 Le jour de l'examen</h3>
+            <h3 className="font-bold text-white mb-3">Le jour de l'examen</h3>
             <ul className="space-y-2 text-sm text-slate-300">
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0">✓</span> Dors 8h la nuit avant — l'examen teste la mémorisation, pas l'endurance</li>
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0">✓</span> Lis chaque question entièrement avant de choisir une réponse</li>
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0">✓</span> Marque les questions incertaines et reviens à la fin</li>
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0">✓</span> Si tu hésites entre 2 réponses, élimine les 2 mauvaises d'abord</li>
-              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0">✓</span> Ne change pas tes premières réponses sauf si tu as une raison précise</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span> Dors 8h la nuit avant : l'examen teste la mémorisation, pas l'endurance</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span> Lis chaque question entièrement avant de choisir une réponse</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span> Marque les questions incertaines et reviens à la fin</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span> Si tu hésites entre 2 réponses, élimine les 2 mauvaises d'abord</li>
+              <li className="flex items-start gap-2"><span className="text-emerald-400 shrink-0"><Icone nom="coche" /></span> Ne change pas tes premières réponses sauf si tu as une raison précise</li>
             </ul>
           </div>
         </div>
