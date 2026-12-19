@@ -6,6 +6,7 @@ import { AVATAR_COLORS, AVATAR_OPTIONS, getAvatarEmoji } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/client";
 import { validatePassword, PASSWORD_MIN_LENGTH } from "@/lib/passwordPolicy";
 import PasswordStrength from "@/components/PasswordStrength";
+import PlanConseille from "@/components/PlanConseille";
 import Link from "next/link";
 
 export function ProfileAvatar({ profile, size = "lg" }) {
@@ -271,6 +272,8 @@ export default function ComptePage() {
           <Link href="/parcours" className="btn-secondary text-sm">Continuer le cours</Link>
         </div>
       </div>
+
+      <PlanConseille proposition={ctx.studyPlan?.proposition} />
 
       {editing ? (
         <form onSubmit={handleSave} className="card p-5 border-dashed border-ink-600 space-y-5">
