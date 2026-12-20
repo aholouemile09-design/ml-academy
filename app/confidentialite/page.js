@@ -1,5 +1,5 @@
 export const metadata = {
-  title: "Politique de confidentialité — CodeGraft Academy",
+  title: "Politique de confidentialité | CodeGraft Academy",
 };
 
 export default function ConfidentialitePage() {
@@ -8,7 +8,7 @@ export default function ConfidentialitePage() {
       <h1 className="text-3xl font-bold text-white">Politique de confidentialité</h1>
 
       <p className="text-sm text-amber-400 bg-amber-400/10 border border-amber-400/30 rounded-lg p-4">
-        ⚠️ Modèle générique à adapter avec un conseil juridique avant publication, notamment si le site cible des
+        Modèle générique à adapter avec un conseil juridique avant publication, notamment si le site cible des
         utilisateurs dans l'UE (RGPD).
       </p>
 
@@ -19,7 +19,7 @@ export default function ConfidentialitePage() {
           accéder depuis n'importe quel appareil. Ces données sont hébergées par notre prestataire technique
           Supabase (Supabase Inc., infrastructure cloud avec base de données PostgreSQL), localisé selon la région
           choisie pour le projet, et sont protégées par un contrôle d'accès strict (chaque utilisateur ne peut lire
-          ou modifier que ses propres données — politique de sécurité au niveau des lignes / RLS).
+          ou modifier que ses propres données, politique de sécurité au niveau des lignes / RLS).
         </p>
         <ul className="list-disc list-inside mt-2 space-y-1">
           <li>Adresse email et mot de passe (haché, jamais stocké en clair, géré par Supabase Auth)</li>

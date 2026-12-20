@@ -16,8 +16,8 @@ import LessonExercises from "@/components/LessonExercises";
 import FinalExercise from "@/components/FinalExercise";
 import ModuleSyllabus from "@/components/ModuleSyllabus";
 import LessonCompleteButton from "@/components/LessonCompleteButton";
-import PrincipesBandeau from "@/components/PrincipesBandeau";
 import ExamenBlanc from "@/components/ExamenBlanc";
+import Icone from "@/components/Icone";
 
 export default function PmpModulePage() {
   const { moduleId } = useParams();
@@ -51,21 +51,19 @@ export default function PmpModulePage() {
   return (
     <div className="max-w-6xl mx-auto px-4 sm:px-6 py-10">
       <Link href="/pmp" className="text-sm text-slate-500 hover:text-accent-light">
-        ← Parcours PMP
+        Parcours PMP
       </Link>
 
       <div className="flex items-center gap-4 mt-4 mb-8 flex-wrap">
-        <span className="text-4xl">{mod.icon}</span>
         <div>
           <h1 className="text-2xl sm:text-3xl font-bold text-white">{mod.title}</h1>
-          <span className={`inline-block mt-1 px-2 py-0.5 rounded-full border text-xs font-medium ${PMP_LEVELS[mod.level].badge} ${PMP_LEVELS[mod.level].color}`}>
+          <span className={`inline-block mt-2 px-2 py-0.5 rounded-md border text-xs font-medium ${PMP_LEVELS[mod.level].badge} ${PMP_LEVELS[mod.level].color}`}>
             {PMP_LEVELS[mod.level].label}
           </span>
         </div>
       </div>
 
       <div className="-mx-4 sm:-mx-6 mb-8">
-        <PrincipesBandeau />
       </div>
 
       {/* Syllabus : le problem set n'est masqué que si le module a un exercice
@@ -85,12 +83,12 @@ export default function PmpModulePage() {
               }`}
             >
               <div className="flex items-center gap-2">
-                <span>{isDone(l.id) ? "✅" : "○"}</span>
+                <Icone nom={isDone(l.id) ? "coche" : "cercle"} className={isDone(l.id) ? "text-accent-light" : "text-slate-600"} />
                 <span className="flex-1">{l.title}</span>
               </div>
               <div className="text-xs text-slate-600 mt-0.5 ml-6">
                 {l.duration}
-                {l.exercises?.length > 0 && <> · {l.exercises.length} exos</>}
+                {l.exercises?.length > 0 && <>, {l.exercises.length} exercices</>}
               </div>
             </button>
           ))}
@@ -103,9 +101,9 @@ export default function PmpModulePage() {
                   : "border-ink-700 text-slate-300 hover:border-emerald-500/50"
               }`}
             >
-              🎯 Examen blanc complet
+              Examen blanc complet
               <span className="block text-xs text-slate-500 font-normal mt-0.5">
-                180 questions · 240 minutes
+                180 questions, 240 minutes
               </span>
             </button>
           )}
@@ -119,7 +117,7 @@ export default function PmpModulePage() {
                   : "border-ink-700 text-slate-300 hover:border-emerald-500/50"
               }`}
             >
-              🎯 Exercice final
+              Exercice final
               <span className="block text-xs text-slate-500 font-normal mt-0.5">
                 Rassemble tout le module
               </span>
@@ -133,7 +131,7 @@ export default function PmpModulePage() {
                 view === "quiz" ? "border-accent bg-accent/10 text-white" : "border-ink-700 text-slate-300 hover:border-accent/50"
               }`}
             >
-              {isMock ? "📝 Série d'échauffement" : "📝 Quiz de validation"}
+              {isMock ? "Série d'échauffement" : "Quiz de validation"}
               {quiz && <span className="block text-xs text-slate-500 font-normal mt-0.5">Score : {quiz.score}/{quiz.total}</span>}
             </button>
           )}
@@ -153,7 +151,7 @@ export default function PmpModulePage() {
             <article className="card p-6 sm:p-8">
               <div className="flex items-center justify-between flex-wrap gap-3 mb-6">
                 <h2 className="text-xl font-bold text-white">{lesson.title}</h2>
-                <span className="text-xs text-slate-500">⏱ {lesson.duration}</span>
+                <span className="text-xs text-slate-500">{lesson.duration}</span>
               </div>
               <IllustrationLecon leconId={lesson.id} />
               <ContenuLecon piste="pmp" lecon={lesson.id} />
@@ -168,27 +166,20 @@ export default function PmpModulePage() {
                 />
                 {activeLesson + 1 < mod.lessons.length ? (
                   <button onClick={() => openLesson(activeLesson + 1)} className="btn-secondary">
-                    Leçon suivante →
+                    Leçon suivante
                   </button>
                 ) : mod.finalExercise ? (
                   <button onClick={() => setView("final")} className="btn-secondary">
-                    Passer à l'exercice final →
+                    Passer à l'exercice final
                   </button>
                 ) : mod.quiz?.length > 0 ? (
                   <button onClick={() => setView("quiz")} className="btn-secondary">
-                    {isMock ? "Passer à l'examen blanc →" : "Passer au quiz →"}
+                    {isMock ? "Passer à l'examen blanc" : "Passer au quiz"}
                   </button>
                 ) : null}
               </div>
             </article>
           )}
-
-          <div className="mt-6 card p-5 flex items-center gap-4">
-            <span className="text-2xl">🤖</span>
-            <p className="text-sm text-slate-400 flex-1">
-              Question sur cette leçon ? Clique sur <strong className="text-white">💬 Demander au tuteur</strong> en bas à droite.
-            </p>
-          </div>
         </div>
       </div>
       <LessonChat moduleTitle={mod.title} lessonTitle={lesson.title} piste="pmp" lecon={lesson.id} />

@@ -12,9 +12,9 @@
 
 Les **10 questions non notées** sont des questions en cours de calibrage, insérées pour mesurer leur difficulté sur une population réelle. Elles sont indiscernables des autres. La conséquence pratique est rassurante : une question qui te semble absurde ou hors sujet est peut-être simplement en test, et elle ne compte pas. Inutile de s'acharner dessus.
 
-Les **pauses sont irréversibles**. Une fois la section validée pour partir en pause, on ne peut plus revenir sur les questions précédentes. Il faut donc avoir répondu — ou au moins marqué avec une réponse enregistrée — à toutes les questions de la section avant de sortir.
+Les **pauses sont irréversibles**. Une fois la section validée pour partir en pause, on ne peut plus revenir sur les questions précédentes. Il faut donc avoir répondu, ou au moins marqué avec une réponse enregistrée, à toutes les questions de la section avant de sortir.
 
-La stratégie de temps qui découle de ces chiffres — rythme par question, jalons de contrôle, règle de blocage, marge finale — est construite dans l'exercice d'application de cette leçon.
+La stratégie de temps qui découle de ces chiffres (rythme par question, jalons de contrôle, règle de blocage, marge finale) est construite dans l'exercice d'application de cette leçon.
 
 ## Comment l'examen est noté
 
@@ -33,7 +33,7 @@ C'est le point le plus mal compris, et il change la façon d'aborder les questio
 
 Trois conséquences concrètes.
 
-**Un domaine faible peut couler un bon candidat.** Avec Business Environment à 26 % de l'examen, être en Needs Improvement dessus pèse lourd même avec deux Above Target ailleurs. C'est la raison du critère de réservation à double condition — une moyenne **et** un plancher par domaine — construit dans le module de préparation.
+**Un domaine faible peut couler un bon candidat.** Avec Business Environment à 26 % de l'examen, être en Needs Improvement dessus pèse lourd même avec deux Above Target ailleurs. C'est la raison du critère de réservation à double condition (une moyenne **et** un plancher par domaine) construit dans le module de préparation.
 
 **Il n'y a pas de points négatifs.** Une réponse au hasard a une espérance non nulle, une case vide vaut zéro. On ne laisse jamais une question sans réponse.
 
@@ -45,25 +45,25 @@ L'examen 2026 en utilise six. S'entraîner sur un seul format laisse découvrir 
 
 **Choix unique.** La majorité des questions. Une seule bonne réponse parmi quatre, et c'est là que vivent les distracteurs plausibles. Le mot décisif est souvent dans la question : *en premier*, *la MEILLEURE action*, *le prochain*, *la plus probable*.
 
-**Choix multiples.** L'énoncé précise combien de réponses sélectionner — « choisissez les trois ». Il n'y a **pas de point partiel** : trois bonnes sur trois demandées ou rien. La méthode est d'éliminer d'abord les options clairement fausses, puis de vérifier que le compte correspond exactement à ce qui est demandé.
+**Choix multiples.** L'énoncé précise combien de réponses sélectionner : « choisissez les trois ». Il n'y a **pas de point partiel** : trois bonnes sur trois demandées ou rien. La méthode est d'éliminer d'abord les options clairement fausses, puis de vérifier que le compte correspond exactement à ce qui est demandé.
 
 **Appariement.** Relier des éléments de deux colonnes : un terme à sa définition, une situation à l'approche adaptée, un artefact à la cérémonie qui le produit. On commence par les paires dont on est certain, ce qui réduit mécaniquement le champ des autres.
 
-**Points chauds.** Cliquer sur la bonne zone d'une image : une cellule d'un tableau de bord, un point d'une courbe, une case d'un organigramme. Il faut lire l'intégralité du visuel avant de cliquer — l'erreur est de cliquer sur le premier élément qui ressemble à la réponse.
+**Points chauds.** Cliquer sur la bonne zone d'une image : une cellule d'un tableau de bord, un point d'une courbe, une case d'un organigramme. Il faut lire l'intégralité du visuel avant de cliquer : l'erreur est de cliquer sur le premier élément qui ressemble à la réponse.
 
 **Listes déroulantes et textes à trous.** Compléter une phrase ou un tableau en choisissant dans des listes. Attention aux dépendances : le choix du premier trou contraint souvent les suivants, et il faut relire la phrase entière après remplissage.
 
 **Les études de cas, nouveauté 2026.** Un scénario de plusieurs paragraphes suivi de **3 à 5 questions liées**. La méthode est contre-intuitive mais décisive : lire le scénario **une seule fois, attentivement**, puis répondre aux questions sans y revenir en boucle. Relire les paragraphes avant chaque question fait lire le contexte quatre fois au lieu d'une, et c'est la principale source de dérapage horaire de ce format.
 
-**Les questions visuelles, autre nouveauté 2026.** Un burndown, un tableau Kanban, un radiateur d'information, un tableau de bord EVM à interpréter avant de répondre. Elles supposent de savoir lire ces objets, pas seulement de connaître leur nom — d'où l'importance des modules Agile et Process, qui les construisent.
+**Les questions visuelles, autre nouveauté 2026.** Un burndown, un tableau Kanban, un radiateur d'information, un tableau de bord EVM à interpréter avant de répondre. Elles supposent de savoir lire ces objets, pas seulement de connaître leur nom, d'où l'importance des modules Agile et Process, qui les construisent.
 
 ## Le jour J, centre ou domicile
 
 Deux modalités, mêmes règles de fond.
 
-**En centre Pearson VUE.** Arrivée en avance, pièce d'identité officielle avec photo dont le nom correspond **exactement** à celui du compte PMI — un prénom d'usage ou un accent manquant suffisent à faire refuser l'entrée. Aucun effet personnel dans la salle : tout va dans un casier, téléphone, montre, boisson comprise.
+**En centre Pearson VUE.** Arrivée en avance, pièce d'identité officielle avec photo dont le nom correspond **exactement** à celui du compte PMI : un prénom d'usage ou un accent manquant suffisent à faire refuser l'entrée. Aucun effet personnel dans la salle : tout va dans un casier, téléphone, montre, boisson comprise.
 
-**En ligne surveillé.** Une pièce fermée et isolée, personne d'autre, aucun bruit, bureau entièrement dégagé. Le surveillant demande un balayage de la pièce par webcam avant de commencer. Toute interruption — quelqu'un qui entre, un regard prolongé hors écran, parler à voix haute — peut invalider la session. La connexion et le matériel se testent **la veille**, pas le matin même.
+**En ligne surveillé.** Une pièce fermée et isolée, personne d'autre, aucun bruit, bureau entièrement dégagé. Le surveillant demande un balayage de la pièce par webcam avant de commencer. Toute interruption (quelqu'un qui entre, un regard prolongé hors écran, parler à voix haute) peut invalider la session. La connexion et le matériel se testent **la veille**, pas le matin même.
 
 Dans les deux cas, un **tableau blanc numérique** est disponible dans l'interface. C'est là qu'on pose les formules et les calculs d'EVM. S'y entraîner avant est utile : écrire à la souris est lent, et découvrir l'outil pendant un calcul coûte du temps.
 

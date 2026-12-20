@@ -31,7 +31,7 @@ Ton utilisateur Linux s'appelle `emilelinux`, le rôle PostgreSQL aussi : le sys
 Deux conséquences immédiates :
 
 - `psql -d coursesql -U quelquundautre` échoue, même avec le bon mot de passe, tant que la connexion est locale et en `peer`. Ce n'est pas le mot de passe qui est refusé, c'est la correspondance des noms.
-- Une connexion **par le réseau** — depuis Python sur `localhost:5432`, par exemple — ne passe pas par `peer` mais par une méthode à mot de passe (`scram-sha-256`). C'est là que le mot de passe du rôle sert.
+- Une connexion **par le réseau** (depuis Python sur `localhost:5432`, par exemple) ne passe pas par `peer` mais par une méthode à mot de passe (`scram-sha-256`). C'est là que le mot de passe du rôle sert.
 
 ### Rôles et bases
 
@@ -49,9 +49,9 @@ En production, la règle est d'avoir un rôle par application, avec le minimum d
 
 Au-delà de `INT`, `TEXT`, `NUMERIC` et `BOOLEAN`, PostgreSQL en a trois qui changent la vie d'un projet de données.
 
-**`TIMESTAMPTZ`** — un instant avec fuseau horaire. Utilise-le toujours plutôt que `TIMESTAMP` nu. Le jour où ton serveur est à Montréal, ta base à Toronto et ton utilisateur à Paris, seul le type avec fuseau donne une réponse qui a un sens. Un `TIMESTAMP` sans fuseau, c'est un nombre dont personne ne sait à quelle horloge il se rapporte.
+**`TIMESTAMPTZ`** : un instant avec fuseau horaire. Utilise-le toujours plutôt que `TIMESTAMP` nu. Le jour où ton serveur est à Montréal, ta base à Toronto et ton utilisateur à Paris, seul le type avec fuseau donne une réponse qui a un sens. Un `TIMESTAMP` sans fuseau, c'est un nombre dont personne ne sait à quelle horloge il se rapporte.
 
-**`JSONB`** — du JSON stocké sous forme binaire, et surtout **requêtable**. Parfait pour ce qui est irrégulier par nature : les features d'entrée d'un modèle, dont le nombre change d'une version à l'autre, ou les hyperparamètres d'un entraînement.
+**`JSONB`** : du JSON stocké sous forme binaire, et surtout **requêtable**. Parfait pour ce qui est irrégulier par nature : les features d'entrée d'un modèle, dont le nombre change d'une version à l'autre, ou les hyperparamètres d'un entraînement.
 
 ```sql
 CREATE TABLE predictions (
@@ -69,11 +69,11 @@ FROM predictions
 WHERE (entree->>'age')::int > 40;
 ```
 
-`->>` extrait une valeur en texte, `->` la garde en JSON. Le `::int` est une conversion de type — tout ce qui sort du JSON est du texte tant qu'on ne le convertit pas.
+`->>` extrait une valeur en texte, `->` la garde en JSON. Le `::int` est une conversion de type : tout ce qui sort du JSON est du texte tant qu'on ne le convertit pas.
 
 Un avertissement, parce que la facilité est un piège : `JSONB` sert à ce qui est **vraiment** variable. Y mettre des champs que tu connais à l'avance, c'est renoncer aux types, aux contraintes et aux index pour rien. Si la colonne existe toujours, fais-en une vraie colonne.
 
-**`GENERATED ALWAYS AS IDENTITY`** remplace `SERIAL` dans le SQL moderne. Même résultat, mais c'est la forme standard, et elle interdit d'écrire la valeur à la main — ce qui évite justement de désynchroniser le compteur.
+**`GENERATED ALWAYS AS IDENTITY`** remplace `SERIAL` dans le SQL moderne. Même résultat, mais c'est la forme standard, et elle interdit d'écrire la valeur à la main, ce qui évite justement de désynchroniser le compteur.
 
 ## Les contraintes : la validation qu'on ne contourne pas
 
@@ -96,12 +96,12 @@ CREATE TABLE commandes (
 
 Ce que chacune garantit :
 
-- `NOT NULL` — la valeur est obligatoire.
-- `CHECK` — une règle métier arbitraire. Un montant négatif devient impossible, pas simplement improbable.
-- `UNIQUE` — pas de doublon. C'est la seule façon correcte d'empêcher deux comptes avec le même e-mail : un `SELECT` préalable en Python ne suffit pas, deux requêtes simultanées peuvent passer le test toutes les deux avant que l'une n'écrive.
-- `REFERENCES clients(id)` — la **clé étrangère**. `client_id` doit désigner un client qui existe. Une commande orpheline devient impossible, et c'est exactement le genre de saleté qui ruine une jointure plus tard.
+- `NOT NULL` : la valeur est obligatoire.
+- `CHECK` : une règle métier arbitraire. Un montant négatif devient impossible, pas simplement improbable.
+- `UNIQUE`, pas de doublon. C'est la seule façon correcte d'empêcher deux comptes avec le même e-mail : un `SELECT` préalable en Python ne suffit pas, deux requêtes simultanées peuvent passer le test toutes les deux avant que l'une n'écrive.
+- `REFERENCES clients(id)` : la **clé étrangère**. `client_id` doit désigner un client qui existe. Une commande orpheline devient impossible, et c'est exactement le genre de saleté qui ruine une jointure plus tard.
 
-La clé étrangère sait aussi quoi faire quand le parent disparaît : `ON DELETE CASCADE` supprime les commandes avec le client, `ON DELETE RESTRICT` empêche de supprimer un client qui a des commandes. Choisir, c'est décider explicitement de ce qui doit arriver — au lieu de le découvrir.
+La clé étrangère sait aussi quoi faire quand le parent disparaît : `ON DELETE CASCADE` supprime les commandes avec le client, `ON DELETE RESTRICT` empêche de supprimer un client qui a des commandes. Choisir, c'est décider explicitement de ce qui doit arriver, au lieu de le découvrir.
 
 > Un `CHECK` de trois mots remplace des dizaines de lignes de validation éparpillées dans le code, et il tient même quand le code se trompe.
 
@@ -116,7 +116,7 @@ CREATE INDEX idx_predictions_modele ON predictions(modele);
 CREATE INDEX idx_predictions_date   ON predictions(cree_le);
 ```
 
-Ce n'est pas gratuit, et c'est la partie qu'on oublie : chaque index occupe de la place et doit être **mis à jour à chaque écriture**. Une table couverte d'index lit vite et écrit lentement. On indexe donc ce sur quoi on filtre, trie ou joint souvent — pas « au cas où ».
+Ce n'est pas gratuit, et c'est la partie qu'on oublie : chaque index occupe de la place et doit être **mis à jour à chaque écriture**. Une table couverte d'index lit vite et écrit lentement. On indexe donc ce sur quoi on filtre, trie ou joint souvent, pas « au cas où ».
 
 Les clés primaires sont indexées automatiquement. Les clés étrangères **ne le sont pas** en PostgreSQL : si tu joins souvent sur `commandes.client_id`, ajoute l'index toi-même.
 
@@ -127,7 +127,7 @@ EXPLAIN ANALYZE
 SELECT * FROM predictions WHERE modele = 'xgboost-v3';
 ```
 
-Cherche dans la sortie `Seq Scan` — la base a tout lu — ou `Index Scan` — elle a utilisé l'index. `EXPLAIN ANALYZE` exécute vraiment la requête et donne les temps réels. C'est le seul moyen honnête de parler de performance : une optimisation sans mesure avant/après est une croyance.
+Cherche dans la sortie `Seq Scan` (la base a tout lu) ou `Index Scan` : elle a utilisé l'index. `EXPLAIN ANALYZE` exécute vraiment la requête et donne les temps réels. C'est le seul moyen honnête de parler de performance : une optimisation sans mesure avant/après est une croyance.
 
 ## Se connecter depuis Python
 
@@ -143,7 +143,7 @@ with psycopg.connect("dbname=coursesql user=emilelinux host=localhost") as conn:
             print(nom, salaire)
 ```
 
-Le `with` ferme la connexion quoi qu'il arrive, y compris sur une exception — et valide la transaction en sortie, ou l'annule si une erreur est remontée.
+Le `with` ferme la connexion quoi qu'il arrive, y compris sur une exception, et valide la transaction en sortie, ou l'annule si une erreur est remontée.
 
 ### Le paramètre, et jamais la concaténation
 
@@ -163,9 +163,9 @@ La seconde forme n'est pas « la même chose en plus propre ». Elle est différ
 
 Trois précisions qui évitent les erreurs classiques :
 
-- Le marqueur est `%s` **quel que soit le type** — texte, entier, date. Ce n'est pas un format Python.
+- Le marqueur est `%s` **quel que soit le type** : texte, entier, date. Ce n'est pas un format Python.
 - Le second argument est un **tuple**. Pour une seule valeur, la virgule est obligatoire : `(nom,)` et non `(nom)`.
-- Un paramètre remplace une **valeur**, jamais un nom de table ou de colonne. Pour un `ORDER BY` dynamique, il faut une liste blanche de noms autorisés dans ton code Python — rien d'autre n'est sûr.
+- Un paramètre remplace une **valeur**, jamais un nom de table ou de colonne. Pour un `ORDER BY` dynamique, il faut une liste blanche de noms autorisés dans ton code Python : rien d'autre n'est sûr.
 
 ### Vers pandas
 
@@ -198,18 +198,18 @@ resultat = pd.read_sql(
 )
 ```
 
-La base est écrite en C, indexée, et travaille là où les données sont déjà. Faire voyager les lignes sur le réseau pour les agréger en mémoire est le gaspillage le plus courant d'un projet data — et celui qui fait planter un script le jour où la table grossit.
+La base est écrite en C, indexée, et travaille là où les données sont déjà. Faire voyager les lignes sur le réseau pour les agréger en mémoire est le gaspillage le plus courant d'un projet data, et celui qui fait planter un script le jour où la table grossit.
 
 Quand il faut vraiment tout lire, lis par morceaux : `pd.read_sql(..., chunksize=50_000)` rend un itérateur de DataFrames au lieu d'un bloc qui ne tient pas en mémoire.
 
 ## Au clavier, dans coursesql
 
-Un `.env` ou une variable d'environnement pour la chaîne de connexion, jamais un mot de passe écrit dans un `.py` — un secret qui part sur GitHub est un secret compromis, et l'effacer ensuite ne l'efface pas de l'historique.
+Un `.env` ou une variable d'environnement pour la chaîne de connexion, jamais un mot de passe écrit dans un `.py` : un secret qui part sur GitHub est un secret compromis, et l'effacer ensuite ne l'efface pas de l'historique.
 
 Trois choses à essayer, dans l'ordre :
 
 1. `\d commandes` dans `psql`, pour voir les contraintes et les index que la table porte déjà.
-2. `EXPLAIN ANALYZE` sur une requête filtrant `commandes.client_id`, avant puis après `CREATE INDEX`. Avec 16 lignes, le temps ne bougera pas et le plan, lui, peut changer — c'est le plan qu'il faut regarder.
+2. `EXPLAIN ANALYZE` sur une requête filtrant `commandes.client_id`, avant puis après `CREATE INDEX`. Avec 16 lignes, le temps ne bougera pas et le plan, lui, peut changer : c'est le plan qu'il faut regarder.
 3. Une connexion Python avec `psycopg`, une requête paramétrée, et le résultat dans un DataFrame.
 
-Et le piège du jour, qui n'a rien à voir avec SQL : depuis Python tu passes par le **réseau** (`host=localhost`), donc plus par `peer`. Si la connexion est refusée alors que `psql` fonctionne, c'est normal — c'est la méthode d'authentification qui change, pas tes identifiants.
+Et le piège du jour, qui n'a rien à voir avec SQL : depuis Python tu passes par le **réseau** (`host=localhost`), donc plus par `peer`. Si la connexion est refusée alors que `psql` fonctionne, c'est normal : c'est la méthode d'authentification qui change, pas tes identifiants.

@@ -53,7 +53,7 @@ export function Bouton({ variante = "principal", className = "", ...reste }: Bou
 }
 ```
 
-Trois choses se jouent dans ces lignes. L'intersection `&` ajoute tes props aux props natives. Le `...reste` les transmet toutes au `<button>`, y compris celles que tu n'avais pas prévues. Et `className` est extrait séparément pour être **combiné** au lieu d'être écrasé — sans ça, l'appelant qui passe une classe supprime les tiennes.
+Trois choses se jouent dans ces lignes. L'intersection `&` ajoute tes props aux props natives. Le `...reste` les transmet toutes au `<button>`, y compris celles que tu n'avais pas prévues. Et `className` est extrait séparément pour être **combiné** au lieu d'être écrasé, sans ça, l'appelant qui passe une classe supprime les tiennes.
 
 Les variantes du type, selon le besoin :
 
@@ -68,8 +68,8 @@ Les variantes du type, selon le besoin :
 ## `useState` : annoter, ou laisser inférer
 
 ```tsx
-const [n, setN] = useState(0);                      // number — inféré, parfait
-const [texte, setTexte] = useState("");             // string — parfait
+const [n, setN] = useState(0);                      // number : inféré, parfait
+const [texte, setTexte] = useState("");             // string : parfait
 const [lecons, setLecons] = useState<Lecon[]>([]);  // annotation NÉCESSAIRE
 const [choisi, setChoisi] = useState<Lecon | null>(null);   // idem
 ```
@@ -102,7 +102,7 @@ useEffect(() => { champ.current?.focus(); }, []);
 
 Le `?.` n'est pas de la superstition : au premier rendu, et après un démontage, `current` vaut bien `null`.
 
-Pour une valeur mutable qui survit aux rendus — un identifiant de minuteur, un compteur, la dernière valeur vue — il faut passer une valeur initiale autre que `null` seul, ou inclure `undefined` dans le type comme ci-dessus.
+Pour une valeur mutable qui survit aux rendus (un identifiant de minuteur, un compteur, la dernière valeur vue) il faut passer une valeur initiale autre que `null` seul, ou inclure `undefined` dans le type comme ci-dessus.
 
 ## Les événements : laisser inférer, sauf à extraire
 
@@ -122,7 +122,7 @@ function gererEnvoi(e: FormEvent<HTMLFormElement>) { e.preventDefault(); }
 function gererClic(e: MouseEvent<HTMLButtonElement>) { /* … */ }
 ```
 
-Deux pièges : le paramètre générique est l'élément **qui porte l'écouteur**, pas celui qui a été cliqué. Et ce sont les types de React — des événements synthétiques — pas ceux du DOM : importer `MouseEvent` depuis nulle part prend celui de la bibliothèque standard, et les deux ne sont pas compatibles. D'où l'import explicite depuis `"react"`.
+Deux pièges : le paramètre générique est l'élément **qui porte l'écouteur**, pas celui qui a été cliqué. Et ce sont les types de React (des événements synthétiques) pas ceux du DOM : importer `MouseEvent` depuis nulle part prend celui de la bibliothèque standard, et les deux ne sont pas compatibles. D'où l'import explicite depuis `"react"`.
 
 ## `useReducer` : là où le typage paye le plus
 
@@ -164,7 +164,7 @@ if (etat.statut === "succes")     return <Liste lecons={etat.lecons} />;
 return <Vide />;
 ```
 
-`etat.lecons` est inaccessible ailleurs que dans la branche `succes` — pas par discipline, parce que le type ne le contient pas. Deux booléens `chargement` et `erreur` auraient laissé exprimable « en chargement et en erreur avec des données », l'état incohérent qui finit toujours par arriver.
+`etat.lecons` est inaccessible ailleurs que dans la branche `succes`, pas par discipline, parce que le type ne le contient pas. Deux booléens `chargement` et `erreur` auraient laissé exprimable « en chargement et en erreur avec des données », l'état incohérent qui finit toujours par arriver.
 
 Et la quatrième branche est le rappel du module précédent : **succès mais vide** n'est pas une erreur et mérite son écran.
 
@@ -187,7 +187,7 @@ export function Liste<T>({ items, cle, rendre }: ListeProps<T>) {
 //                          ^ l est de type Lecon, déduit depuis items
 ```
 
-Un détail de syntaxe coûte souvent une demi-heure : dans un fichier `.tsx`, écrire une fonction fléchée générique `const f = <T>(x: T) => x` échoue, parce que l'analyseur lit `<T>` comme une balise JSX. La solution est une virgule : `const f = <T,>(x: T) => x`. Avec une déclaration `function`, le problème ne se pose pas — une raison de plus de la préférer pour les composants.
+Un détail de syntaxe coûte souvent une demi-heure : dans un fichier `.tsx`, écrire une fonction fléchée générique `const f = <T>(x: T) => x` échoue, parce que l'analyseur lit `<T>` comme une balise JSX. La solution est une virgule : `const f = <T,>(x: T) => x`. Avec une déclaration `function`, le problème ne se pose pas : une raison de plus de la préférer pour les composants.
 
 ## Un contexte sans `undefined` partout
 
@@ -245,7 +245,7 @@ export default async function Page({ params }: { params: Promise<{ moduleId: str
 
 Vérifie la version du projet avant de recopier un exemple trouvé en ligne : c'est l'incompatibilité la plus fréquente des tutoriels Next récents.
 
-Deux autres points utiles : une route d'API typée renvoie `NextResponse.json(donnees)` sans que le type de `donnees` ne soit vérifié contre quoi que ce soit — il n'y a pas de contrat partagé entre le serveur et le client, c'est à toi de le poser. Et une prop passée d'un composant serveur à un composant client doit être **sérialisable** : une fonction ou une classe passe la vérification TypeScript et échoue à l'exécution. Le type ne t'en avertira pas.
+Deux autres points utiles : une route d'API typée renvoie `NextResponse.json(donnees)` sans que le type de `donnees` ne soit vérifié contre quoi que ce soit ; il n'y a pas de contrat partagé entre le serveur et le client, c'est à toi de le poser. Et une prop passée d'un composant serveur à un composant client doit être **sérialisable** : une fonction ou une classe passe la vérification TypeScript et échoue à l'exécution. Le type ne t'en avertira pas.
 
 ## Au clavier
 
@@ -255,4 +255,4 @@ Deux autres points utiles : une route d'API typée renvoie `NextResponse.json(do
 4. Crée un contexte avec son *hook* de garde, puis appelle le *hook* hors du fournisseur et lis le message obtenu.
 5. Écris une fonction fléchée générique dans un fichier `.tsx` sans la virgule, et lis l'erreur de l'analyseur.
 
-**Ressources** : l'aide-mémoire React et TypeScript — https://react-typescript-cheatsheet.netlify.app · les types de React, à lire directement — https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts
+**Ressources** : l'aide-mémoire React et TypeScript : https://react-typescript-cheatsheet.netlify.app · les types de React, à lire directement : https://github.com/DefinitelyTyped/DefinitelyTyped/blob/master/types/react/index.d.ts

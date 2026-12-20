@@ -1,4 +1,4 @@
-`useEffect` n'est pas un cycle de vie. Ce n'est pas « le code qui s'exécute après le rendu » : c'est un mécanisme de **synchronisation avec un système extérieur à React** — un abonnement, un minuteur, une connexion, une API du navigateur.
+`useEffect` n'est pas un cycle de vie. Ce n'est pas « le code qui s'exécute après le rendu » : c'est un mécanisme de **synchronisation avec un système extérieur à React** (un abonnement, un minuteur, une connexion, une API du navigateur).
 
 La question à se poser avant d'en écrire un n'est donc pas « quand dois-je lancer ça ? » mais **« avec quel système extérieur suis-je en train de me synchroniser ? »**. Quand il n'y en a pas, l'effet est presque toujours de trop.
 
@@ -86,7 +86,7 @@ Sans ce nettoyage, deux problèmes se cumulent.
 
 **La fuite.** Un `setState` appelé après le démontage travaille pour rien et retient le composant en mémoire. Sur une page où l'on navigue beaucoup, cela s'accumule.
 
-Si l'annulation n'est pas possible — un calcul, une bibliothèque sans `signal` — le drapeau local fait l'affaire :
+Si l'annulation n'est pas possible (un calcul, une bibliothèque sans `signal`) le drapeau local fait l'affaire :
 
 ```jsx
 useEffect(() => {
@@ -155,9 +155,9 @@ const valeur = useMemo(() => ({ lecons, xp, terminer }), [lecons, xp, terminer])
 return <ContexteProgression.Provider value={valeur}>{children}</ContexteProgression.Provider>;
 ```
 
-**Séparer l'état des actions.** Les fonctions, elles, ne changent jamais ; les données changent souvent. Deux contextes — un pour les valeurs, un pour les fonctions stabilisées par `useCallback` — font que les composants qui n'ont besoin que d'un bouton ne se réaffichent plus du tout.
+**Séparer l'état des actions.** Les fonctions, elles, ne changent jamais ; les données changent souvent. Deux contextes (un pour les valeurs, un pour les fonctions stabilisées par `useCallback`) font que les composants qui n'ont besoin que d'un bouton ne se réaffichent plus du tout.
 
-Et la limite à garder en tête : **un contexte n'est pas un gestionnaire d'état.** Il transporte une valeur à travers l'arbre, c'est tout. Pour des données venues du serveur, il n'apporte ni cache, ni déduplication, ni revalidation — c'est le rôle d'une bibliothèque de chargement, ou d'un composant serveur.
+Et la limite à garder en tête : **un contexte n'est pas un gestionnaire d'état.** Il transporte une valeur à travers l'arbre, c'est tout. Pour des données venues du serveur, il n'apporte ni cache, ni déduplication, ni revalidation : c'est le rôle d'une bibliothèque de chargement, ou d'un composant serveur.
 
 ## Mémoriser, et quand ça ne sert à rien
 
@@ -177,7 +177,7 @@ Les trois ne servent que dans deux situations : un calcul réellement coûteux, 
 
 Partout ailleurs, ils coûtent plus qu'ils ne rapportent : une comparaison à chaque rendu, de la mémoire retenue, et surtout un tableau de dépendances de plus à maintenir juste. Mémoriser `const total = a + b` est une perte nette.
 
-Le piège classique est le `memo` inutile : il ne sert à rien si le parent passe une fonction en ligne ou un objet littéral, puisque la référence change à chaque fois. Un `memo` sans `useCallback` côté parent est un `memo` qui ne s'active jamais — et on croit avoir optimisé.
+Le piège classique est le `memo` inutile : il ne sert à rien si le parent passe une fonction en ligne ou un objet littéral, puisque la référence change à chaque fois. Un `memo` sans `useCallback` côté parent est un `memo` qui ne s'active jamais, et on croit avoir optimisé.
 
 Le compilateur React, en cours de déploiement dans l'écosystème, insère ces mémorisations automatiquement. Dans un projet qui l'active, écrire des `useMemo` à la main devient du bruit. Vérifie ce qu'utilise ton projet avant d'en semer partout.
 
@@ -185,11 +185,11 @@ Le compilateur React, en cours de déploiement dans l'écosystème, insère ces 
 
 **`useRef`** garde une valeur entre les rendus **sans** en déclencher. Pour un identifiant de minuteur, un nœud du DOM, la valeur précédente d'une prop. Ne jamais lire ou écrire une `ref` pendant le rendu : c'est une impureté, et React n'en garantit pas le moment.
 
-**`useLayoutEffect`** s'exécute après la mise à jour du DOM mais **avant** que le navigateur ne peigne. C'est ce qu'il faut pour mesurer un élément et le repositionner sans clignotement — une infobulle, un menu qui doit tenir dans l'écran. Il bloque la peinture, donc on ne s'en sert que pour ça. Et il ne s'exécute pas côté serveur, ce qui produit un avertissement en rendu serveur.
+**`useLayoutEffect`** s'exécute après la mise à jour du DOM mais **avant** que le navigateur ne peigne. C'est ce qu'il faut pour mesurer un élément et le repositionner sans clignotement : une infobulle, un menu qui doit tenir dans l'écran. Il bloque la peinture, donc on ne s'en sert que pour ça. Et il ne s'exécute pas côté serveur, ce qui produit un avertissement en rendu serveur.
 
 **`useId`** génère un identifiant stable, identique sur le serveur et sur le client. C'est la bonne réponse pour relier un `label` à son champ dans un composant réutilisable, là où un compteur ou un nombre aléatoire casserait l'hydratation.
 
-**`useSyncExternalStore`** abonne un composant à une source extérieure à React — un store maison, `localStorage` partagé entre onglets, l'état en ligne du navigateur — en garantissant la cohérence avec le rendu concurrent. C'est la primitive correcte pour ce que l'on bricole habituellement avec `useEffect` et `useState`.
+**`useSyncExternalStore`** abonne un composant à une source extérieure à React (un store maison, `localStorage` partagé entre onglets, l'état en ligne du navigateur) en garantissant la cohérence avec le rendu concurrent. C'est la primitive correcte pour ce que l'on bricole habituellement avec `useEffect` et `useState`.
 
 ## Mesurer avant d'optimiser
 
@@ -214,4 +214,4 @@ Et l'ordre compte : mesurer, corriger la cause, remesurer. Une optimisation non 
 5. Mets un `memo` sur un composant enfant et passe-lui une fonction en ligne. Vérifie avec le profileur qu'il se réaffiche quand même, puis ajoute `useCallback`.
 6. Active « Highlight updates » et tape dans un champ de recherche. Regarde ce qui clignote.
 
-**Ressources** : « Vous n'avez peut-être pas besoin d'un effet » — https://fr.react.dev/learn/you-might-not-need-an-effect · « Synchroniser avec les effets » — https://fr.react.dev/learn/synchronizing-with-effects
+**Ressources** : « Vous n'avez peut-être pas besoin d'un effet » : https://fr.react.dev/learn/you-might-not-need-an-effect · « Synchroniser avec les effets » : https://fr.react.dev/learn/synchronizing-with-effects

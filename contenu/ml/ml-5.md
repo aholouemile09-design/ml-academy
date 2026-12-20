@@ -1,12 +1,12 @@
 Sans étiquettes, il n'y a plus de bonne réponse à comparer. C'est ce qui rend l'apprentissage non supervisé à la fois plus libre et beaucoup plus facile à rater : rien dans le code ne signale qu'on a tort.
 
-La réduction de dimension par PCA est traitée au module Mathématiques, à la leçon sur la SVD — centrage, standardisation, variance expliquée cumulée, et l'obligation d'ajuster sur le train seul. Cette leçon porte sur le reste : les autres familles de clustering, les projections non linéaires et leurs mésusages, et la question qui gouverne tout, celle de l'évaluation.
+La réduction de dimension par PCA est traitée au module Mathématiques, à la leçon sur la SVD : centrage, standardisation, variance expliquée cumulée, et l'obligation d'ajuster sur le train seul. Cette leçon porte sur le reste : les autres familles de clustering, les projections non linéaires et leurs mésusages, et la question qui gouverne tout, celle de l'évaluation.
 
 ## Les métriques internes mesurent la géométrie, pas la vérité
 
 Commençons par là, parce que ça conditionne la lecture de tout le reste.
 
-Prenons deux croissants entrelacés — un jeu où la vraie structure est connue, ce qui permet de noter les algorithmes. On compare KMeans et DBSCAN par l'indice de Rand ajusté, qui mesure l'accord avec la vérité, et par la silhouette, qui ne regarde que la géométrie :
+Prenons deux croissants entrelacés : un jeu où la vraie structure est connue, ce qui permet de noter les algorithmes. On compare KMeans et DBSCAN par l'indice de Rand ajusté, qui mesure l'accord avec la vérité, et par la silhouette, qui ne regarde que la géométrie :
 
 | | accord avec la vérité (ARI) | silhouette |
 |---|---|---|
@@ -17,7 +17,7 @@ DBSCAN retrouve la vérité **parfaitement**. KMeans se trompe lourdement. Et la
 
 Ce n'est pas un défaut de la silhouette, c'est sa définition : elle récompense les groupes compacts et bien séparés, c'est-à-dire sphériques. Deux croissants entrelacés ne sont pas compacts, donc la bonne réponse obtient une mauvaise note.
 
-**La conséquence pratique est nette** : une métrique interne sert à choisir `k` à l'intérieur d'une même famille d'algorithmes, pas à choisir entre des algorithmes de géométries différentes. Pour ce second choix il n'existe pas de raccourci chiffré — il faut regarder les données et savoir ce qu'on cherche.
+**La conséquence pratique est nette** : une métrique interne sert à choisir `k` à l'intérieur d'une même famille d'algorithmes, pas à choisir entre des algorithmes de géométries différentes. Pour ce second choix il n'existe pas de raccourci chiffré : il faut regarder les données et savoir ce qu'on cherche.
 
 ### Et le repère à garder
 
@@ -36,8 +36,8 @@ Autour de 0,14 quel que soit `k`. C'est ton plancher : une silhouette dans ces e
 
 KMeans demande combien de groupes et suppose qu'ils sont des boules. DBSCAN ne demande ni l'un ni l'autre. Il part d'une définition locale :
 
-- `eps` — le rayon du voisinage
-- `min_samples` — le nombre de voisins requis dans ce rayon pour être un **point cœur**
+- `eps` : le rayon du voisinage
+- `min_samples` : le nombre de voisins requis dans ce rayon pour être un **point cœur**
 
 Un point cœur agrège tous ses voisins ; deux points cœurs voisins fusionnent leurs groupes. Un point qui n'est ni cœur ni voisin d'un cœur est déclaré **bruit**, et reçoit l'étiquette `-1`.
 
@@ -75,7 +75,7 @@ distances_triees = np.sort(d[:, -1])      # à tracer, et chercher le coude
 
 Au lieu de chercher une partition, on construit un **arbre d'emboîtements**. En ascendant : chaque point est un groupe, puis on fusionne à répétition les deux groupes les plus proches, jusqu'à n'en avoir qu'un.
 
-L'intérêt n'est pas la partition finale, c'est l'arbre — le **dendrogramme** — qui montre à quelle distance chaque fusion a eu lieu. On le coupe à la hauteur qu'on veut et on lit le nombre de groupes correspondant.
+L'intérêt n'est pas la partition finale, c'est l'arbre (le **dendrogramme**) qui montre à quelle distance chaque fusion a eu lieu. On le coupe à la hauteur qu'on veut et on lit le nombre de groupes correspondant.
 
 ```python
 from scipy.cluster.hierarchy import dendrogram, linkage, fcluster
@@ -96,13 +96,13 @@ Le paramètre qui compte est la **méthode de liaison**, c'est-à-dire la défin
 
 `ward` est le défaut raisonnable et se comporte comme KMeans. `single` est le seul à savoir suivre une forme allongée, au prix d'un effet de chaînage qui relie deux groupes distincts par un mince filet de points.
 
-**Quand le préférer à KMeans** : quand la hiérarchie elle-même est l'information — une taxonomie, des niveaux de regroupement successifs, des segments et des sous-segments. Et quand on veut voir plusieurs valeurs de `k` d'un seul calcul, puisqu'il suffit de couper l'arbre à différentes hauteurs.
+**Quand le préférer à KMeans** : quand la hiérarchie elle-même est l'information (une taxonomie, des niveaux de regroupement successifs, des segments et des sous-segments). Et quand on veut voir plusieurs valeurs de `k` d'un seul calcul, puisqu'il suffit de couper l'arbre à différentes hauteurs.
 
 **Le prix** : le coût est quadratique en mémoire comme en temps. Au-delà de quelques dizaines de milliers de lignes, il faut échantillonner.
 
 ## Les mélanges gaussiens : une appartenance qui peut être partielle
 
-KMeans affecte chaque point à un groupe, point final. Un mélange gaussien ajuste des gaussiennes — avec leur centre, leur forme et leur orientation — et donne pour chaque point une **probabilité d'appartenance à chaque groupe**.
+KMeans affecte chaque point à un groupe, point final. Un mélange gaussien ajuste des gaussiennes (avec leur centre, leur forme et leur orientation) et donne pour chaque point une **probabilité d'appartenance à chaque groupe**.
 
 ```python
 from sklearn.mixture import GaussianMixture
@@ -114,11 +114,11 @@ Deux gains sur KMeans.
 
 **Les groupes peuvent être allongés et orientés.** `covariance_type="full"` autorise chaque gaussienne à prendre son ellipse propre, là où KMeans n'impose que des boules de même taille.
 
-**L'incertitude est explicite.** Sur trois amas qui se chevauchent, 6 % des points ont une appartenance à moins de 80 % de certitude, et l'un d'eux donne `[0,000 0,506 0,494]` — il est littéralement à la frontière. KMeans l'aurait rangé dans le groupe 1 sans la moindre réserve.
+**L'incertitude est explicite.** Sur trois amas qui se chevauchent, 6 % des points ont une appartenance à moins de 80 % de certitude, et l'un d'eux donne `[0,000 0,506 0,494]` : il est littéralement à la frontière. KMeans l'aurait rangé dans le groupe 1 sans la moindre réserve.
 
 C'est précieux dès qu'une décision suit : on peut écarter les cas ambigus, ou les router vers une vérification humaine, au lieu de les traiter comme les autres.
 
-**Et un bonus de méthode** : comme le modèle est probabiliste, il a une vraisemblance, donc on peut choisir le nombre de composantes par **BIC** ou **AIC** — des critères qui pénalisent la complexité et ont un véritable minimum, là où la silhouette reste une mesure géométrique.
+**Et un bonus de méthode** : comme le modèle est probabiliste, il a une vraisemblance, donc on peut choisir le nombre de composantes par **BIC** ou **AIC** : des critères qui pénalisent la complexité et ont un véritable minimum, là où la silhouette reste une mesure géométrique.
 
 ```python
 bics = [GaussianMixture(k, random_state=0).fit(X).bic(X) for k in range(1, 11)]
@@ -184,7 +184,7 @@ distance au centre KMeans   précision = 0,940   rappel = 0,940
 
 **Les deux font aussi bien, et la méthode simple gagne même d'un cheveu.** Si tu attendais que la méthode dédiée écrase l'autre, c'est le bon moment pour retenir que ça ne va pas de soi : sur des données normales bien groupées et sphériques, la distance au centre est un excellent détecteur, et elle ne coûte rien de plus qu'un clustering déjà fait.
 
-L'écart apparaît ailleurs. La distance au centre hérite des hypothèses de KMeans : si les données normales ne sont pas sphériques, le seuil de distance rejette des points parfaitement normaux et accepte des anomalies logées dans un creux. `IsolationForest`, qui mesure la facilité à isoler un point par des découpages aléatoires, ne fait aucune hypothèse de forme — et passe donc à l'échelle en dimension, là où toute distance euclidienne se dégrade.
+L'écart apparaît ailleurs. La distance au centre hérite des hypothèses de KMeans : si les données normales ne sont pas sphériques, le seuil de distance rejette des points parfaitement normaux et accepte des anomalies logées dans un creux. `IsolationForest`, qui mesure la facilité à isoler un point par des découpages aléatoires, ne fait aucune hypothèse de forme, et passe donc à l'échelle en dimension, là où toute distance euclidienne se dégrade.
 
 ```python
 from sklearn.ensemble import IsolationForest

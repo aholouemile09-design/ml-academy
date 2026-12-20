@@ -1,6 +1,6 @@
 JavaScript a été conçu en dix jours, en 1995. Il en garde des bizarreries qu'on ne peut pas corriger sans casser le web entier, et qui sont donc là pour toujours. Les connaître n'est pas de la culture générale : c'est ce qui sépare un développeur qui débogue en dix minutes d'un qui y passe l'après-midi.
 
-Cette leçon couvre les mécanismes du langage. Les méthodes de tableaux, tu les pratiqueras dans les exercices — ici on regarde ce qui se passe en dessous.
+Cette leçon couvre les mécanismes du langage. Les méthodes de tableaux, tu les pratiqueras dans les exercices, ici on regarde ce qui se passe en dessous.
 
 ```javascript
 const nom = "Emile";
@@ -20,7 +20,7 @@ const message = `Bonjour ${nom}, ${age} ans`;
 La zone où une variable `let` existe sans être lisible s'appelle la **zone morte temporelle**. Y accéder lève une `ReferenceError`, et c'est une bonne nouvelle : avec `var`, la même erreur donnait silencieusement `undefined`, et le bug apparaissait trois fonctions plus loin.
 
 ```javascript
-console.log(a);   // undefined   — var est remontée et initialisée
+console.log(a);   // undefined : var est remontée et initialisée
 var a = 1;
 
 console.log(b);   // ReferenceError: Cannot access 'b' before initialization
@@ -35,21 +35,21 @@ config.theme = "clair";     // autorisé : on modifie l'objet, pas la liaison
 config = {};                // TypeError : on réaffecte la liaison
 ```
 
-Pour geler réellement : `Object.freeze(config)` — mais il est superficiel, les objets imbriqués restent modifiables.
+Pour geler réellement : `Object.freeze(config)`, mais il est superficiel, les objets imbriqués restent modifiables.
 
 La règle pratique : **`const` par défaut, `let` quand tu réaffectes, `var` jamais.** Ce n'est pas du purisme ; `const` documente au lecteur que la liaison ne changera pas, et c'est l'information utile dans 90 % des cas.
 
 ## Valeur ou référence : la source de bugs numéro un
 
-Les primitives — nombre, chaîne, booléen, `null`, `undefined`, symbole, grand entier — sont copiées **par valeur**. Les objets, les tableaux et les fonctions sont manipulés **par référence**.
+Les primitives (nombre, chaîne, booléen, `null`, `undefined`, symbole, grand entier) sont copiées **par valeur**. Les objets, les tableaux et les fonctions sont manipulés **par référence**.
 
 ```javascript
 let a = 1, b = a;  b = 2;
-console.log(a);                 // 1  — copie indépendante
+console.log(a);                 // 1 : copie indépendante
 
 const x = { n: 1 };
 const y = x;  y.n = 2;
-console.log(x.n);               // 2  — même objet, deux noms
+console.log(x.n);               // 2 : même objet, deux noms
 ```
 
 Ça paraît théorique jusqu'au jour où une fonction « lit » un objet et le modifie en passant :
@@ -71,7 +71,7 @@ const copie2     = Object.assign({}, original); // identique
 const profonde   = structuredClone(original);   // récursive, native, sans bibliothèque
 ```
 
-**La copie par décomposition est superficielle.** `{ ...original }` duplique le premier niveau, mais les objets imbriqués restent partagés : modifier `copie.adresse.ville` modifie aussi `original.adresse.ville`. `structuredClone` est la réponse native depuis 2022 — elle gère les dates, les `Map`, les `Set`, les références circulaires, mais pas les fonctions.
+**La copie par décomposition est superficielle.** `{ ...original }` duplique le premier niveau, mais les objets imbriqués restent partagés : modifier `copie.adresse.ville` modifie aussi `original.adresse.ville`. `structuredClone` est la réponse native depuis 2022 : elle gère les dates, les `Map`, les `Set`, les références circulaires, mais pas les fonctions.
 
 ## Les comparaisons, et pourquoi `==` est interdit
 
@@ -87,11 +87,11 @@ null == 0         // false   (mais null >= 0 est true)
 NaN == NaN        // false
 ```
 
-**Utilise `===` toujours.** Il compare sans convertir, et toutes les lignes ci-dessus deviennent `false` — ce qui est le comportement attendu. La seule exception tolérée est `x == null`, qui teste `null` **ou** `undefined` en une fois, un raccourci répandu et sans piège.
+**Utilise `===` toujours.** Il compare sans convertir, et toutes les lignes ci-dessus deviennent `false`, ce qui est le comportement attendu. La seule exception tolérée est `x == null`, qui teste `null` **ou** `undefined` en une fois, un raccourci répandu et sans piège.
 
 Deux valeurs méritent leur paragraphe :
 
-**`NaN` n'est égal à rien, pas même à lui-même.** C'est pour ça qu'on le teste avec `Number.isNaN(x)` — et non avec le vieux `isNaN(x)`, qui convertit d'abord et répond `true` pour `isNaN("abc")`.
+**`NaN` n'est égal à rien, pas même à lui-même.** C'est pour ça qu'on le teste avec `Number.isNaN(x)`, et non avec le vieux `isNaN(x)`, qui convertit d'abord et répond `true` pour `isNaN("abc")`.
 
 **`typeof null` vaut `"object"`.** C'est un bug de 1995 que corriger casserait trop de sites. Pour distinguer un vrai objet : `typeof x === "object" && x !== null`.
 
@@ -103,11 +103,11 @@ Deux valeurs méritent leur paragraphe :
 | `0.1 + 0.2` | `0.30000000000000004` | Flottants IEEE 754, comme en Python |
 | `[10, 9, 1].sort()` | `[1, 10, 9]` | `sort()` compare les **chaînes** par défaut |
 
-Ce dernier point vaut une alerte : `sort()` sans comparateur convertit chaque élément en chaîne, donc `"10" < "9"`. Pour des nombres, il faut toujours `sort((a, b) => a - b)`. Et `sort()` **modifie le tableau d'origine** — depuis 2023, `toSorted()` en renvoie une copie triée.
+Ce dernier point vaut une alerte : `sort()` sans comparateur convertit chaque élément en chaîne, donc `"10" < "9"`. Pour des nombres, il faut toujours `sort((a, b) => a - b)`. Et `sort()` **modifie le tableau d'origine** : depuis 2023, `toSorted()` en renvoie une copie triée.
 
 ## Ce qui est faux, et `||` contre `??`
 
-Six valeurs sont fausses dans un test : `false`, `0`, `""`, `null`, `undefined`, `NaN`. Tout le reste est vrai, y compris `[]` et `{}` — un tableau vide est **vrai**, ce qui surprend en venant de Python.
+Six valeurs sont fausses dans un test : `false`, `0`, `""`, `null`, `undefined`, `NaN`. Tout le reste est vrai, y compris `[]` et `{}` : un tableau vide est **vrai**, ce qui surprend en venant de Python.
 
 D'où le piège le plus coûteux du langage :
 
@@ -170,10 +170,10 @@ Le piège historique des fermetures est lié à `var` :
 
 ```javascript
 for (var i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
-// 3 3 3 — une seule variable i, partagée, qui vaut 3 à la fin
+// 3 3 3 : une seule variable i, partagée, qui vaut 3 à la fin
 
 for (let i = 0; i < 3; i++) setTimeout(() => console.log(i), 0);
-// 0 1 2 — let crée une liaison par tour de boucle
+// 0 1 2 : let crée une liaison par tour de boucle
 ```
 
 C'est la raison la plus concrète de ne plus jamais écrire `var`.
@@ -204,7 +204,7 @@ bouton.addEventListener("click", compteur.increment);   // même problème
 
 Détacher une méthode de son objet lui fait perdre son `this`. C'est l'erreur la plus fréquente avec les écouteurs d'événements et les passages de callback.
 
-**Une fonction fléchée n'a pas de `this` à elle** : elle utilise celui du contexte où elle a été écrite, et plus rien ne peut le changer — ni `call`, ni `bind`, ni la façon de l'appeler. D'où la solution :
+**Une fonction fléchée n'a pas de `this` à elle** : elle utilise celui du contexte où elle a été écrite, et plus rien ne peut le changer, ni `call`, ni `bind`, ni la façon de l'appeler. D'où la solution :
 
 ```javascript
 bouton.addEventListener("click", () => compteur.increment());
@@ -212,7 +212,7 @@ bouton.addEventListener("click", () => compteur.increment());
 bouton.addEventListener("click", compteur.increment.bind(compteur));
 ```
 
-Et la contrepartie, qui surprend dans l'autre sens : dans un écouteur d'événement, une fonction classique reçoit l'élément dans `this`, une fonction fléchée non. Quand tu veux l'élément, prends `e.currentTarget` — il marche dans les deux cas, et il est explicite.
+Et la contrepartie, qui surprend dans l'autre sens : dans un écouteur d'événement, une fonction classique reçoit l'élément dans `this`, une fonction fléchée non. Quand tu veux l'élément, prends `e.currentTarget` : il marche dans les deux cas, et il est explicite.
 
 ## Muter ou non : le tableau à connaître
 
@@ -230,7 +230,7 @@ Sur les objets, le trio à connaître :
 ```javascript
 Object.keys(o);      // ["a", "b"]
 Object.values(o);    // [1, 2]
-Object.entries(o);   // [["a", 1], ["b", 2]]   — itérable, donc filtrable et mappable
+Object.entries(o);   // [["a", 1], ["b", 2]] : itérable, donc filtrable et mappable
 Object.fromEntries(paires);                    // l'opération inverse
 ```
 
@@ -252,7 +252,7 @@ const { MODULES } = await import("./curriculum.js");   // import dynamique, pare
 
 Quatre propriétés qui ne se devinent pas :
 
-**Les imports sont remontés et évalués avant tout le reste du fichier.** Un `import` placé en bas du fichier s'exécute quand même en premier. C'est aussi pourquoi un chemin d'import ne peut pas être une variable — sauf avec `import()` dynamique, qui renvoie une promesse et sert au chargement paresseux.
+**Les imports sont remontés et évalués avant tout le reste du fichier.** Un `import` placé en bas du fichier s'exécute quand même en premier. C'est aussi pourquoi un chemin d'import ne peut pas être une variable, sauf avec `import()` dynamique, qui renvoie une promesse et sert au chargement paresseux.
 
 **Les imports sont des liaisons vivantes, pas des copies.** Si le module exportateur réaffecte sa variable, l'importateur voit la nouvelle valeur. C'est l'inverse de `require` en CommonJS.
 
@@ -301,4 +301,4 @@ Depuis 2022, `new Error("…", { cause: erreurOriginale })` permet de ré-emball
 4. Crée un objet avec une méthode qui utilise `this`, passe cette méthode à `setTimeout`, et observe l'erreur. Corrige de deux façons différentes.
 5. Fais `const b = { ...a }` sur un objet contenant un objet imbriqué, modifie l'imbriqué dans `b`, et vérifie `a`.
 
-**Ressources** : javascript.info, le meilleur cours gratuit et de loin — https://javascript.info · la référence JavaScript de MDN — https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference
+**Ressources** : javascript.info, le meilleur cours gratuit et de loin : https://javascript.info · la référence JavaScript de MDN : https://developer.mozilla.org/fr/docs/Web/JavaScript/Reference

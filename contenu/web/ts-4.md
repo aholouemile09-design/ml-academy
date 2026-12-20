@@ -1,4 +1,4 @@
-Côté serveur, TypeScript rencontre sa limite : **les types disparaissent à la compilation**, et tout ce qui entre dans le programme entre sans type. Une requête HTTP, une variable d'environnement, une réponse d'API tierce, une ligne de base de données — rien de tout cela n'est vérifié par le compilateur, quoi que dise l'annotation.
+Côté serveur, TypeScript rencontre sa limite : **les types disparaissent à la compilation**, et tout ce qui entre dans le programme entre sans type. Une requête HTTP, une variable d'environnement, une réponse d'API tierce, une ligne de base de données : rien de tout cela n'est vérifié par le compilateur, quoi que dise l'annotation.
 
 La formule à garder : **TypeScript protège le code à la compilation, un schéma protège les données à l'exécution.** Cette leçon porte sur la seconde moitié.
 
@@ -33,7 +33,7 @@ type Inscription = z.infer<typeof Inscription>;   // le type, dérivé du schém
 
 Trois options méritent une explication.
 
-**`module: "NodeNext"`** fait coller TypeScript au comportement réel de Node, qui décide du système de modules d'après le `"type"` du `package.json`. C'est aussi ce qui impose, en mode ESM, d'écrire les extensions dans les imports : `import { x } from "./outils.js"` — avec `.js`, même si le fichier source est un `.ts`, parce que l'import est résolu après compilation. C'est contre-intuitif et c'est la première erreur de tout projet Node en ESM.
+**`module: "NodeNext"`** fait coller TypeScript au comportement réel de Node, qui décide du système de modules d'après le `"type"` du `package.json`. C'est aussi ce qui impose, en mode ESM, d'écrire les extensions dans les imports : `import { x } from "./outils.js"`, avec `.js`, même si le fichier source est un `.ts`, parce que l'import est résolu après compilation. C'est contre-intuitif et c'est la première erreur de tout projet Node en ESM.
 
 **`verbatimModuleSyntax`** oblige à distinguer les imports de types :
 
@@ -46,7 +46,7 @@ Sans cette distinction, un import de type peut laisser un `require` vers un fich
 
 **`skipLibCheck`** saute la vérification des fichiers de déclaration des dépendances. Ce n'est pas de la paresse : les erreurs qu'on y trouve viennent du code des autres, on ne peut pas les corriger, et la compilation est nettement plus rapide.
 
-Pour l'exécution en développement, trois approches, de la plus simple à la plus contrôlée : les versions récentes de Node savent **retirer les types nativement** et exécuter un `.ts` directement ; `tsx` fait la même chose partout avec un rechargement à chaud ; et un `tsc` en amont produit du JavaScript qu'on déploie. En production, on déploie du JavaScript compilé — pas de compilateur sur le serveur.
+Pour l'exécution en développement, trois approches, de la plus simple à la plus contrôlée : les versions récentes de Node savent **retirer les types nativement** et exécuter un `.ts` directement ; `tsx` fait la même chose partout avec un rechargement à chaud ; et un `tsc` en amont produit du JavaScript qu'on déploie. En production, on déploie du JavaScript compilé, pas de compilateur sur le serveur.
 
 Enfin, les types des bibliothèques : beaucoup les embarquent, les autres passent par un paquet `@types/…` maintenu par la communauté. Si l'import échoue avec « Could not find a declaration file », c'est ce paquet qui manque.
 
@@ -97,11 +97,11 @@ const Paiement = z.discriminatedUnion("moyen", [
 ]);
 ```
 
-Zod choisit le bon schéma d'après le discriminant, et les messages d'erreur restent lisibles — là où un `z.union` simple renvoie l'échec de toutes les branches.
+Zod choisit le bon schéma d'après le discriminant, et les messages d'erreur restent lisibles, là où un `z.union` simple renvoie l'échec de toutes les branches.
 
 ## `.strict()`, et ce qu'il révèle
 
-Par défaut, Zod **ignore silencieusement** les champs non déclarés : un corps contenant `{ email, motDePasse, role: "admin" }` passe la validation, et `role` disparaît simplement du résultat. C'est sûr tant qu'on utilise la sortie de `parse` — et dangereux si on continue d'utiliser l'objet d'origine.
+Par défaut, Zod **ignore silencieusement** les champs non déclarés : un corps contenant `{ email, motDePasse, role: "admin" }` passe la validation, et `role` disparaît simplement du résultat. C'est sûr tant qu'on utilise la sortie de `parse`, et dangereux si on continue d'utiliser l'objet d'origine.
 
 `.strict()` rejette ces champs au lieu de les ignorer. C'est préférable sur toute entrée publique : un champ inattendu est rarement innocent, et le signaler vaut mieux que le masquer. Pour les cas où des champs supplémentaires sont normaux, `.passthrough()` les conserve explicitement.
 
@@ -205,7 +205,7 @@ On peut aussi faire appliquer la règle par un schéma de sortie : `UtilisateurP
 
 ## Les erreurs, du `catch` à la réponse
 
-Avec `useUnknownInCatchVariables` — inclus dans `strict` — la variable du `catch` est `unknown`, ce qui force à la rétrécir :
+Avec `useUnknownInCatchVariables`, inclus dans `strict`, la variable du `catch` est `unknown`, ce qui force à la rétrécir :
 
 ```typescript
 try {
@@ -232,7 +232,7 @@ Et un message d'erreur de base de données contient souvent un nom de table, un 
 | À la frontière | Un schéma exécuté. Zod, et rien d'autre |
 | Au-delà de la frontière | Rien. Toute donnée est hostile jusqu'à preuve du contraire |
 
-Un seul schéma couvre les deux premières colonnes, grâce à `z.infer` : une déclaration produit la validation **et** le type. Écrire une interface à côté du schéma crée deux sources de vérité qui divergeront à la première évolution, en silence — c'est précisément ce que `z.infer` existe pour éviter.
+Un seul schéma couvre les deux premières colonnes, grâce à `z.infer` : une déclaration produit la validation **et** le type. Écrire une interface à côté du schéma crée deux sources de vérité qui divergeront à la première évolution, en silence : c'est précisément ce que `z.infer` existe pour éviter.
 
 ## Au clavier
 
@@ -242,4 +242,4 @@ Un seul schéma couvre les deux premières colonnes, grâce à `z.infer` : une d
 4. Écris une fonction qui renvoie un enregistrement de base via `Omit`, inspecte la réponse JSON réelle, et vérifie que le champ exclu y est bien présent.
 5. Fais échouer une requête de base de données et regarde ce que ton API renvoie. Si le message contient un nom de table, corrige.
 
-**Ressources** : la documentation de Zod — https://zod.dev · le manuel TypeScript pour Node, modules et résolution — https://www.typescriptlang.org/docs/handbook/modules/reference.html
+**Ressources** : la documentation de Zod : https://zod.dev · le manuel TypeScript pour Node, modules et résolution : https://www.typescriptlang.org/docs/handbook/modules/reference.html

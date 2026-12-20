@@ -2,19 +2,19 @@ ARIMA (*AutoRegressive Integrated Moving Average*) est le modèle statistique de
 
 ## Les trois mécanismes, et la différence entre AR et MA
 
-**AR(p) — autorégression.** La valeur du moment se régresse sur ses propres valeurs passées :
+**AR(p) : autorégression.** La valeur du moment se régresse sur ses propres valeurs passées :
 
 ```
 y[t] = c + φ₁·y[t−1] + φ₂·y[t−2] + … + φₚ·y[t−p] + ε[t]
 ```
 
-**MA(q) — moyenne mobile.** La valeur se régresse sur les **erreurs** passées :
+**MA(q) : moyenne mobile.** La valeur se régresse sur les **erreurs** passées :
 
 ```
 y[t] = μ + ε[t] + θ₁·ε[t−1] + … + θ_q·ε[t−q]
 ```
 
-**I(d) — intégration.** On ne modélise pas `y` mais sa différence d'ordre `d`, puis on recompose.
+**I(d) : intégration.** On ne modélise pas `y` mais sa différence d'ordre `d`, puis on recompose.
 
 | Paramètre | Signification | Où le lire |
 |---|---|---|
@@ -26,7 +26,7 @@ La différence entre AR et MA n'est pas cosmétique, et elle explique un comport
 
 Conséquence directe : un AR pur s'estime par moindres carrés ordinaires, alors qu'un modèle contenant une partie MA **n'a pas de solution analytique** et demande un maximum de vraisemblance itératif. C'est pour ça qu'un `q` élevé coûte cher en temps, lève des avertissements de convergence, et donne parfois des coefficients instables d'un ajustement à l'autre.
 
-## À long horizon, un ARIMA ne prévoit presque rien — et c'est `d` qui décide quoi
+## À long horizon, un ARIMA ne prévoit presque rien : et c'est `d` qui décide quoi
 
 Voilà le point le plus utile de la leçon, et il est presque toujours absent des tutoriels.
 
@@ -52,7 +52,7 @@ h= 20  largeur IC95 = 6,293
 h=200  largeur IC95 = 6,293
 ```
 
-La valeur du plateau est `2 × 1,96 × σ / √(1 − φ²)` = 6,293 avec les coefficients estimés — exactement la largeur mesurée. Autrement dit : **au-delà d'une trentaine de pas, le modèle dit « la moyenne, à plus ou moins l'écart-type historique »**, ce que n'importe qui pouvait dire sans lui.
+La valeur du plateau est `2 × 1,96 × σ / √(1 − φ²)` = 6,293 avec les coefficients estimés, exactement la largeur mesurée. Autrement dit : **au-delà d'une trentaine de pas, le modèle dit « la moyenne, à plus ou moins l'écart-type historique »**, ce que n'importe qui pouvait dire sans lui.
 
 **Avec `d = 1`, la prévision est plate au niveau de la dernière valeur.** Un ARIMA(0,1,0) est une marche aléatoire :
 
@@ -80,7 +80,7 @@ ARIMA(serie, order=(0,1,0), trend="n")   # plat   : h=1 191,60   h=50 191,60
 ARIMA(serie, order=(0,1,0), trend="t")   # droite : h=1 191,90   h=50 206,93
 ```
 
-**Retiens la conséquence pratique** : le choix de `d` n'est pas qu'une formalité de stationnarité, **il fixe la forme de ta prévision à long terme** — retour à la moyenne, plateau à la dernière valeur, ou droite. Si cette forme ne correspond pas à ce que tu sais de ton métier, aucun réglage de `p` et `q` ne la corrigera.
+**Retiens la conséquence pratique** : le choix de `d` n'est pas qu'une formalité de stationnarité, **il fixe la forme de ta prévision à long terme** : retour à la moyenne, plateau à la dernière valeur, ou droite. Si cette forme ne correspond pas à ce que tu sais de ton métier, aucun réglage de `p` et `q` ne la corrigera.
 
 ## L'AIC ne compare pas des modèles de `d` différents
 
@@ -93,7 +93,7 @@ ARIMA(1,1,0)  AIC = 1174.37   nobs = 400
 
 La tentation est de conclure que `d=0` est meilleur de 36 points d'AIC. C'est invalide : **la vraisemblance du second modèle est celle de la série différenciée**, pas celle de la série de départ. Les deux nombres décrivent la probabilité de deux variables aléatoires différentes, et leur écart ne mesure rien.
 
-Le piège est d'autant plus efficace que statsmodels affiche `nobs = 400` dans les deux cas — aucun signal visible ne distingue les deux situations.
+Le piège est d'autant plus efficace que statsmodels affiche `nobs = 400` dans les deux cas : aucun signal visible ne distingue les deux situations.
 
 **La procédure correcte, et c'est celle qu'`auto_arima` applique en interne** : fixer `d` d'abord, par les tests de stationnarité et la lecture de l'ACF ; **ensuite seulement** comparer les `(p, q)` par AIC, à `d` constant. D'où une règle d'usage : ne donne jamais à une recherche automatique une grille qui balaie `d` en même temps que `p` et `q`.
 
@@ -111,7 +111,7 @@ print(modele.order, modele.seasonal_order)
 
 ## SARIMAX et les régresseurs exogènes : il faut le futur du régresseur
 
-SARIMAX ajoute des variables explicatives. C'est séduisant — « j'ajoute la température » — et ça bute immédiatement sur un mur que personne n'annonce.
+SARIMAX ajoute des variables explicatives. C'est séduisant (« j'ajoute la température ») et ça bute immédiatement sur un mur que personne n'annonce.
 
 ```python
 from statsmodels.tsa.statespace.sarimax import SARIMAX
@@ -125,7 +125,7 @@ ValueError: Out-of-sample operations in a model with a regression component
 require additional exogenous values via the `exog` argument.
 ```
 
-**Pour prévoir avec un régresseur, il faut la valeur future du régresseur.** Et si tu ne l'as pas, il faut la prévoir — donc empiler une prévision sur une prévision, et additionner les deux erreurs. Un modèle de ventes nourri d'une prévision météo à dix jours hérite de l'incertitude de la météo, que son intervalle de confiance **n'inclut pas** : il suppose les exogènes connus.
+**Pour prévoir avec un régresseur, il faut la valeur future du régresseur.** Et si tu ne l'as pas, il faut la prévoir, donc empiler une prévision sur une prévision, et additionner les deux erreurs. Un modèle de ventes nourri d'une prévision météo à dix jours hérite de l'incertitude de la météo, que son intervalle de confiance **n'inclut pas** : il suppose les exogènes connus.
 
 D'où la hiérarchie des bons régresseurs exogènes :
 
@@ -189,7 +189,7 @@ SARIMAX(y, exog=X, order=(1,0,0), trend="c").fit(disp=False)
 SARIMAX(1,0,0) + 6 termes de Fourier, m=365 : 0,12 s
 ```
 
-Six colonnes et un dixième de seconde, là où un `seasonal_order` à `m = 365` est hors de portée. `K` contrôle la finesse du profil saisonnier : 1 donne une seule ondulation annuelle, 10 permet des motifs très découpés. Il se choisit par AIC, lui — à `d` constant.
+Six colonnes et un dixième de seconde, là où un `seasonal_order` à `m = 365` est hors de portée. `K` contrôle la finesse du profil saisonnier : 1 donne une seule ondulation annuelle, 10 permet des motifs très découpés. Il se choisit par AIC, lui, à `d` constant.
 
 ## Ce que veut dire un `ConvergenceWarning`
 
@@ -201,7 +201,7 @@ L'optimiseur a atteint sa limite d'itérations sans stabiliser les paramètres. 
 
 Les causes, par fréquence :
 
-- **trop de paramètres pour la quantité de données** — un `(2,1,2)(1,1,1,12)` sur 60 points mensuels demande 8 paramètres pour 48 observations utiles après différenciations ;
+- **trop de paramètres pour la quantité de données** : un `(2,1,2)(1,1,1,12)` sur 60 points mensuels demande 8 paramètres pour 48 observations utiles après différenciations ;
 - **une série mal échelonnée** : des valeurs en millions font travailler l'optimiseur sur des gradients minuscules, diviser par 1 000 suffit souvent ;
 - **une saisonnalité absente qu'on impose quand même** ;
 - **des valeurs aberrantes** qui tirent la vraisemblance.
@@ -217,7 +217,7 @@ print(resultat.mle_retvals["converged"])
 resultat.plot_diagnostics(figsize=(14, 8))
 ```
 
-Le diagnostic graphique et le test de Ljung-Box sur les résidus sont l'étape de validation, et le premier exercice de cette leçon y est entièrement consacré — n'y coupe pas.
+Le diagnostic graphique et le test de Ljung-Box sur les résidus sont l'étape de validation, et le premier exercice de cette leçon y est entièrement consacré : n'y coupe pas.
 
 ## Prévoir, avec l'intervalle
 
@@ -254,7 +254,7 @@ s = serie.asfreq("MS")
 coupe = int(len(s) * 0.8)
 train, test = s[:coupe], s[coupe:]
 
-# 1. d d'abord, par test — jamais par AIC
+# 1. d d'abord, par test : jamais par AIC
 d = 0 if adfuller(train.dropna())[1] < 0.05 else 1
 
 # 2. (p,q) ensuite, a d constant
@@ -274,5 +274,5 @@ print(r.get_forecast(steps=60).predicted_mean.iloc[[0, 11, 59]].round(2).to_stri
 Trois réflexes :
 
 1. **Regarde la prévision à long horizon avant de livrer.** `d = 0` revient à la moyenne en une trentaine de pas, `d = 1` reste plat à la dernière valeur, `d = 1` avec dérive trace une droite. Si cette forme contredit ce que tu sais du métier, c'est `d` qu'il faut rediscuter, pas `p` ni `q`.
-2. **Ne compare jamais des AIC de `d` différents.** Fixe `d` par les tests, puis compare `(p, q)` à `d` constant — rien ne t'avertira, et statsmodels affiche le même `nobs` dans les deux cas.
+2. **Ne compare jamais des AIC de `d` différents.** Fixe `d` par les tests, puis compare `(p, q)` à `d` constant : rien ne t'avertira, et statsmodels affiche le même `nobs` dans les deux cas.
 3. **Un régresseur exogène dont tu ne connais pas le futur n'est pas utilisable.** Calendrier, jours fériés, prix et promotions que tu décides : oui. Météo, trafic, autre série : tu empiles deux erreurs et ton intervalle n'en montre qu'une.

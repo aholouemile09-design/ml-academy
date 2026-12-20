@@ -79,7 +79,7 @@ export default function ReviserPage() {
     return (
       <div className="max-w-md mx-auto px-6 py-20 text-center">
         <p className="text-slate-400 mb-4">Connecte-toi pour accéder à tes révisions.</p>
-        <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+        <Link href="/connexion" className="btn-primary">Se connecter</Link>
       </div>
     );
   }
@@ -87,7 +87,6 @@ export default function ReviserPage() {
   if (done || cards.length === 0) {
     return (
       <div className="max-w-2xl mx-auto px-6 py-20 text-center space-y-4">
-        <div className="text-5xl">✅</div>
         <h1 className="text-2xl font-bold text-white">Tout est à jour !</h1>
         <p className="text-slate-400">
           {done
@@ -120,7 +119,7 @@ export default function ReviserPage() {
             {current + 1} / {cards.length} carte{cards.length > 1 ? "s" : ""}
           </p>
         </div>
-        <span className="text-xs px-2 py-1 rounded-full bg-accent/20 text-accent-light font-medium">
+        <span className="text-xs px-2 py-1 rounded-md bg-accent/20 text-accent-light font-medium">
           {question.track}
         </span>
       </div>
@@ -128,7 +127,7 @@ export default function ReviserPage() {
       {/* Barre de progression */}
       <div className="w-full bg-ink-800 rounded-full h-1.5 mb-8">
         <div
-          className="bg-accent h-1.5 rounded-full transition-all"
+          className="bg-accent h-1.5 rounded-full transition-colors"
           style={{ width: `${(current / cards.length) * 100}%` }}
         />
       </div>
@@ -139,7 +138,7 @@ export default function ReviserPage() {
 
         <div className="space-y-2">
           {question.options.map((opt, i) => {
-            let cls = "w-full text-left px-4 py-3 rounded-xl border text-sm transition-all ";
+            let cls = "w-full text-left px-4 py-3 rounded-xl border text-sm transition-colors ";
             if (!revealed) {
               cls += selected === i
                 ? "border-accent bg-accent/10 text-white"
@@ -170,22 +169,22 @@ export default function ReviserPage() {
           <div className="space-y-3">
             {question.explain && (
               <div className="bg-ink-800 rounded-xl px-4 py-3 text-sm text-slate-300 border border-ink-700">
-                💡 {question.explain}
+                {question.explain}
               </div>
             )}
             <p className="text-sm text-slate-400 text-center">Comment as-tu trouvé cette question ?</p>
             <div className="flex gap-3">
               <button onClick={() => submitAnswer(0)} disabled={answering}
                 className="flex-1 btn-secondary text-rose-400 border-rose-500/30 hover:border-rose-500 text-sm disabled:opacity-50">
-                😕 Difficile
+                Difficile
               </button>
               <button onClick={() => submitAnswer(0.5)} disabled={answering}
                 className="flex-1 btn-secondary text-amber-400 border-amber-500/30 hover:border-amber-500 text-sm disabled:opacity-50">
-                🤔 Hésitant
+                Hésitant
               </button>
               <button onClick={() => submitAnswer(1)} disabled={answering}
                 className="flex-1 btn-secondary text-emerald-400 border-emerald-500/30 hover:border-emerald-500 text-sm disabled:opacity-50">
-                ✅ Facile
+                Facile
               </button>
             </div>
           </div>

@@ -43,7 +43,7 @@ export default function ReflectionPrompt({ moduleId, track, moduleTitle }) {
   if (saved) {
     return (
       <div className="card p-5 mt-6 text-center border-emerald-500/30 bg-emerald-500/5">
-        <p className="text-emerald-400 font-semibold">✅ Réflexions sauvegardées dans ton journal !</p>
+        <p className="text-emerald-400 font-semibold">Réflexions sauvegardées dans ton journal !</p>
       </div>
     );
   }
@@ -51,7 +51,7 @@ export default function ReflectionPrompt({ moduleId, track, moduleTitle }) {
   return (
     <div className="card p-6 mt-6 border-accent/20 bg-accent/5 space-y-5">
       <div>
-        <h3 className="text-base font-semibold text-white mb-1">✍️ Prends un moment pour réfléchir</h3>
+        <h3 className="text-base font-semibold text-white mb-1">Prends un moment pour réfléchir</h3>
         <p className="text-xs text-slate-500">Ces réflexions sont sauvegardées dans ton journal d'apprentissage.</p>
       </div>
 

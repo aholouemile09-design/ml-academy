@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useUserProgress } from "@/lib/userProgress";
-import { AVATAR_COLORS, AVATAR_OPTIONS, getAvatarEmoji } from "@/lib/avatars";
+import { AVATAR_COLORS, initiales } from "@/lib/avatars";
 import { createClient } from "@/lib/supabase/client";
 import { validatePassword, PASSWORD_MIN_LENGTH } from "@/lib/passwordPolicy";
 import PasswordStrength from "@/components/PasswordStrength";
@@ -11,13 +11,13 @@ import Link from "next/link";
 
 export function ProfileAvatar({ profile, size = "lg" }) {
   const color = AVATAR_COLORS.find(c => c.id === profile?.colorId) || AVATAR_COLORS[0];
-  const emoji = getAvatarEmoji(profile);
+  const sigle = initiales(profile?.name);
   const sz = {
     xs: "w-7 h-7 text-sm",
     sm: "w-8 h-8 text-base",
     md: "w-10 h-10 text-lg",
-    lg: "w-16 h-16 text-3xl",
-    xl: "w-20 h-20 text-4xl",
+    lg: "w-16 h-16 text-2xl",
+    xl: "w-20 h-20 text-3xl",
   }[size] || "w-10 h-10 text-lg";
 
   if (profile?.avatarUrl) {
@@ -32,7 +32,7 @@ export function ProfileAvatar({ profile, size = "lg" }) {
 
   return (
     <div className={`${sz} ${color.bg} rounded-full flex items-center justify-center shrink-0 select-none`}>
-      {emoji}
+      {sigle}
     </div>
   );
 }
@@ -72,7 +72,7 @@ function PhotoUploader({ currentUrl, onUploaded, onRemove }) {
           <img src={currentUrl} alt="aperçu" className="w-12 h-12 rounded-full object-cover ring-2 ring-accent/40" />
         )}
         <label className={`btn-secondary text-sm cursor-pointer ${uploading ? "opacity-50 pointer-events-none" : ""}`}>
-          {uploading ? "Upload…" : currentUrl ? "Changer la photo" : "📷 Importer une photo"}
+          {uploading ? "Upload…" : currentUrl ? "Changer la photo" : "Importer une photo"}
           <input type="file" accept="image/*" className="hidden" onChange={handleFile} disabled={uploading} />
         </label>
         {currentUrl && (
@@ -84,46 +84,15 @@ function PhotoUploader({ currentUrl, onUploaded, onRemove }) {
   );
 }
 
-function AvatarPicker({ selectedAvatar, selectedColor, onSelectAvatar, onSelectColor }) {
-  const GROUPS = [
-    { label: "Tech & Humains", ids: ["robot","scientist","hacker","astronaut","wizard","ninja","alien","cyborg","detective","pilot","superhero","artist","teacher","student","chef"] },
-    { label: "Animaux", ids: ["owl","fox","panda","lion","wolf","dragon","eagle","cat","penguin","brain"] },
-    { label: "Symboles", ids: ["rocket","lightning","star","fire","diamond","trophy","target","crystal","infinity","atom"] },
-  ];
-
+function ColorPicker({ selectedColor, onSelectColor }) {
   return (
     <div className="space-y-4">
-      <div>
-        <p className="text-xs text-slate-500 mb-2">Choisis ton avatar emoji</p>
-        {GROUPS.map(group => (
-          <div key={group.label} className="mb-3">
-            <p className="text-xs text-slate-600 mb-1.5">{group.label}</p>
-            <div className="flex flex-wrap gap-1.5">
-              {AVATAR_OPTIONS.filter(opt => group.ids.includes(opt.id)).map(opt => (
-                <button
-                  key={opt.id}
-                  type="button"
-                  onClick={() => onSelectAvatar(opt.id)}
-                  title={opt.label}
-                  className={`w-9 h-9 rounded-xl text-lg flex items-center justify-center transition-all hover:scale-110 ${
-                    selectedAvatar === opt.id
-                      ? "ring-2 ring-accent scale-110 bg-accent/20"
-                      : "bg-ink-800 hover:bg-ink-700"
-                  }`}
-                >
-                  {opt.emoji}
-                </button>
-              ))}
-            </div>
-          </div>
-        ))}
-      </div>
       <div>
         <p className="text-xs text-slate-500 mb-2">Couleur de fond</p>
         <div className="flex flex-wrap gap-2">
           {AVATAR_COLORS.map(c => (
             <button key={c.id} type="button" onClick={() => onSelectColor(c.id)}
-              className={`w-8 h-8 rounded-full ${c.bg} transition-all ${
+              className={`w-8 h-8 rounded-full ${c.bg} transition-colors ${
                 selectedColor === c.id
                   ? `ring-2 ring-offset-2 ring-offset-ink-900 ${c.ring} scale-110`
                   : "opacity-60 hover:opacity-100"
@@ -177,7 +146,7 @@ function ChangePasswordForm() {
       <div className="mt-3">
         <button onClick={() => setOpen(true)}
           className="w-full card p-4 border-dashed border-ink-600 text-slate-400 hover:text-white hover:border-accent/50 text-sm font-semibold transition-colors">
-          🔒 Changer mon mot de passe
+          Changer mon mot de passe
         </button>
         {success && <p className="text-sm text-emerald-400 mt-3 text-center">Mot de passe mis à jour !</p>}
       </div>
@@ -214,7 +183,6 @@ export default function ComptePage() {
   const ctx = useUserProgress();
   const [name, setName] = useState("");
   const [colorId, setColorId] = useState("indigo");
-  const [avatarId, setAvatarId] = useState("robot");
   const [avatarUrl, setAvatarUrl] = useState(null);
   const [editing, setEditing] = useState(false);
   const [saved, setSaved] = useState(false);
@@ -225,24 +193,23 @@ export default function ComptePage() {
     return (
       <div className="max-w-md mx-auto px-6 py-20 text-center">
         <p className="text-slate-400 mb-4">Connecte-toi pour accéder à ton compte.</p>
-        <Link href="/connexion" className="btn-primary">Se connecter →</Link>
+        <Link href="/connexion" className="btn-primary">Se connecter</Link>
       </div>
     );
   }
 
-  const profile = { name: ctx.displayName, colorId: ctx.colorId, avatarId: ctx.avatarId, avatarUrl: ctx.avatarUrl };
+  const profile = { name: ctx.displayName || ctx.user.email, colorId: ctx.colorId, avatarUrl: ctx.avatarUrl };
 
   const startEdit = () => {
     setName(ctx.displayName);
     setColorId(ctx.colorId);
-    setAvatarId(ctx.avatarId);
     setAvatarUrl(ctx.avatarUrl || null);
     setEditing(true);
   };
 
   const handleSave = (e) => {
     e.preventDefault();
-    ctx.updateProfile({ displayName: name.trim(), colorId, avatarId, avatarUrl });
+    ctx.updateProfile({ displayName: name.trim(), colorId, avatarUrl });
     setEditing(false);
     setSaved(true);
     setTimeout(() => setSaved(false), 1500);
@@ -251,7 +218,7 @@ export default function ComptePage() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-10">
       <div className="mb-8">
-        <h1 className="text-3xl font-bold text-white mb-2">👤 Mon compte</h1>
+        <h1 className="text-3xl font-bold text-white mb-2">Mon compte</h1>
         <p className="text-slate-400">Ta progression est sauvegardée sur ton compte et accessible depuis n'importe quel appareil.</p>
       </div>
 
@@ -262,8 +229,8 @@ export default function ComptePage() {
             <h2 className="text-xl font-bold text-white">{ctx.displayName || ctx.user.email}</h2>
             <p className="text-xs text-slate-500">{ctx.user.email}</p>
             <div className="flex gap-4 mt-1 text-sm text-slate-400">
-              <span>⚡ {ctx.xp} XP</span>
-              <span>📚 {ctx.completedLessons.length} leçons</span>
+              <span>{ctx.xp} XP</span>
+              <span>{ctx.completedLessons.length} leçons</span>
             </div>
           </div>
         </div>
@@ -291,12 +258,7 @@ export default function ComptePage() {
             onRemove={() => setAvatarUrl(null)}
           />
           {!avatarUrl && (
-            <AvatarPicker
-              selectedAvatar={avatarId}
-              selectedColor={colorId}
-              onSelectAvatar={setAvatarId}
-              onSelectColor={setColorId}
-            />
+            <ColorPicker selectedColor={colorId} onSelectColor={setColorId} />
           )}
           <div className="flex gap-3">
             <button type="submit" disabled={!name.trim()} className="btn-primary disabled:opacity-40">Enregistrer</button>
@@ -306,7 +268,7 @@ export default function ComptePage() {
       ) : (
         <button onClick={startEdit}
           className="w-full card p-4 border-dashed border-ink-600 text-slate-400 hover:text-white hover:border-accent/50 text-sm font-semibold transition-colors">
-          ✎ Modifier mon profil (nom, avatar, couleur)
+          Modifier mon profil (nom, photo, couleur)
         </button>
       )}
       {saved && <p className="text-sm text-emerald-400 mt-3 text-center">Profil mis à jour !</p>}

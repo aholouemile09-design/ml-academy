@@ -17,7 +17,7 @@ tirages = (rng.choice(pos, 200_000) > rng.choice(neg, 200_000)).mean()
 
 Trois conséquences se lisent directement dans cette définition.
 
-**0,5 est le hasard**, puisque c'est la probabilité qu'une pièce tombe du bon côté. Une AUC de 0,5 ne signifie pas « modèle médiocre », elle signifie « aucune information ». Et une AUC *inférieure* à 0,5 signifie que le modèle a raison à l'envers — ce qui arrive, et presque toujours à cause d'un signe inversé dans le code.
+**0,5 est le hasard**, puisque c'est la probabilité qu'une pièce tombe du bon côté. Une AUC de 0,5 ne signifie pas « modèle médiocre », elle signifie « aucune information ». Et une AUC *inférieure* à 0,5 signifie que le modèle a raison à l'envers, ce qui arrive, et presque toujours à cause d'un signe inversé dans le code.
 
 **L'AUC ne dépend que de l'ordre.** Multiplie toutes les probabilités par 0,1 : l'AUC ne bouge pas d'un millième. Elle est donc totalement aveugle à la justesse des valeurs, ce qui est exactement le sujet de la section suivante.
 
@@ -37,7 +37,7 @@ Sur une forêt aléatoire de profondeur 6, en regroupant les prédictions par tr
 | 0,72 | 0,89 |
 | 0,87 | 0,99 |
 
-Le modèle est **systématiquement trop prudent** : quand il dit 0,87, il arrive 0,99. C'est la signature des méthodes d'ensemble, pour la raison vue à la leçon précédente — une moyenne de votes est tassée vers le centre.
+Le modèle est **systématiquement trop prudent** : quand il dit 0,87, il arrive 0,99. C'est la signature des méthodes d'ensemble, pour la raison vue à la leçon précédente : une moyenne de votes est tassée vers le centre.
 
 ### Ce que la calibration change, et ce qu'elle ne change pas
 
@@ -46,7 +46,7 @@ forêt brute     AUC = 0,9577      Brier = 0,0612
 forêt calibrée  AUC = 0,9576      Brier = 0,0556
 ```
 
-**L'AUC ne bouge pas** — un millième, du bruit. Normal : la calibration est une transformation monotone des scores, elle ne change aucun ordre. Le **score de Brier**, lui, s'améliore de 9 %.
+**L'AUC ne bouge pas** : un millième, du bruit. Normal : la calibration est une transformation monotone des scores, elle ne change aucun ordre. Le **score de Brier**, lui, s'améliore de 9 %.
 
 Le score de Brier est simplement l'erreur quadratique moyenne sur les probabilités :
 
@@ -66,7 +66,7 @@ calibre = CalibratedClassifierCV(modele, method="isotonic", cv=5).fit(X_tr, y_tr
 frequences, annonces = calibration_curve(y_te, proba, n_bins=10)
 ```
 
-Deux méthodes. `sigmoid` (dite de Platt) ajuste une sigmoïde à deux paramètres : robuste, peu gourmande en données, mais incapable de corriger une déformation qui n'a pas cette forme. `isotonic` ajuste une fonction croissante quelconque : plus souple, et elle surapprend si les données sont peu nombreuses — compte un millier d'exemples au minimum.
+Deux méthodes. `sigmoid` (dite de Platt) ajuste une sigmoïde à deux paramètres : robuste, peu gourmande en données, mais incapable de corriger une déformation qui n'a pas cette forme. `isotonic` ajuste une fonction croissante quelconque : plus souple, et elle surapprend si les données sont peu nombreuses ; compte un millier d'exemples au minimum.
 
 Dans les deux cas la calibration **s'ajuste par validation croisée interne**, sur des prédictions que le modèle n'a pas vues à l'entraînement. Calibrer sur les prédictions d'entraînement apprend à corriger le surapprentissage et produit une courbe parfaite qui ne vaut rien.
 
@@ -74,7 +74,7 @@ Dans les deux cas la calibration **s'ajuste par validation croisée interne**, s
 
 Jamais, si tu n'exploites que `predict`. Toujours, dans ces quatre cas :
 
-- un seuil issu d'un raisonnement de coût — le calcul suppose que les probabilités sont vraies
+- un seuil issu d'un raisonnement de coût : le calcul suppose que les probabilités sont vraies
 - une probabilité affichée à un utilisateur ou transmise à un autre service
 - une espérance calculée à partir du score (`probabilité × montant`)
 - la comparaison de modèles de familles différentes, dont les scores ne sont pas sur la même échelle
@@ -93,7 +93,7 @@ La moyenne paraît stable à quatre décimales. Entre les plis, l'écart atteint
 
 Deux usages immédiats :
 
-**Comparer deux modèles.** Un écart de moyennes inférieur à la dispersion n'est pas un écart. Si A fait 0,912 ± 0,006 et B 0,908 ± 0,006, A n'est pas meilleur que B — il faut un test apparié sur les mêmes plis, comme le module Mathématiques l'établit.
+**Comparer deux modèles.** Un écart de moyennes inférieur à la dispersion n'est pas un écart. Si A fait 0,912 ± 0,006 et B 0,908 ± 0,006, A n'est pas meilleur que B : il faut un test apparié sur les mêmes plis, comme le module Mathématiques l'établit.
 
 **Repérer une hétérogénéité.** Un écart-type anormalement grand signale souvent que les plis ne sont pas comparables : une classe rare mal répartie, des groupes qui se chevauchent, une structure temporelle ignorée. C'est un diagnostic, pas du bruit.
 
@@ -112,7 +112,7 @@ Rapporter la moyenne seule est la façon la plus courante de présenter un résu
 | Classe | À utiliser quand |
 |---|---|
 | `KFold` | les lignes sont indépendantes et la cible continue |
-| `StratifiedKFold` | classification — conserve les proportions dans chaque pli |
+| `StratifiedKFold` | classification : conserve les proportions dans chaque pli |
 | `GroupKFold` | des lignes partagent un individu (patient, client, session) |
 | `TimeSeriesSplit` | les données sont datées et on prédit l'avenir |
 | `RepeatedStratifiedKFold` | on veut une estimation plus fine du score et de sa dispersion |
@@ -122,7 +122,7 @@ En classification, `cross_val_score` applique déjà `StratifiedKFold`. Pour les
 
 **Et le choix de k est un compromis** :
 
-- **k petit** (3) : chaque modèle s'entraîne sur peu de données, donc chaque score est pessimiste — le biais de l'estimation est élevé. Rapide.
+- **k petit** (3) : chaque modèle s'entraîne sur peu de données, donc chaque score est pessimiste ; le biais de l'estimation est élevé. Rapide.
 - **k grand** (20, ou LeaveOneOut) : chaque modèle s'entraîne sur presque tout, donc le biais disparaît, mais les k modèles sont presque identiques entre eux, et la variance de l'estimation augmente. Coûteux.
 
 5 et 10 sont les valeurs usuelles parce qu'elles sont le compromis empirique, pas parce qu'elles sont optimales. Avec peu de données, `RepeatedStratifiedKFold(5, n_repeats=10)` donne une estimation bien plus fine qu'un `KFold(50)`, pour un coût comparable.
@@ -132,7 +132,7 @@ En classification, `cross_val_score` applique déjà `StratifiedKFold`. Pour les
 | Métrique | Unité | Piège principal |
 |---|---|---|
 | RMSE | celle de la cible | dominée par les grosses erreurs |
-| MAE | celle de la cible | insensible aux grosses erreurs — parfois voulu |
+| MAE | celle de la cible | insensible aux grosses erreurs : parfois voulu |
 | R² | sans unité | **peut être négatif** |
 | MAPE | pourcentage | **explose quand la cible approche zéro** |
 
@@ -158,7 +158,7 @@ prédictions   :   0,2     1,1     10,5    101,0
 erreurs       :   0,1     0,1      0,5      1,0
 ```
 
-Les quatre erreurs absolues sont du même ordre, et le MAPE annonce **29 %** — parce que la première ligne compte pour 100 % à elle seule, pour un écart de 0,1. Sur une cible qui passe près de zéro (une demande, un stock, une variation), le MAPE est dominé par les petites valeurs et devient ininterprétable. Il est aussi **asymétrique** : surestimer est plafonné, sous-estimer peut tendre vers l'infini.
+Les quatre erreurs absolues sont du même ordre, et le MAPE annonce **29 %**, parce que la première ligne compte pour 100 % à elle seule, pour un écart de 0,1. Sur une cible qui passe près de zéro (une demande, un stock, une variation), le MAPE est dominé par les petites valeurs et devient ininterprétable. Il est aussi **asymétrique** : surestimer est plafonné, sous-estimer peut tendre vers l'infini.
 
 Les alternatives selon le besoin : le MAE en unité absolue, le MAE médian pour résister aux aberrantes, ou le SMAPE si l'on veut vraiment un pourcentage.
 
@@ -166,7 +166,7 @@ Les alternatives selon le besoin : le MAE en unité absolue, le MAE médian pour
 
 Les métriques binaires se généralisent par moyenne, et le choix de la moyenne change radicalement le chiffre.
 
-Sur quatre classes très déséquilibrées — 2 507, 723, 255 et 115 individus de test —, le **même modèle** et les **mêmes prédictions** :
+Sur quatre classes très déséquilibrées (2 507, 723, 255 et 115 individus de test), le **même modèle** et les **mêmes prédictions** :
 
 ```
 F1 micro     = 0,7617
@@ -184,7 +184,7 @@ rappel par classe : 0,966   0,379   0,157   0,061
 - **macro** fait la moyenne non pondérée des F1 par classe : chaque classe compte autant, donc la classe à 115 individus pèse autant que celle à 2 507. C'est pour ça qu'elle s'effondre à 0,42.
 - **pondéré** fait la moyenne pondérée par les effectifs : un intermédiaire qui ressemble au micro.
 
-**Lequel ? Celui qui correspond à ce qui t'importe.** Si toutes les classes ont la même importance métier — diagnostiquer quatre maladies dont une rare —, c'est **macro**, et un chiffre bas est la vérité. Si ce qui compte est le volume d'individus bien traités, c'est **micro**. Annoncer « 0,76 de F1 » sans dire lequel, sur un problème déséquilibré, n'informe de rien.
+**Lequel ? Celui qui correspond à ce qui t'importe.** Si toutes les classes ont la même importance métier (diagnostiquer quatre maladies dont une rare), c'est **macro**, et un chiffre bas est la vérité. Si ce qui compte est le volume d'individus bien traités, c'est **micro**. Annoncer « 0,76 de F1 » sans dire lequel, sur un problème déséquilibré, n'informe de rien.
 
 Et dans tous les cas, `classification_report` et le rappel par classe disent plus que n'importe quelle moyenne. La moyenne est pour le tableau de bord ; la ventilation est pour comprendre.
 

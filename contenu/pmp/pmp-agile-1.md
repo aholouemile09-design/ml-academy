@@ -1,4 +1,4 @@
-Environ **60 % des questions** de l'examen 2026 relèvent de l'agile ou de l'hybride, réparties dans les trois domaines. Le partage des décisions dans Scrum — le Product Owner décide du quoi, l'équipe du comment — est construit dans l'exercice d'application de cette leçon, et le cas situationnel traite un Product Owner absent.
+Environ **60 % des questions** de l'examen 2026 relèvent de l'agile ou de l'hybride, réparties dans les trois domaines. Le partage des décisions dans Scrum (le Product Owner décide du quoi, l'équipe du comment) est construit dans l'exercice d'application de cette leçon, et le cas situationnel traite un Product Owner absent.
 
 Cette page traite ce qui donne du sens à ces règles : **pourquoi** l'agilité fonctionne là où elle fonctionne, ce que le Manifeste dit exactement, et la structure du cadre Scrum au-delà de la liste de ses rôles.
 
@@ -19,7 +19,7 @@ cout de correction
 
 En livrant tôt et souvent, on ne produit pas plus vite : on **raccourcit le délai avant retour**. Une erreur de besoin découverte au bout de trois semaines coûte trois semaines ; découverte au bout de dix-huit mois, elle coûte le projet.
 
-Ce raisonnement a une conséquence que les enthousiastes oublient : **quand il n'y a rien à apprendre, l'itération ne rapporte rien.** Sur un périmètre figé par un texte réglementaire, le retour utilisateur ne modifiera aucune décision. Les cérémonies subsistent alors sans leur contrepartie, et c'est le pire des deux mondes — sujet traité au module Mindset.
+Ce raisonnement a une conséquence que les enthousiastes oublient : **quand il n'y a rien à apprendre, l'itération ne rapporte rien.** Sur un périmètre figé par un texte réglementaire, le retour utilisateur ne modifiera aucune décision. Les cérémonies subsistent alors sans leur contrepartie, et c'est le pire des deux mondes : sujet traité au module Mindset.
 
 ## Le Manifeste, et le mot qu'on lit mal
 
@@ -95,7 +95,7 @@ Le sprint est une itération de durée fixe, d'une à quatre semaines, qui produ
 
 Deux règles du sprint sont fermes et produisent des questions.
 
-**L'objectif du sprint ne change pas en cours de sprint.** Le périmètre peut s'ajuster à la marge en accord avec le Product Owner, mais l'objectif tient. C'est ce qui permet à l'équipe de travailler sans être interrompue en permanence — et c'est ce que protège le Scrum Master.
+**L'objectif du sprint ne change pas en cours de sprint.** Le périmètre peut s'ajuster à la marge en accord avec le Product Owner, mais l'objectif tient. C'est ce qui permet à l'équipe de travailler sans être interrompue en permanence, et c'est ce que protège le Scrum Master.
 
 **Seul le Product Owner peut annuler un sprint**, et seulement si son objectif est devenu obsolète. C'est rare, et c'est à connaître parce que c'est parfois la bonne réponse : un changement de contexte qui vide l'objectif de son sens ne se gère pas en continuant par discipline.
 
@@ -121,4 +121,4 @@ Elle se distingue des **critères d'acceptation**, qui sont propres à chaque é
 4. Vérifie qui porte réellement la décision produit sur ton projet. Si c'est un comité, tu n'as pas de Product Owner.
 5. Écris la définition de terminé de ton équipe. Si elle n'existe pas, fais-la écrire par l'équipe et compte les désaccords : c'est le coût que tu payais sans le voir.
 
-**Ressource** : l'Agile Practice Guide du PMI — https://www.pmi.org/learning/exam-prep · vidéos agile d'Andrew Ramdayal — https://www.youtube.com/AndrewRamdayal
+**Ressource** : l'Agile Practice Guide du PMI : https://www.pmi.org/learning/exam-prep · vidéos agile d'Andrew Ramdayal : https://www.youtube.com/AndrewRamdayal

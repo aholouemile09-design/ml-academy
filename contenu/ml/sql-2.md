@@ -4,7 +4,7 @@ Une base de données réelle ne range jamais tout dans une seule table. Savoir r
 
 Regarde la table `commandes` de ta base `coursesql`. Elle a une colonne `client_id` qui contient `1`, `2`, `3`… et rien d'autre. Pas de nom, pas de ville, pas d'adresse e-mail. Juste un nombre.
 
-Ça peut sembler être une information manquante. C'est l'inverse : c'est une information **rangée ailleurs**, exactement une fois. Le nom du client 1 est écrit dans une seule ligne, d'une seule table. S'il déménage, on corrige un endroit et toutes ses commandes sont à jour instantanément. Si son nom était recopié dans chacune de ses quatre commandes, il faudrait corriger quatre lignes — et le jour où on en oublie une, la base se contredit elle-même.
+Ça peut sembler être une information manquante. C'est l'inverse : c'est une information **rangée ailleurs**, exactement une fois. Le nom du client 1 est écrit dans une seule ligne, d'une seule table. S'il déménage, on corrige un endroit et toutes ses commandes sont à jour instantanément. Si son nom était recopié dans chacune de ses quatre commandes, il faudrait corriger quatre lignes, et le jour où on en oublie une, la base se contredit elle-même.
 
 C'est le principe de la **normalisation** : un fait est écrit à un seul endroit. Le prix à payer, c'est qu'il faut aller le chercher. Ce trajet, c'est la jointure.
 
@@ -28,7 +28,7 @@ Avec 7 clients et 16 commandes, ça fait 7 × 16 = 112 couples envisagés, dont 
 
 > Une jointure n'est pas une opération de couture. C'est un produit, puis un filtre.
 
-Tiens ce modèle et tu n'auras plus jamais à deviner ce qu'une jointure retourne : tu le déduiras. En particulier, la question qui compte devient toujours la même — **combien de lignes de droite correspondent à chaque ligne de gauche ?** Si la réponse est « zéro ou une », la jointure conserve le nombre de lignes. Si la réponse est « parfois plusieurs », elle en **multiplie**. Le client 1 a quatre commandes : il apparaîtra sur quatre lignes du résultat. Ce n'est pas un bug, c'est de l'arithmétique.
+Tiens ce modèle et tu n'auras plus jamais à deviner ce qu'une jointure retourne : tu le déduiras. En particulier, la question qui compte devient toujours la même : **combien de lignes de droite correspondent à chaque ligne de gauche ?** Si la réponse est « zéro ou une », la jointure conserve le nombre de lignes. Si la réponse est « parfois plusieurs », elle en **multiplie**. Le client 1 a quatre commandes : il apparaîtra sur quatre lignes du résultat. Ce n'est pas un bug, c'est de l'arithmétique.
 
 ## INNER JOIN : l'intersection
 
@@ -41,7 +41,7 @@ ORDER BY c.nom, o.date_commande;
 
 Cette requête rend exactement **16 lignes** sur ta base : une par commande. Chaque commande a un client correspondant, donc aucune n'est perdue.
 
-Deux conventions de lecture à prendre tout de suite. Les **alias** `c` et `o` ne sont pas de la coquetterie : dès qu'on manipule deux tables, préfixer chaque colonne (`c.nom`, `o.montant`) rend la requête relisable dans six mois. Et le mot `INNER` est optionnel — `JOIN` seul veut dire `INNER JOIN`. Écris-le explicitement au début, le temps que le réflexe soit pris.
+Deux conventions de lecture à prendre tout de suite. Les **alias** `c` et `o` ne sont pas de la coquetterie : dès qu'on manipule deux tables, préfixer chaque colonne (`c.nom`, `o.montant`) rend la requête relisable dans six mois. Et le mot `INNER` est optionnel : `JOIN` seul veut dire `INNER JOIN`. Écris-le explicitement au début, le temps que le réflexe soit pris.
 
 ## LEFT JOIN : garder tout le monde à gauche
 
@@ -65,7 +65,7 @@ Parce que tes commandes ne référencent que les clients 1 à 6. Si ta table `cl
 
 C'est là toute la différence entre les deux. `INNER JOIN` répond à « montre-moi les couples qui existent ». `LEFT JOIN` répond à « montre-moi tous les éléments de gauche, et ce qu'on trouve à droite quand il y a quelque chose ».
 
-Pose-toi la question dans ce sens-là avant chaque requête — *qu'est-ce qui doit apparaître même sans correspondance ?* — et le choix de la jointure se fait tout seul.
+Pose-toi la question dans ce sens-là avant chaque requête, *qu'est-ce qui doit apparaître même sans correspondance ?*, et le choix de la jointure se fait tout seul.
 
 ### Le piège du COUNT
 
@@ -81,7 +81,7 @@ GROUP BY c.nom;
 
 Le client 7 ressort avec `nb_commandes = 1`. Il n'a jamais rien commandé.
 
-La raison est limpide quand on se rappelle le modèle mental : `COUNT(*)` compte des **lignes**, et le client 7 a bien une ligne — une ligne remplie de `NULL`, mais une ligne. La correction tient en trois caractères :
+La raison est limpide quand on se rappelle le modèle mental : `COUNT(*)` compte des **lignes**, et le client 7 a bien une ligne (une ligne remplie de `NULL`, mais une ligne). La correction tient en trois caractères :
 
 ```sql
 -- JUSTE
@@ -93,7 +93,7 @@ GROUP BY c.nom;
 
 `COUNT(colonne)` ignore les `NULL`. Le client 7 passe à `0`.
 
-Retiens la règle générale : **après un LEFT JOIN, ne compte jamais avec `COUNT(*)`.** Compte une colonne de la table de droite qui ne peut pas être nulle par ailleurs — typiquement sa clé primaire, `o.id`.
+Retiens la règle générale : **après un LEFT JOIN, ne compte jamais avec `COUNT(*)`.** Compte une colonne de la table de droite qui ne peut pas être nulle par ailleurs, typiquement sa clé primaire, `o.id`.
 
 Et garde cette question en tête, on y reviendra en exercice : si `COUNT(o.id)` sait repérer que le client 7 n'a rien, comment lister *tous* les clients sans aucune commande ?
 
@@ -114,21 +114,21 @@ FROM clients c
 LEFT JOIN commandes o ON o.client_id = c.id AND o.statut = 'livree';
 ```
 
-La requête **A** a perdu le client 7. Sa ligne existait avec `o.statut` à `NULL`, le `WHERE` a testé `NULL = 'livree'`, ce qui n'est pas vrai — donc la ligne est écartée. Le `LEFT JOIN` est redevenu un `INNER JOIN` sans prévenir personne.
+La requête **A** a perdu le client 7. Sa ligne existait avec `o.statut` à `NULL`, le `WHERE` a testé `NULL = 'livree'`, ce qui n'est pas vrai, donc la ligne est écartée. Le `LEFT JOIN` est redevenu un `INNER JOIN` sans prévenir personne.
 
 La requête **B** garde le client 7, avec `produit` à `NULL`.
 
 L'explication est une question de moment. La condition du `ON` fait partie de la **construction** de la jointure : elle décide quels couples sont appariés, et le `LEFT JOIN` rajoute ensuite une ligne `NULL` pour toute ligne de gauche restée seule. Le `WHERE`, lui, s'applique **après** que la jointure est faite, sur le résultat, et il ne sait plus d'où vient la ligne qu'il jette.
 
-La règle pratique : dans un `LEFT JOIN`, un filtre portant sur la table de **droite** va dans le `ON`. Un filtre sur la table de **gauche** va dans le `WHERE`. Dans un `INNER JOIN` la distinction ne change rien au résultat — raison de plus pour prendre le bon réflexe sur le `LEFT`, où elle change tout.
+La règle pratique : dans un `LEFT JOIN`, un filtre portant sur la table de **droite** va dans le `ON`. Un filtre sur la table de **gauche** va dans le `WHERE`. Dans un `INNER JOIN` la distinction ne change rien au résultat : raison de plus pour prendre le bon réflexe sur le `LEFT`, où elle change tout.
 
 ## Les autres jointures, brièvement
 
-`RIGHT JOIN` est le miroir du `LEFT` : il garde tout de la table de droite. Il existe, et on ne s'en sert presque jamais — inverser l'ordre des deux tables et écrire un `LEFT JOIN` se lit mieux. Choisis un sens et tiens-t'y.
+`RIGHT JOIN` est le miroir du `LEFT` : il garde tout de la table de droite. Il existe, et on ne s'en sert presque jamais : inverser l'ordre des deux tables et écrire un `LEFT JOIN` se lit mieux. Choisis un sens et tiens-t'y.
 
 `FULL OUTER JOIN` garde les lignes orphelines des deux côtés. Utile pour **réconcilier** deux sources de données et repérer ce qui manque de part et d'autre.
 
-`CROSS JOIN` ne prend pas de `ON` : il rend tous les couples, les 112 de notre exemple. C'est la jointure du modèle mental, sans le filtre. Rare volontairement, fréquente par accident — une jointure dont on a oublié le `ON` explose en nombre de lignes, et c'est le premier symptôme à reconnaître quand un résultat sort beaucoup trop gros.
+`CROSS JOIN` ne prend pas de `ON` : il rend tous les couples, les 112 de notre exemple. C'est la jointure du modèle mental, sans le filtre. Rare volontairement, fréquente par accident : une jointure dont on a oublié le `ON` explose en nombre de lignes, et c'est le premier symptôme à reconnaître quand un résultat sort beaucoup trop gros.
 
 La **self-jointure** joint une table avec elle-même, avec deux alias différents. C'est le moyen de comparer des lignes entre elles : trouver les employés qui ont le même salaire, ou chaîner un employé à son manager quand la colonne `manager_id` pointe vers la même table.
 
@@ -144,7 +144,7 @@ WHERE salaire > (SELECT AVG(salaire) FROM employes);
 
 Ça fonctionne, et pour un seul niveau c'est parfaitement lisible. Le problème arrive à deux ou trois niveaux : il faut lire **de l'intérieur vers l'extérieur**, en partant du milieu de l'écran. Personne ne lit confortablement comme ça.
 
-La **CTE** — *Common Table Expression*, le `WITH ... AS` — résout exactement ce problème en remettant la lecture dans l'ordre du haut vers le bas :
+La **CTE** : *Common Table Expression*, le `WITH ... AS` : résout exactement ce problème en remettant la lecture dans l'ordre du haut vers le bas :
 
 ```sql
 WITH par_client AS (
@@ -164,7 +164,7 @@ ORDER BY p.total DESC;
 
 On calcule d'abord un résultat intermédiaire nommé, puis on s'en sert. Une CTE est un **nom donné à une étape**, et c'est son seul rôle : elle ne crée rien de permanent, ne stocke rien sur le disque, et disparaît à la fin de la requête.
 
-Trois raisons de la préférer systématiquement. Elle se lit dans l'ordre d'exécution. Elle est **réutilisable** : la même CTE peut être citée plusieurs fois dans la requête principale, là où une sous-requête devrait être recopiée. Et elle se **débogue** : tu peux exécuter la CTE seule pour vérifier son contenu avant de brancher la suite — réflexe à prendre pour toute requête qui ne rend pas ce que tu attendais.
+Trois raisons de la préférer systématiquement. Elle se lit dans l'ordre d'exécution. Elle est **réutilisable** : la même CTE peut être citée plusieurs fois dans la requête principale, là où une sous-requête devrait être recopiée. Et elle se **débogue** : tu peux exécuter la CTE seule pour vérifier son contenu avant de brancher la suite, réflexe à prendre pour toute requête qui ne rend pas ce que tu attendais.
 
 Un point de vocabulaire qui revient en entretien : une CTE n'accélère rien par elle-même. Elle rend lisible. La performance, c'est l'affaire des index, pas de la mise en forme.
 
@@ -200,13 +200,13 @@ Cette section explique d'un coup la moitié des pièges précédents, et elle va
 
 Tu **écris** une requête dans l'ordre `SELECT … FROM … WHERE … GROUP BY …`. Le moteur ne l'exécute pas du tout dans cet ordre. Il fait :
 
-1. `FROM` et les `JOIN` — il construit l'ensemble des lignes
-2. `WHERE` — il filtre les lignes
-3. `GROUP BY` — il regroupe
-4. `HAVING` — il filtre les groupes
-5. les fonctions de fenêtrage, puis le `SELECT` — il calcule les colonnes de sortie
-6. `ORDER BY` — il trie
-7. `LIMIT` — il coupe
+1. `FROM` et les `JOIN` : il construit l'ensemble des lignes
+2. `WHERE` : il filtre les lignes
+3. `GROUP BY` : il regroupe
+4. `HAVING` : il filtre les groupes
+5. les fonctions de fenêtrage, puis le `SELECT` : il calcule les colonnes de sortie
+6. `ORDER BY` : il trie
+7. `LIMIT` : il coupe
 
 Trois conséquences qu'on comprend immédiatement à partir de là.
 
@@ -231,7 +231,7 @@ CREATE TABLE clients (
 );
 ```
 
-Puis insère **7 clients**, avec les identifiants 1 à 7 — pour que les six premiers correspondent aux `client_id` déjà présents dans `commandes`, et que le septième reste sans commande. C'est lui qui te servira à voir, de tes yeux, la différence entre `INNER JOIN` et `LEFT JOIN`.
+Puis insère **7 clients**, avec les identifiants 1 à 7, pour que les six premiers correspondent aux `client_id` déjà présents dans `commandes`, et que le septième reste sans commande. C'est lui qui te servira à voir, de tes yeux, la différence entre `INNER JOIN` et `LEFT JOIN`.
 
 La forme d'un `INSERT` multi-lignes, à recopier et compléter :
 

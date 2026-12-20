@@ -1,7 +1,7 @@
 "use client";
 
 import { useUserProgress } from "@/lib/userProgress";
-import { AVATAR_COLORS, getAvatarEmoji } from "@/lib/avatars";
+import { AVATAR_COLORS, initiales } from "@/lib/avatars";
 import Link from "next/link";
 
 export default function ProfileWidget() {
@@ -16,13 +16,13 @@ export default function ProfileWidget() {
           <p className="text-white font-semibold text-sm">Bienvenue sur CodeGraft Academy !</p>
           <p className="text-slate-400 text-xs mt-0.5">Crée un compte pour sauvegarder ta progression sur tous tes appareils.</p>
         </div>
-        <Link href="/inscription" className="btn-primary text-sm shrink-0">Créer mon compte →</Link>
+        <Link href="/inscription" className="btn-primary text-sm shrink-0">Créer mon compte</Link>
       </div>
     );
   }
 
   const color = AVATAR_COLORS.find(c => c.id === ctx.colorId) || AVATAR_COLORS[0];
-  const emoji = getAvatarEmoji({ avatarId: ctx.avatarId });
+  const sigle = initiales(ctx.displayName || ctx.user.email);
   const xp = ctx.xp || 0;
   const lessons = ctx.completedLessons?.length || 0;
 
@@ -33,14 +33,14 @@ export default function ProfileWidget() {
   return (
     <div className="card p-5 border-accent/20">
       <div className="flex items-center gap-4 mb-4">
-        <div className={`w-14 h-14 rounded-2xl ${color.bg} flex items-center justify-center text-3xl shrink-0`}>
-          {emoji}
+        <div className={`w-14 h-14 rounded-2xl ${color.bg} flex items-center justify-center text-xl font-semibold shrink-0`}>
+          {sigle}
         </div>
 
         <div className="flex-1 min-w-0">
           <div className="flex items-center gap-2 flex-wrap">
             <p className="font-bold text-white text-lg truncate">{ctx.displayName || ctx.user.email}</p>
-            <span className="text-xs px-2 py-0.5 rounded-full bg-accent/10 border border-accent/30 text-accent-light">
+            <span className="text-xs px-2 py-0.5 rounded-md bg-accent/10 border border-accent/30 text-accent-light">
               {level}
             </span>
           </div>
@@ -49,7 +49,7 @@ export default function ProfileWidget() {
             <span>{lessons} leçons</span>
           </div>
           <div className="mt-2 h-1.5 bg-ink-800 rounded-full overflow-hidden">
-            <div className="h-full bg-gradient-to-r from-accent to-accent-cyan rounded-full transition-all" style={{ width: `${pct}%` }} />
+            <div className="h-full bg-accent rounded-full" style={{ width: `${pct}%` }} />
           </div>
           <p className="text-xs text-slate-600 mt-1">{xp} / {nextXp} XP pour le niveau suivant</p>
         </div>
@@ -67,8 +67,8 @@ export default function ProfileWidget() {
             Projets
           </Link>
         </div>
-        <Link href="/profils" className="text-xs text-accent-light hover:text-accent-cyan">
-          Mon compte →
+        <Link href="/profils" className="text-xs text-accent-light hover:underline">
+          Mon compte
         </Link>
       </div>
     </div>

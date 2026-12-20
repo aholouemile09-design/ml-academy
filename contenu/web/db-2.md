@@ -1,4 +1,4 @@
-MongoDB stocke des **documents** : des objets JSON binaires, regroupés en collections, sans schéma imposé par le serveur. L'absence de schéma est souvent présentée comme la caractéristique principale ; c'est en réalité la conséquence d'un choix plus profond — **les données sont organisées par usage de lecture, pas par entité.**
+MongoDB stocke des **documents** : des objets JSON binaires, regroupés en collections, sans schéma imposé par le serveur. L'absence de schéma est souvent présentée comme la caractéristique principale ; c'est en réalité la conséquence d'un choix plus profond : **les données sont organisées par usage de lecture, pas par entité.**
 
 ```javascript
 const Prediction = new mongoose.Schema({
@@ -20,15 +20,15 @@ C'est la seule décision de modélisation vraiment propre à MongoDB, et elle se
 
 L'adresse d'un utilisateur s'imbrique : on la lit toujours avec lui, elle est petite, elle n'a pas d'existence propre. Les commandes d'un utilisateur se référencent : leur nombre est illimité, on les interroge pour elles-mêmes, et elles vivent leur vie.
 
-L'anti-modèle à connaître est le **tableau non borné** : un document qui accumule des éléments sans limite — les messages d'une conversation, les événements d'un capteur. Deux raisons de ne jamais le faire. Un document MongoDB ne peut pas dépasser **16 Mo**, limite stricte, et l'écriture échoue le jour où elle est franchie. Et bien avant cela, chaque ajout réécrit le document entier et déplace l'index.
+L'anti-modèle à connaître est le **tableau non borné** : un document qui accumule des éléments sans limite (les messages d'une conversation, les événements d'un capteur). Deux raisons de ne jamais le faire. Un document MongoDB ne peut pas dépasser **16 Mo**, limite stricte, et l'écriture échoue le jour où elle est franchie. Et bien avant cela, chaque ajout réécrit le document entier et déplace l'index.
 
-Pour ces cas, le document parent référence une collection d'enfants — exactement comme en relationnel.
+Pour ces cas, le document parent référence une collection d'enfants, exactement comme en relationnel.
 
 ## « Sans schéma » ne veut pas dire « sans structure »
 
 Le schéma existe toujours : il est simplement dans le code qui lit les documents, au lieu d'être dans la base. La différence est que la base ne peut plus le faire respecter.
 
-C'est une liberté utile pendant un prototype, et une dette quand trois versions du code ont écrit trois formes différentes dans la même collection. La discipline minimale : un schéma applicatif — Mongoose, Zod — et un champ de version dans les documents dès qu'une migration de forme est envisageable.
+C'est une liberté utile pendant un prototype, et une dette quand trois versions du code ont écrit trois formes différentes dans la même collection. La discipline minimale : un schéma applicatif (Mongoose, Zod) et un champ de version dans les documents dès qu'une migration de forme est envisageable.
 
 MongoDB sait aussi valider côté serveur, avec un validateur JSON Schema sur la collection. Peu de projets l'utilisent, et c'est dommage : c'est la seule garantie qui survit à un script écrit à la hâte.
 
@@ -80,7 +80,7 @@ const parModele = await Prediction.aggregate([
 
 **L'ordre des étapes détermine la performance.** Un `$match` placé en tête peut utiliser un index et réduire le volume avant tout le reste ; placé après un `$group`, il s'applique à des données déjà calculées en mémoire, sans index possible. La règle : filtrer le plus tôt possible, projeter ensuite pour ne garder que les champs utiles.
 
-`$lookup` fait une jointure. Elle existe, elle fonctionne, et elle est nettement plus lente que l'équivalent relationnel — le moteur n'est pas conçu pour ça. Un besoin régulier de `$lookup` est le signal que le modèle est relationnel et que la base ne l'est pas.
+`$lookup` fait une jointure. Elle existe, elle fonctionne, et elle est nettement plus lente que l'équivalent relationnel : le moteur n'est pas conçu pour ça. Un besoin régulier de `$lookup` est le signal que le modèle est relationnel et que la base ne l'est pas.
 
 ## La durabilité n'est pas acquise
 
@@ -106,7 +106,7 @@ const liste = await Prediction.find(filtre).lean();   // objets JavaScript simpl
 
 Le gain se mesure en facteur, pas en pourcentage, sur une liste de plusieurs centaines d'éléments.
 
-**`findOneAndUpdate` renvoie l'ancien document** par défaut. Il faut `{ new: true }` pour obtenir le nouveau — et l'oubli produit un affichage qui semble avoir « un cran de retard ».
+**`findOneAndUpdate` renvoie l'ancien document** par défaut. Il faut `{ new: true }` pour obtenir le nouveau, et l'oubli produit un affichage qui semble avoir « un cran de retard ».
 
 **La validation ne s'applique pas aux mises à jour.** `required`, `min`, `max` sont vérifiés à la création, pas sur un `updateOne`, sauf avec `{ runValidators: true }`. C'est ainsi que des valeurs impossibles apparaissent dans une collection pourtant « schématisée ».
 
@@ -154,7 +154,7 @@ CREATE INDEX ON produit USING gin (attributs);
 SELECT * FROM produit WHERE attributs @> '{"couleur": "rouge"}';
 ```
 
-Les champs stables — prix, stock, devise — gardent leurs colonnes typées, leurs contraintes et les transactions. Les attributs variables d'une catégorie à l'autre vivent dans `jsonb`, interrogeable et indexable. L'opérateur `@>` teste l'inclusion, `->` extrait du JSON, `->>` extrait du texte.
+Les champs stables (prix, stock, devise) gardent leurs colonnes typées, leurs contraintes et les transactions. Les attributs variables d'une catégorie à l'autre vivent dans `jsonb`, interrogeable et indexable. L'opérateur `@>` teste l'inclusion, `->` extrait du JSON, `->>` extrait du texte.
 
 C'est pour cette raison que PostgreSQL est redevenu le choix par défaut, même pour des données semi-structurées : on ne renonce ni à l'intégrité, ni à la souplesse, ni à une seule base à administrer.
 
@@ -162,8 +162,8 @@ C'est pour cette raison que PostgreSQL est redevenu le choix par défaut, même 
 
 | Situation | Choix |
 | --- | --- |
-| Entités liées, transactions, intégrité — une plateforme, une boutique, une banque | PostgreSQL |
-| Documents autonomes, volume élevé, forme variable — journaux, événements, télémétrie | MongoDB |
+| Entités liées, transactions, intégrité : une plateforme, une boutique, une banque | PostgreSQL |
+| Documents autonomes, volume élevé, forme variable : journaux, événements, télémétrie | MongoDB |
 | Données stables **plus** quelques attributs variables | PostgreSQL avec `jsonb` |
 | Prototype jetable dont le schéma change toutes les heures | Ce qui va le plus vite, et qu'on remplacera |
 
@@ -173,9 +173,9 @@ Et la réponse à « MongoDB est plus rapide » : plus rapide **sur quelle opér
 
 ## Un mot sur les vecteurs
 
-Le sujet rejoint le parcours ML : stocker des **plongements** — des vecteurs de plusieurs centaines de dimensions — pour faire de la recherche sémantique.
+Le sujet rejoint le parcours ML : stocker des **plongements** (des vecteurs de plusieurs centaines de dimensions) pour faire de la recherche sémantique.
 
-Les deux options sérieuses sont `pgvector`, une extension PostgreSQL qui ajoute un type `vector` et des index de voisinage approché, et la recherche vectorielle de MongoDB Atlas. L'intérêt de `pgvector` est de garder les vecteurs **à côté** des données métier : une seule requête filtre par utilisateur, par date et par similarité, sans synchroniser deux bases. Pour un volume modeste — jusqu'à quelques millions de vecteurs — c'est suffisant, et c'est une base de moins à exploiter.
+Les deux options sérieuses sont `pgvector`, une extension PostgreSQL qui ajoute un type `vector` et des index de voisinage approché, et la recherche vectorielle de MongoDB Atlas. L'intérêt de `pgvector` est de garder les vecteurs **à côté** des données métier : une seule requête filtre par utilisateur, par date et par similarité, sans synchroniser deux bases. Pour un volume modeste, jusqu'à quelques millions de vecteurs, c'est suffisant, et c'est une base de moins à exploiter.
 
 Les bases vectorielles spécialisées ne se justifient qu'au-delà, ou quand la recherche vectorielle est le produit lui-même.
 
@@ -188,4 +188,4 @@ Les bases vectorielles spécialisées ne se justifient qu'au-delà, ou quand la 
 5. Envoie `{"motDePasse": {"$ne": null}}` à une route de connexion non validée, sur ta propre machine, et constate. Ajoute ensuite un schéma Zod et réessaie.
 6. Crée une table PostgreSQL avec une colonne `jsonb`, un index GIN, et interroge-la avec `@>`.
 
-**Ressources** : le manuel MongoDB, chapitre modélisation — https://www.mongodb.com/docs/manual/data-modeling · le type JSON de PostgreSQL — https://www.postgresql.org/docs/current/datatype-json.html
+**Ressources** : le manuel MongoDB, chapitre modélisation : https://www.mongodb.com/docs/manual/data-modeling · le type JSON de PostgreSQL : https://www.postgresql.org/docs/current/datatype-json.html

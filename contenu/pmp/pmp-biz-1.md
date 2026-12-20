@@ -22,7 +22,7 @@ Les exigences **internes** sont celles qu'on découvre le plus tard, parce que p
 
 ## Identifier au bon moment
 
-Une exigence de conformité découverte en cours d'exécution coûte un ordre de grandeur de plus que la même exigence connue au cadrage — exactement la courbe du coût de correction vue pour la qualité.
+Une exigence de conformité découverte en cours d'exécution coûte un ordre de grandeur de plus que la même exigence connue au cadrage, exactement la courbe du coût de correction vue pour la qualité.
 
 Le mécanisme de prévention n'est pas un contrôle supplémentaire mais une étape du tout début : **l'identification des parties prenantes**. Les régulateurs, le service conformité, le service juridique, le délégué à la protection des données, la sécurité des systèmes d'information sont des parties prenantes du projet. Les omettre du registre est la cause réelle de la découverte tardive.
 
@@ -52,7 +52,7 @@ Deux points que l'examen exploite.
 
 **La conformité se démontre, elle ne se déclare pas.** L'étape qui manque presque toujours est la conservation des **preuves** : qui a vérifié, quand, sur quoi, avec quel résultat. Un projet conforme sans trace de vérification est indéfendable devant un auditeur.
 
-**La non-conformité se signale.** Découvrir un écart crée l'obligation de le remonter, et cela rejoint directement la valeur Responsabilité du Code d'éthique. Une question qui met en scène une non-conformité découverte attend toujours la divulgation, jamais l'arrangement silencieux — même quand le signalement est coûteux pour le projet.
+**La non-conformité se signale.** Découvrir un écart crée l'obligation de le remonter, et cela rejoint directement la valeur Responsabilité du Code d'éthique. Une question qui met en scène une non-conformité découverte attend toujours la divulgation, jamais l'arrangement silencieux, même quand le signalement est coûteux pour le projet.
 
 ## Gouverner un projet
 
@@ -66,7 +66,7 @@ Elle s'exerce à trois niveaux, et confondre les niveaux fait choisir le mauvais
 | **Programme** | La coordination entre projets liés, les bénéfices d'ensemble | Produisons-nous les bénéfices attendus ? |
 | **Projet** | L'exécution, les changements, les écarts | Faisons-nous les choses **bien** ? |
 
-Une décision d'arrêt de projet appartient au portefeuille, pas au projet. Un arbitrage de priorité entre deux projets concurrents aussi. Un chef de projet qui tente de régler à son niveau un conflit de priorités entre deux initiatives perd son temps — et la bonne réponse est d'escalader, parce que c'est hors de son contrôle.
+Une décision d'arrêt de projet appartient au portefeuille, pas au projet. Un arbitrage de priorité entre deux projets concurrents aussi. Un chef de projet qui tente de régler à son niveau un conflit de priorités entre deux initiatives perd son temps, et la bonne réponse est d'escalader, parce que c'est hors de son contrôle.
 
 Les instruments de la gouvernance au niveau projet :
 
@@ -82,7 +82,7 @@ Trois mots qui ne désignent pas la même chose, et l'examen les distingue.
 
 **Le contrôle** est interne à l'équipe et continu : vérifier que ce qu'on produit est conforme.
 
-**La revue** est un examen à un moment donné, par les parties prenantes concernées, avec une décision à la clé — passer la porte ou non.
+**La revue** est un examen à un moment donné, par les parties prenantes concernées, avec une décision à la clé : passer la porte ou non.
 
 **L'audit** est conduit par une partie **indépendante** du projet, selon un référentiel, et produit des constats opposables. Il ne juge pas des personnes : il vérifie la conformité d'un processus ou d'un résultat à une règle.
 
@@ -104,4 +104,4 @@ La troisième question est celle qu'on ne pose jamais. Une stratégie change plu
 4. Pour une exigence de conformité de ton projet, retrouve la preuve de vérification. Si elle n'existe pas, la conformité n'est pas démontrable.
 5. Écris tes seuils de gouvernance. Si tu ne sais pas jusqu'à quel montant tu peux engager seul, personne ne le sait.
 
-**Ressource** : Andrew Ramdayal, domaine Business Environment — https://www.youtube.com/AndrewRamdayal
+**Ressource** : Andrew Ramdayal, domaine Business Environment : https://www.youtube.com/AndrewRamdayal

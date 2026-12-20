@@ -1,6 +1,6 @@
 C'est la leçon la plus technique du parcours, et la seule où l'examen demande de calculer. Le calcul complet d'EVM sur un projet de 200 000 € et les quatre diagnostics par combinaison de CPI et SPI sont construits dans les exercices de cette leçon.
 
-Cette page traite ce qui vient avant le calcul : la **mécanique de l'échéancier**, les techniques d'**estimation** et ce qu'elles valent, la structure du **budget** et ses réserves, puis les formules de **prévision** — celles qui regardent la fin du projet plutôt que l'instant présent.
+Cette page traite ce qui vient avant le calcul : la **mécanique de l'échéancier**, les techniques d'**estimation** et ce qu'elles valent, la structure du **budget** et ses réserves, puis les formules de **prévision**, celles qui regardent la fin du projet plutôt que l'instant présent.
 
 ## Construire un échéancier : l'enchaînement
 
@@ -22,13 +22,13 @@ L'ordre importe : **on ne met pas de dates avant d'avoir les dépendances.** Un 
 | **Fin-fin** | B finit quand A finit | La rédaction de la documentation finit avec le développement |
 | **Début-fin** | B finit quand A commence | Rare. L'ancien système s'arrête quand le nouveau démarre |
 
-À quoi s'ajoutent les **décalages** : un **retard** impose d'attendre après la fin du prédécesseur — le séchage du béton avant de poser le carrelage ; une **avance** permet de commencer avant la fin complète du prédécesseur.
+À quoi s'ajoutent les **décalages** : un **retard** impose d'attendre après la fin du prédécesseur ; le séchage du béton avant de poser le carrelage ; une **avance** permet de commencer avant la fin complète du prédécesseur.
 
 Et une classification croisée que l'examen teste :
 
 **Les dépendances obligatoires** sont inhérentes à la nature du travail. On ne peut pas les supprimer.
 
-**Les dépendances optionnelles** viennent d'une bonne pratique ou d'une préférence. Elles **peuvent** être remises en cause — et c'est précisément ce qu'on fait quand on comprime un échéancier.
+**Les dépendances optionnelles** viennent d'une bonne pratique ou d'une préférence. Elles **peuvent** être remises en cause, et c'est précisément ce qu'on fait quand on comprime un échéancier.
 
 **Les dépendances externes** dépendent de quelque chose hors du projet : une livraison fournisseur, une autorisation administrative.
 
@@ -46,7 +46,7 @@ Deux marges à distinguer, et la confusion est fréquente :
 
 **La marge libre** est le retard qu'elle peut prendre **sans retarder l'activité suivante**.
 
-La marge libre est toujours inférieure ou égale à la marge totale. Utiliser la marge totale d'une activité consomme celle de toutes les suivantes du même chemin — ce qui explique pourquoi un petit retard « sans conséquence » en début de projet fait disparaître la souplesse plus loin.
+La marge libre est toujours inférieure ou égale à la marge totale. Utiliser la marge totale d'une activité consomme celle de toutes les suivantes du même chemin, ce qui explique pourquoi un petit retard « sans conséquence » en début de projet fait disparaître la souplesse plus loin.
 
 Trois précisions qui valent des points :
 
@@ -86,7 +86,7 @@ Triangulaire :  (O + M + P) / 3            poids egal
 Beta (PERT)  :  (O + 4M + P) / 6           le plus probable pese quatre fois
 ```
 
-Son intérêt n'est pas la moyenne mais l'**écart entre O et P** : il mesure l'incertitude. Une activité estimée entre 2 et 20 jours n'est pas une activité de 8 jours, c'est une activité qu'on ne sait pas estimer — et c'est une information à traiter, pas à moyenner.
+Son intérêt n'est pas la moyenne mais l'**écart entre O et P** : il mesure l'incertitude. Une activité estimée entre 2 et 20 jours n'est pas une activité de 8 jours, c'est une activité qu'on ne sait pas estimer, et c'est une information à traiter, pas à moyenner.
 
 Trois précisions d'examen :
 
@@ -109,8 +109,8 @@ estimations des lots de travail
 
 | Réserve | Couvre | Qui l'engage | Dans la référence ? |
 | --- | --- | --- | --- |
-| **Contingence** | Les risques **identifiés** — les inconnues connues | Le **chef de projet** | **Oui** |
-| **Management** | L'imprévu — les inconnues inconnues | La **direction** ou le sponsor | **Non** |
+| **Contingence** | Les risques **identifiés** : les inconnues connues | Le **chef de projet** | **Oui** |
+| **Management** | L'imprévu : les inconnues inconnues | La **direction** ou le sponsor | **Non** |
 
 Cette distinction produit une famille de questions. Un risque identifié qui se matérialise se finance sur la réserve de contingence, que le chef de projet engage lui-même. Un événement totalement imprévu demande d'aller chercher la réserve de management, ce qui passe par la direction. Et puiser dans la réserve de management **modifie la référence de base des coûts**, donc demande une demande de changement.
 
@@ -150,13 +150,13 @@ Il répond à : **quelle performance de coût faut-il tenir sur le travail resta
 
 Les mêmes questions, d'autres instruments.
 
-**La vélocité** mesure la quantité d'éléments terminés par itération. Elle sert à prévoir, pas à comparer des équipes — une vélocité se compare à elle-même dans le temps.
+**La vélocité** mesure la quantité d'éléments terminés par itération. Elle sert à prévoir, pas à comparer des équipes : une vélocité se compare à elle-même dans le temps.
 
 **Le graphique d'avancement descendant** montre le travail restant, par itération ou pour la version complète. Sa pente projetée donne la date d'achèvement probable.
 
 **Le graphique d'avancement cumulé** montre le travail terminé **et** le périmètre total. C'est le seul des deux qui rend une dérive de périmètre visible : la courbe du haut monte.
 
-Et la mesure du temps de traversée — la durée entre le moment où un élément entre dans le flux et celui où il est livré — est l'indicateur le plus utile en flux tiré, parce qu'il prédit mieux que la vélocité.
+Et la mesure du temps de traversée (la durée entre le moment où un élément entre dans le flux et celui où il est livré) est l'indicateur le plus utile en flux tiré, parce qu'il prédit mieux que la vélocité.
 
 ## Au clavier
 
@@ -166,4 +166,4 @@ Et la mesure du temps de traversée — la durée entre le moment où un éléme
 4. Vérifie si ton budget distingue une réserve de contingence et une réserve de management. Si tu n'as aucune réserve, ton budget est une estimation présentée comme un engagement.
 5. Calcule le TCPI de ton projet. S'il dépasse 1,10, prépare la conversation.
 
-**Ressource** : David McLachlan, l'EVM expliqué avec des exercices — https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg
+**Ressource** : David McLachlan, l'EVM expliqué avec des exercices : https://www.youtube.com/channel/UC8uqqZwyoW303ZeWyUiNdMg

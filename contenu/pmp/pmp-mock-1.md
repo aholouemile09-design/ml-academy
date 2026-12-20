@@ -24,15 +24,15 @@ D'où une conséquence de planification : **il faut réserver des lots inédits*
 
 **Il n'existe pas de seuil de réussite publié.** Le résultat est produit par un modèle psychométrique, et les 70 % qui circulent sont une estimation empirique, pas une règle. Un objectif de 75 à 80 % sur une banque sérieuse est la cible raisonnable, et la marge n'est pas de la prudence excessive : c'est ce qui absorbe l'écart de calibrage entre une banque et l'examen réel.
 
-**Les banques sont mal calibrées dans les deux sens.** Certaines sont plus faciles que l'examen — leurs questions sont plus courtes et leurs distracteurs moins plausibles. D'autres sont plus difficiles, par des questions de connaissance pure que l'examen réel ne pose plus. D'où la règle déjà posée au module Fondamentaux : **on suit la progression, pas la valeur absolue.**
+**Les banques sont mal calibrées dans les deux sens.** Certaines sont plus faciles que l'examen : leurs questions sont plus courtes et leurs distracteurs moins plausibles. D'autres sont plus difficiles, par des questions de connaissance pure que l'examen réel ne pose plus. D'où la règle déjà posée au module Fondamentaux : **on suit la progression, pas la valeur absolue.**
 
-**Un score global cache un profil.** C'est le point que le premier exercice de cette leçon fait travailler. Un global à 72 % avec Business Environment à 55 % est plus inquiétant qu'un global à 68 % réparti uniformément, parce que ce domaine pèse 26 % de l'examen — et parce que le résultat officiel est rendu domaine par domaine.
+**Un score global cache un profil.** C'est le point que le premier exercice de cette leçon fait travailler. Un global à 72 % avec Business Environment à 55 % est plus inquiétant qu'un global à 68 % réparti uniformément, parce que ce domaine pèse 26 % de l'examen, et parce que le résultat officiel est rendu domaine par domaine.
 
 | Pondération ECO 2026 | Questions notées (sur 170) |
 | --- | --- |
-| People — 33 % | environ 56 |
-| Process — 41 % | environ 70 |
-| Business Environment — 26 % | environ 44 |
+| People : 33 % | environ 56 |
+| Process : 41 % | environ 70 |
+| Business Environment : 26 % | environ 44 |
 
 Cette arithmétique est celle qui sert à décider où mettre les derniers jours : un point de pourcentage gagné sur Process vaut plus de questions qu'un point gagné sur Business.
 
@@ -51,7 +51,7 @@ C'est l'outil central de l'analyse, parce que chaque famille se corrige par un g
 
 Le constat qui surprend la plupart des candidats, et que l'exercice fait découvrir : **la famille « connaissance » est minoritaire.** Dans un résultat typique, la majorité des erreurs viennent de la lecture, du rôle et du rythme. C'est une bonne nouvelle, parce que ces trois familles se corrigent plus vite qu'un domaine entier à réapprendre.
 
-Et c'est aussi l'explication du score qui stagne, sujet du cas situationnel de cette leçon : réviser du cours corrige la seule famille qui n'est pas la cause. Le travail qui fait monter le score est inconfortable — relire ses propres raisonnements ratés — alors que relire un cours est agréable et donne le sentiment de progresser.
+Et c'est aussi l'explication du score qui stagne, sujet du cas situationnel de cette leçon : réviser du cours corrige la seule famille qui n'est pas la cause. Le travail qui fait monter le score est inconfortable (relire ses propres raisonnements ratés) alors que relire un cours est agréable et donne le sentiment de progresser.
 
 ## Le protocole d'analyse
 
@@ -67,7 +67,7 @@ Pour chaque erreur, quatre éléments :
 
 **La famille d'erreur.** Un mot, pris dans le tableau ci-dessus. C'est ce qui permet, après trois examens blancs, de voir un motif au lieu d'une liste.
 
-Et deux erreurs de méthode à éviter : analyser uniquement les mauvaises réponses — une bonne réponse trouvée par élimination chanceuse est une erreur future, et elle mérite une ligne — et analyser le soir même d'un test de quatre heures, où l'attention ne suit plus. Le lendemain est mieux.
+Et deux erreurs de méthode à éviter : analyser uniquement les mauvaises réponses (une bonne réponse trouvée par élimination chanceuse est une erreur future, et elle mérite une ligne) et analyser le soir même d'un test de quatre heures, où l'attention ne suit plus. Le lendemain est mieux.
 
 ## Les critères pour réserver
 
@@ -83,7 +83,7 @@ La question « suis-je prêt ? » se tranche sur des critères, pas sur une impr
 
 **Un journal d'erreurs dont les familles ne se répètent plus.** Le signe que la correction a pris.
 
-Si ces cinq critères sont réunis, la date se réserve. S'ils ne le sont pas, la question n'est pas « est-ce que je tente quand même » mais « lequel manque, et combien de jours demande-t-il » — et la réponse se calcule, ce qui est l'objet de la leçon suivante.
+Si ces cinq critères sont réunis, la date se réserve. S'ils ne le sont pas, la question n'est pas « est-ce que je tente quand même » mais « lequel manque, et combien de jours demande-t-il », et la réponse se calcule, ce qui est l'objet de la leçon suivante.
 
 ## Au clavier
 
@@ -93,4 +93,4 @@ Si ces cinq critères sont réunis, la date se réserve. S'ils ne le sont pas, l
 4. Marque les questions que tu as eues sans être sûr. Ce sont des erreurs en attente.
 5. Vérifie tes cinq critères de réservation, un par un. Celui qui manque te dit quoi faire cette semaine.
 
-**Ressource** : PM Exam Simulator, examens blancs chronométrés — https://www.pm-exam-simulator.com
+**Ressource** : PM Exam Simulator, examens blancs chronométrés : https://www.pm-exam-simulator.com

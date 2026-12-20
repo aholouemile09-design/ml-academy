@@ -13,7 +13,7 @@ Cette page traite les mécanismes : les **quatre axes** sur lesquels on hybride,
 | **Par équipe** | Des équipes de cadres différents sur un même programme | Trois équipes en sprints, une équipe d'exploitation en flux |
 | **Par cadence** | Un rythme de développement et un rythme de livraison distincts | Sprints de deux semaines, mise en production trimestrielle |
 
-Le quatrième axe est le moins compris et le plus utile. Travailler en itérations courtes n'oblige pas à livrer en production à chaque itération — et dans un environnement réglementé, bancaire ou industriel, c'est souvent impossible. Une équipe peut donc être pleinement agile dans son fonctionnement et livrer selon un calendrier imposé.
+Le quatrième axe est le moins compris et le plus utile. Travailler en itérations courtes n'oblige pas à livrer en production à chaque itération, et dans un environnement réglementé, bancaire ou industriel, c'est souvent impossible. Une équipe peut donc être pleinement agile dans son fonctionnement et livrer selon un calendrier imposé.
 
 Et le critère d'hybridation s'applique **composante par composante**, pas au projet entier. C'est le point que l'exercice d'application de cette leçon fait pratiquer : une même initiative contient presque toujours des parties très prévisibles et des parties très incertaines, et les traiter identiquement est l'erreur de départ.
 
@@ -27,13 +27,13 @@ Quatre patrons couvrent la majorité des cas réels, et les reconnaître accél�
 
 **Jalons contractuels, contenu agile.** Des dates et des livraisons engagées vis-à-vis d'un client ou d'un régulateur, avec un contenu priorisé à l'intérieur de chaque tranche. C'est l'hybride du monde des appels d'offres.
 
-**Développement itératif, déploiement par vagues.** Le produit se construit en sprints ; son déploiement suit un séquencement planifié — site par site, filiale par filiale — avec une adaptation locale à chaque vague.
+**Développement itératif, déploiement par vagues.** Le produit se construit en sprints ; son déploiement suit un séquencement planifié (site par site, filiale par filiale) avec une adaptation locale à chaque vague.
 
 ## Traduire un avancement agile en information de gouvernance
 
 C'est la compétence pratique la plus demandée, et elle repose sur une question préalable : **que cherche réellement la gouvernance ?**
 
-Un comité de direction qui demande un planning à vingt-quatre mois ne veut pas un diagramme de barres. Il veut trois choses : savoir si l'engagement sera tenu, pouvoir rendre des comptes, et pouvoir arbitrer entre initiatives. Un dispositif agile peut fournir les trois, mieux qu'un planning — à condition de traduire.
+Un comité de direction qui demande un planning à vingt-quatre mois ne veut pas un diagramme de barres. Il veut trois choses : savoir si l'engagement sera tenu, pouvoir rendre des comptes, et pouvoir arbitrer entre initiatives. Un dispositif agile peut fournir les trois, mieux qu'un planning, à condition de traduire.
 
 | Ce que la gouvernance demande | Ce que l'agile fournit à la place |
 | --- | --- |
@@ -45,7 +45,7 @@ Un comité de direction qui demande un planning à vingt-quatre mois ne veut pas
 
 Deux arguments décisifs à retenir, parce qu'ils renversent la discussion.
 
-**Un avancement agile est plus fiable qu'un avancement prédictif.** Dire « 40 % du périmètre est livré, testé et accepté » est vérifiable. Dire « nous sommes à 68 % » sur la base de tâches déclarées faites ne l'est pas — et l'écart entre les deux est la cause la plus fréquente des projets qui sont à 90 % pendant six mois.
+**Un avancement agile est plus fiable qu'un avancement prédictif.** Dire « 40 % du périmètre est livré, testé et accepté » est vérifiable. Dire « nous sommes à 68 % » sur la base de tâches déclarées faites ne l'est pas, et l'écart entre les deux est la cause la plus fréquente des projets qui sont à 90 % pendant six mois.
 
 **Une fourchette de dates est plus honnête qu'une date unique.** Une date unique annoncée tôt est une fourchette dont on a caché la largeur. Présenter « 80 % de chances d'achèvement avant fin mars » donne au comité une information sur laquelle il peut décider.
 
@@ -53,7 +53,7 @@ Et le point de méthode : on ne demande pas à la gouvernance d'apprendre un nou
 
 ## La planification à l'échelle comme pont
 
-Dans un programme hybride, le dispositif qui réconcilie les deux mondes est un **jalon de planification commun** à toutes les équipes, à intervalle régulier — typiquement tous les deux à trois mois.
+Dans un programme hybride, le dispositif qui réconcilie les deux mondes est un **jalon de planification commun** à toutes les équipes, à intervalle régulier, typiquement tous les deux à trois mois.
 
 Son fonctionnement : les équipes planifient ensemble le contenu de la période à venir, identifient leurs dépendances mutuelles, et s'engagent sur des objectifs. La gouvernance obtient un périmètre engagé sur un horizon qu'elle peut gérer ; les équipes conservent leur liberté d'ajustement à l'intérieur de la période.
 
@@ -63,7 +63,7 @@ C'est aussi le moment où l'EVM devient applicable : le périmètre de la pério
 
 L'agilité et le forfait se contredisent frontalement, et c'est un sujet d'examen.
 
-Un **forfait** suppose un périmètre défini précisément à l'avance — c'est la condition pour qu'un fournisseur accepte un prix ferme. L'agilité suppose un périmètre variable. Les deux ne peuvent pas être vrais en même temps.
+Un **forfait** suppose un périmètre défini précisément à l'avance : c'est la condition pour qu'un fournisseur accepte un prix ferme. L'agilité suppose un périmètre variable. Les deux ne peuvent pas être vrais en même temps.
 
 Ce qui se passe quand on signe quand même un forfait sur un projet agile : le fournisseur se protège en figeant le périmètre dès le premier jour, puis facture chaque évolution en avenant. Le client croit avoir acheté de l'adaptabilité et a acheté un projet prédictif avec des cérémonies.
 
@@ -99,4 +99,4 @@ Et la règle de vérification : **pour chaque pratique conservée, nommer la dé
 4. Calcule une fourchette de dates à partir de ton débit observé, et présente-la à la place de ta date unique.
 5. Liste les dispositifs de pilotage de ton projet et repère les doublons. Chaque doublon est un coût que tu paies deux fois.
 
-**Ressource** : l'Agile Practice Guide, à lire en entier — https://www.pmi.org/learning/exam-prep
+**Ressource** : l'Agile Practice Guide, à lire en entier : https://www.pmi.org/learning/exam-prep

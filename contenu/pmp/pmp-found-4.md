@@ -27,7 +27,7 @@ DOMAINE                 (3 au total, avec un pourcentage)
 
 **La tâche** est une responsabilité du chef de projet, formulée par un verbe d'action. C'est l'unité qui compte : chaque tâche de l'ECO est un sujet dont des questions peuvent sortir.
 
-**L'enabler** est un exemple de ce que recouvre la tâche. Le document précise que les enablers sont **illustratifs et non exhaustifs** — ils montrent le genre de travail attendu sans en faire une liste fermée.
+**L'enabler** est un exemple de ce que recouvre la tâche. Le document précise que les enablers sont **illustratifs et non exhaustifs** : ils montrent le genre de travail attendu sans en faire une liste fermée.
 
 C'est à ce troisième niveau que l'ECO devient utile, parce que **les enablers ressemblent aux questions**. Un enabler comme « interpréter la source du conflit et son étape » annonce une famille de questions : on te décrira un conflit et on te demandera de l'identifier avant d'agir. Lire les enablers d'une tâche, c'est lire par avance la forme des questions qu'elle produira.
 
@@ -67,7 +67,7 @@ Le chiffre à retenir est le troisième. **Business Environment est passé de 8 
 
 Deux lectures de ce tableau.
 
-**Le passage de 12 principes à 6 n'est pas une simplification cosmétique.** C'est la poursuite d'un mouvement commencé avec le PMBOK 7 : s'éloigner d'une liste de processus à appliquer pour aller vers des principes à interpréter selon le contexte. C'est exactement ce que l'examen mesure — du jugement, pas de la conformité.
+**Le passage de 12 principes à 6 n'est pas une simplification cosmétique.** C'est la poursuite d'un mouvement commencé avec le PMBOK 7 : s'éloigner d'une liste de processus à appliquer pour aller vers des principes à interpréter selon le contexte. C'est exactement ce que l'examen mesure, du jugement, pas de la conformité.
 
 **Les 40 processus existent encore, et c'est souvent mal compris.** Leur retour dans un livre unique ne signifie pas qu'il faut mémoriser leurs entrées et sorties. Ils servent de vocabulaire partagé : quand une question parle de « maîtrise des modifications » ou de « clôture du projet ou de la phase », elle emploie ces noms. Il faut les reconnaître, pas les réciter.
 
@@ -77,7 +77,7 @@ Deux lectures de ce tableau.
 
 C'est la conséquence la plus coûteuse de ce module, et elle mérite d'être dite directement.
 
-Une grande part des cours, fiches, vidéos et banques de questions en circulation ont été écrits pour l'examen d'avant. Ils sont souvent de bonne qualité — simplement calibrés sur un autre référentiel, d'autres pondérations et d'autres formats de questions. Trois signes permettent de repérer une ressource périmée :
+Une grande part des cours, fiches, vidéos et banques de questions en circulation ont été écrits pour l'examen d'avant. Ils sont souvent de bonne qualité : simplement calibrés sur un autre référentiel, d'autres pondérations et d'autres formats de questions. Trois signes permettent de repérer une ressource périmée :
 
 Elle parle des **49 processus** et de leurs tableaux d'entrées-sorties comme du cœur de l'examen.
 
@@ -85,7 +85,7 @@ Elle annonce des pondérations **42 / 50 / 8**, ou traite Business Environment e
 
 Elle ne mentionne ni les **études de cas**, ni les **questions visuelles**.
 
-Le réflexe à garder : devant toute ressource, chercher d'abord sa date et le référentiel qu'elle cite. Et quand un doute subsiste, l'ECO tranche — c'est le seul document qui définit l'examen.
+Le réflexe à garder : devant toute ressource, chercher d'abord sa date et le référentiel qu'elle cite. Et quand un doute subsiste, l'ECO tranche : c'est le seul document qui définit l'examen.
 
 ## Au clavier
 
@@ -94,4 +94,4 @@ Le réflexe à garder : devant toute ressource, chercher d'abord sa date et le r
 3. Prends trois tâches et écris la réponse prédictive puis la réponse agile. L'écart entre les deux est ce que testent 60 % des questions.
 4. Vérifie la date et le référentiel de chaque ressource que tu comptes utiliser. Mets de côté celles qui citent les 49 processus comme structure de l'examen.
 
-**Ressource** : ECO 2026, PDF officiel et gratuit — https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf
+**Ressource** : ECO 2026, PDF officiel et gratuit : https://www.pmi.org/-/media/pmi/documents/public/pdf/certifications/new-pmp-examination-content-outline-2026.pdf

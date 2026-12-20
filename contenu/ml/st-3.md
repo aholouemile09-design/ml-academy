@@ -12,7 +12,7 @@ y(t) = g(t) + s(t) + h(t) + ε
        └──────────────── tendance (lineaire par morceaux, ou logistique)
 ```
 
-Regarde ce qui n'est **pas** dans cette équation : il n'y a aucun `y[t−1]`, aucun `y[t−7]`, aucune erreur passée. Le membre de droite ne contient que `t`. C'est un modèle additif généralisé — une régression sur le temps — et non un modèle de la dépendance temporelle des observations, comme l'est un ARIMA.
+Regarde ce qui n'est **pas** dans cette équation : il n'y a aucun `y[t−1]`, aucun `y[t−7]`, aucune erreur passée. Le membre de droite ne contient que `t`. C'est un modèle additif généralisé (une régression sur le temps) et non un modèle de la dépendance temporelle des observations, comme l'est un ARIMA.
 
 Cinq conséquences en découlent, et elles expliquent tout le comportement de l'outil.
 
@@ -40,14 +40,14 @@ Conséquence directe, mesurée sur les 20 derniers jours de la même série, cha
 
 **La stationnarité ne le concerne pas.** Pas de test ADF, pas de différenciation, pas de `d` à choisir : la tendance est un terme du modèle, pas une nuisance à retirer.
 
-**Ses résidus restent autocorrélés, et ce n'est pas un défaut.** Sur la même série, dont le bruit est un AR(1) de coefficient 0,7 — exactement le genre de structure qu'un ARIMA capte :
+**Ses résidus restent autocorrélés, et ce n'est pas un défaut.** Sur la même série, dont le bruit est un AR(1) de coefficient 0,7, exactement le genre de structure qu'un ARIMA capte :
 
 ```
 autocorrelation au lag 1 des residus de Prophet : 0,674
 Ljung-Box sur ces residus (lag 10)              : p = 2e-238
 ```
 
-Le modèle a laissé la totalité de la mémoire courte dans ses résidus, parce qu'il n'a aucun mécanisme pour la voir. Un ARIMA dans cet état serait déclaré incomplet ; un Prophet dans cet état fait ce pour quoi il est écrit. **Les deux outils ne promettent pas la même chose** — ARIMA promet d'épuiser la structure temporelle, Prophet de décomposer lisiblement un signal calendaire — et appliquer le critère de validation de l'un à l'autre n'a pas de sens.
+Le modèle a laissé la totalité de la mémoire courte dans ses résidus, parce qu'il n'a aucun mécanisme pour la voir. Un ARIMA dans cet état serait déclaré incomplet ; un Prophet dans cet état fait ce pour quoi il est écrit. **Les deux outils ne promettent pas la même chose** : ARIMA promet d'épuiser la structure temporelle, Prophet de décomposer lisiblement un signal calendaire, et appliquer le critère de validation de l'un à l'autre n'a pas de sens.
 
 **Le résumé de l'arbitrage** : Prophet achète la robustesse et la lisibilité en renonçant à la mémoire courte de la série. Sur un horizon de plusieurs semaines ou mois, où la mémoire courte ne sert plus à rien, c'est un excellent marché. Sur un horizon d'un ou deux pas, c'est un mauvais marché.
 
@@ -81,7 +81,7 @@ prevision = modele.predict(futur)
 prevision[["ds", "yhat", "yhat_lower", "yhat_upper"]].tail()
 ```
 
-Deux détails du code qui comptent : `make_future_dataframe` renvoie **l'historique plus l'horizon**, pas seulement le futur — d'où le `tail()` pour ne lire que les dates nouvelles. Et `interval_width` vaut **0,80 par défaut** : un intervalle de Prophet non paramétré n'est pas à 95 %, et comparer un « intervalle Prophet » à un « IC 95 % d'ARIMA » sans le savoir fait conclure n'importe quoi.
+Deux détails du code qui comptent : `make_future_dataframe` renvoie **l'historique plus l'horizon**, pas seulement le futur, d'où le `tail()` pour ne lire que les dates nouvelles. Et `interval_width` vaut **0,80 par défaut** : un intervalle de Prophet non paramétré n'est pas à 95 %, et comparer un « intervalle Prophet » à un « IC 95 % d'ARIMA » sans le savoir fait conclure n'importe quoi.
 
 ## Les points de rupture ne sont cherchés que dans les 80 % premiers
 
@@ -99,7 +99,7 @@ Ce n'est pas une approximation de documentation, ça se lit sur le modèle ajust
 m.changepoints          # 25 dates, de 2022-02-17 a 2025-03-13
 ```
 
-La dernière rupture candidate tombe à **79,9 % de l'historique** : les neuf derniers mois et demi n'en contiennent aucune. **Le dernier cinquième de ton historique ne peut donc contenir aucune rupture de tendance** du point de vue du modèle. C'est délibéré — la documentation l'explique par la volonté de ne pas épouser les fluctuations de fin de série et de garder une tendance projetable — mais la conséquence est claire : **une inflexion récente est invisible, et c'est précisément l'inflexion qui compte le plus pour prévoir.**
+La dernière rupture candidate tombe à **79,9 % de l'historique** : les neuf derniers mois et demi n'en contiennent aucune. **Le dernier cinquième de ton historique ne peut donc contenir aucune rupture de tendance** du point de vue du modèle. C'est délibéré (la documentation l'explique par la volonté de ne pas épouser les fluctuations de fin de série et de garder une tendance projetable) mais la conséquence est claire : **une inflexion récente est invisible, et c'est précisément l'inflexion qui compte le plus pour prévoir.**
 
 Trois réponses, par ordre de préférence :
 
@@ -110,7 +110,7 @@ Prophet(changepoints=["2025-09-01"])
 # 2. elargir la zone de recherche, si on soupconne une inflexion recente
 Prophet(changepoint_range=0.95)
 
-# 3. assouplir la tendance — a manier avec prudence, voir l'exercice
+# 3. assouplir la tendance : a manier avec prudence, voir l'exercice
 Prophet(changepoint_prior_scale=0.5)
 ```
 
@@ -118,7 +118,7 @@ Déclarer vaut mieux que chercher : si tu sais qu'un changement de gamme a eu li
 
 ## L'intervalle de Prophet n'est pas de même nature que celui d'ARIMA
 
-C'est une source de malentendu durable. L'intervalle d'un ARIMA se déduit analytiquement de la structure du modèle — la deuxième leçon montre qu'il plafonne pour `d=0` et croît en `√h` pour `d=1`. Celui de Prophet est **simulé**, et sur une hypothèse particulière : le futur connaîtra des changements de tendance **à la même fréquence et de la même ampleur** que ceux observés dans l'historique. Prophet projette cette distribution de ruptures et en tire des trajectoires.
+C'est une source de malentendu durable. L'intervalle d'un ARIMA se déduit analytiquement de la structure du modèle : la deuxième leçon montre qu'il plafonne pour `d=0` et croît en `√h` pour `d=1`. Celui de Prophet est **simulé**, et sur une hypothèse particulière : le futur connaîtra des changements de tendance **à la même fréquence et de la même ampleur** que ceux observés dans l'historique. Prophet projette cette distribution de ruptures et en tire des trajectoires.
 
 Deux implications concrètes.
 
@@ -137,7 +137,7 @@ Mesuré sur 400 points quotidiens, largeur moyenne de l'intervalle sur 60 jours 
 | MAP (`mcmc_samples=0`, défaut) | 19,58 | 0,2 s |
 | MCMC (`mcmc_samples=200`) | **21,72** | 5,3 s |
 
-Onze pour cent d'intervalle en plus, pour vingt-six fois le temps de calcul — et sur une vraie série, avec davantage d'échantillons, l'écart est plus grand. **L'intervalle par défaut est donc optimiste**, d'autant plus que la saisonnalité est estimée sur peu de cycles.
+Onze pour cent d'intervalle en plus, pour vingt-six fois le temps de calcul, et sur une vraie série, avec davantage d'échantillons, l'écart est plus grand. **L'intervalle par défaut est donc optimiste**, d'autant plus que la saisonnalité est estimée sur peu de cycles.
 
 ## L'ordre de Fourier est le vrai bouton de la saisonnalité
 
@@ -149,9 +149,9 @@ Onze pour cent d'intervalle en plus, pour vingt-six fois le temps de calcul — 
 | hebdomadaire | 3 | 6 |
 | journalière | 4 | 8 |
 
-Cela se vérifie sur le modèle ajusté, `m.seasonalities` listant chaque saisonnalité active avec sa période et son ordre — utile pour constater ce que `auto` a réellement décidé d'activer, qui dépend de la longueur et du pas de la série.
+Cela se vérifie sur le modèle ajusté, `m.seasonalities` listant chaque saisonnalité active avec sa période et son ordre : utile pour constater ce que `auto` a réellement décidé d'activer, qui dépend de la longueur et du pas de la série.
 
-Un ordre élevé permet un profil saisonnier très découpé — et donc de surapprendre le bruit saisonnier. Un ordre faible lisse. C'est le réglage à faire quand la saisonnalité détectée paraît trop ondulée ou trop plate :
+Un ordre élevé permet un profil saisonnier très découpé, et donc de surapprendre le bruit saisonnier. Un ordre faible lisse. C'est le réglage à faire quand la saisonnalité détectée paraît trop ondulée ou trop plate :
 
 ```python
 modele = Prophet(yearly_seasonality=False, weekly_seasonality=True)
@@ -162,7 +162,7 @@ modele.add_seasonality(name="trimestre",  period=91.25,  fourier_order=2)
 
 Et c'est ici que Prophet prend sa revanche sur SARIMA : **trois saisonnalités emboîtées coûtent 22 colonnes de régression**, là où la deuxième leçon montre qu'un seul `seasonal_order` à `m = 52` coûte déjà 8,6 secondes et un avertissement de convergence.
 
-Une saisonnalité peut aussi être **conditionnelle** — un profil hebdomadaire différent en haute et basse saison :
+Une saisonnalité peut aussi être **conditionnelle** : un profil hebdomadaire différent en haute et basse saison :
 
 ```python
 train["haute_saison"] = train["ds"].dt.month.isin([6, 7, 8])
@@ -190,7 +190,7 @@ modele = Prophet(holidays=evenements)
 
 `lower_window` et `upper_window` sont ce qui distingue un vrai modèle d'événement d'un simple indicateur : un Black Friday influence les deux jours qui le précèdent, des soldes d'hiver durent quatre semaines. Chaque jour de la fenêtre reçoit son propre coefficient.
 
-Pour une série qui **sature** — pénétration d'un marché, adoption d'un produit —, la tendance linéaire par morceaux extrapole une croissance infinie. La croissance logistique y répond, et elle exige une colonne de plafond **dans l'historique et dans le futur** :
+Pour une série qui **sature** (pénétration d'un marché, adoption d'un produit), la tendance linéaire par morceaux extrapole une croissance infinie. La croissance logistique y répond, et elle exige une colonne de plafond **dans l'historique et dans le futur** :
 
 ```python
 train["cap"] = 100_000            # plafond, dans la meme unite que y
@@ -212,7 +212,7 @@ futur["prix_moyen"]  = prix_planifies
 futur["temperature"] = temperatures_prevues    # ... et il faut bien les avoir
 ```
 
-La documentation est explicite : un régresseur additionnel doit être connu **pour l'historique et pour les dates futures**. C'est exactement la contrainte vue avec SARIMAX, et la même hiérarchie s'applique — le calendrier et les prix que tu décides sont de bons régresseurs, la météo en est un mauvais parce qu'il faut la prévoir et empiler les erreurs.
+La documentation est explicite : un régresseur additionnel doit être connu **pour l'historique et pour les dates futures**. C'est exactement la contrainte vue avec SARIMAX, et la même hiérarchie s'applique : le calendrier et les prix que tu décides sont de bons régresseurs, la météo en est un mauvais parce qu'il faut la prévoir et empiler les erreurs.
 
 ## La validation croisée de Prophet, et ce qu'elle coûte
 
@@ -233,7 +233,7 @@ Trois choses à savoir avant de la lancer.
 
 **Elle réajuste un modèle complet à chaque date de coupure.** Le nombre de coupures vaut à peu près `(longueur − initial − horizon) / period` : sur cinq ans de données quotidiennes avec ces réglages, cela fait une douzaine d'ajustements. Avec `mcmc_samples=300`, c'est une douzaine de sessions MCMC.
 
-**Elle donne les métriques par horizon**, et c'est sa vraie valeur : la colonne `horizon` de `performance_metrics` répond à la question de la première leçon — à quel horizon ce modèle cesse-t-il d'être utile ? Ne l'agrège pas en un seul chiffre.
+**Elle donne les métriques par horizon**, et c'est sa vraie valeur : la colonne `horizon` de `performance_metrics` répond à la question de la première leçon, à quel horizon ce modèle cesse-t-il d'être utile ? Ne l'agrège pas en un seul chiffre.
 
 **`period` ne doit pas être plus petit que nécessaire.** Des coupures trop rapprochées produisent des plis qui se recouvrent largement, donc des scores corrélés : la dispersion entre plis paraît plus faible qu'elle ne l'est.
 

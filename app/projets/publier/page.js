@@ -9,31 +9,31 @@ import Link from "next/link";
 function buildReadme(project, code, username) {
   const levelInfo = PROJECT_LEVELS[project.level];
   const date = new Date().toLocaleDateString("fr-FR", { year: "numeric", month: "long" });
-  return `# ${project.icon} ${project.title}
+  return `# ${project.title}
 
-> Projet réalisé dans le cadre de **CodeGraft Academy** — ${date}
+> Projet réalisé dans le cadre de **CodeGraft Academy** : ${date}
 
-## 🎯 Objectif
+## Objectif
 
 ${project.description}
 
 **Ce que j'ai appris :** ${project.learning_goal}
 
-## 🛠 Technologies utilisées
+## Technologies utilisées
 
 ${project.skills.map(s => `- ${s}`).join("\n")}
 
-## 📋 Étapes réalisées
+## Étapes réalisées
 
 ${project.steps.map((s, i) => `${i + 1}. ${s}`).join("\n")}
 
-## 📚 Ressources consultées
+## Ressources consultées
 
 ${project.resources?.map(r => `- [${r.label}](${r.url})`).join("\n") || "- Documentation officielle"}
 
-## 🏷 Niveau
+## Niveau
 
-**${levelInfo?.label}** — parcours CodeGraft Academy
+**${levelInfo?.label}** : parcours CodeGraft Academy
 
 ---
 
@@ -90,7 +90,7 @@ function PublierContent() {
         },
         body: JSON.stringify({
           repoName: repoSlug,
-          description: `${project.title} — CodeGraft Academy`,
+          description: `${project.title} (CodeGraft Academy)`,
           readme,
           files,
         }),
@@ -112,19 +112,18 @@ function PublierContent() {
   return (
     <div className="max-w-2xl mx-auto px-4 sm:px-6 py-12">
       <div className="mb-8">
-        <Link href="/projets" className="text-sm text-slate-400 hover:text-white mb-4 inline-block">← Retour aux projets</Link>
-        <h1 className="text-3xl font-bold text-white mb-2">🐙 Publier sur GitHub</h1>
+        <Link href="/projets" className="text-sm text-slate-400 hover:text-white mb-4 inline-block">Retour aux projets</Link>
+        <h1 className="text-3xl font-bold text-white mb-2">Publier sur GitHub</h1>
         <p className="text-slate-400">Crée un repo GitHub pour ton projet directement depuis CodeGraft Academy.</p>
       </div>
 
       {status === "success" && result ? (
         <div className="card p-8 text-center border-emerald-500/30 bg-emerald-500/5">
-          <div className="text-5xl mb-4">🎉</div>
           <h2 className="text-xl font-bold text-white mb-2">Repo créé avec succès !</h2>
           <p className="text-slate-400 mb-6">Ton projet est maintenant public sur GitHub.</p>
           <a href={result.repoUrl} target="_blank" rel="noopener noreferrer"
             className="btn-primary inline-flex items-center gap-2">
-            🐙 Voir le repo sur GitHub →
+            Voir le repo sur GitHub
           </a>
           <div className="mt-4">
             <button onClick={() => { setStatus("idle"); setResult(null); setCode(""); }}
@@ -142,7 +141,7 @@ function PublierContent() {
             <p className="text-xs text-slate-500 mb-3">
               Génère un token sur{" "}
               <a href="https://github.com/settings/tokens/new?scopes=repo&description=ML+Academy" target="_blank" rel="noopener noreferrer" className="text-accent-light hover:underline">
-                github.com → Settings → Developer settings → Personal access tokens
+                github.com, puis Settings, Developer settings, Personal access tokens
               </a>
               . Coche uniquement le scope <code className="bg-ink-800 border border-ink-700 px-1.5 py-0.5 rounded-md font-mono text-xs">repo</code>.
               Le token est sauvegardé localement dans ton navigateur.
@@ -155,7 +154,7 @@ function PublierContent() {
               className="w-full bg-ink-950 border border-ink-700 rounded-xl px-4 py-3 text-sm font-mono focus:outline-none focus:border-accent placeholder:text-slate-600"
             />
             {token && (
-              <p className="text-xs text-emerald-400 mt-1.5">✓ Token enregistré</p>
+              <p className="text-xs text-emerald-400 mt-1.5">Token enregistré</p>
             )}
           </div>
 
@@ -167,14 +166,13 @@ function PublierContent() {
                 const lvl = PROJECT_LEVELS[p.level];
                 return (
                   <label key={p.id}
-                    className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-all ${
+                    className={`flex items-center gap-3 p-3 rounded-xl border cursor-pointer transition-colors ${
                       projectId === p.id ? "border-accent bg-accent/10" : "border-ink-700 hover:border-ink-600"
                     }`}>
                     <input type="radio" name="project" value={p.id}
                       checked={projectId === p.id}
                       onChange={() => setProjectId(p.id)}
-                      className="accent-[#D9AE5F]" />
-                    <span className="text-lg">{p.icon}</span>
+                      className="accent-accent" />
                     <div className="flex-1 min-w-0">
                       <span className="text-sm text-white font-medium">{p.title}</span>
                       <span className={`ml-2 text-xs ${lvl.color}`}>{lvl.label}</span>
@@ -217,7 +215,7 @@ function PublierContent() {
           {/* Erreur */}
           {status === "error" && (
             <div className="rounded-xl border border-rose-500/30 bg-rose-500/5 px-4 py-3 text-sm text-rose-400">
-              ❌ {errorMsg || "Une erreur s'est produite. Vérifie ton token et réessaie."}
+              {errorMsg || "Une erreur s'est produite. Vérifie ton token et réessaie."}
             </div>
           )}
 
@@ -233,7 +231,7 @@ function PublierContent() {
                 Création du repo en cours…
               </>
             ) : (
-              "🐙 Créer le repo GitHub →"
+              "Créer le repo GitHub"
             )}
           </button>
 

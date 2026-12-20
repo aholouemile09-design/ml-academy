@@ -1,4 +1,4 @@
-JavaScript n'a qu'un seul fil d'exécution. Tout ce qui est asynchrone — une requête, un minuteur, un clic — repose donc sur un mécanisme unique, la boucle d'événements. Cette leçon explique ce mécanisme, puis les trois choses que `fetch` ne fait pas et qu'il faut écrire soi-même : le délai d'attente, l'annulation et la reprise après échec.
+JavaScript n'a qu'un seul fil d'exécution. Tout ce qui est asynchrone (une requête, un minuteur, un clic) repose donc sur un mécanisme unique, la boucle d'événements. Cette leçon explique ce mécanisme, puis les trois choses que `fetch` ne fait pas et qu'il faut écrire soi-même : le délai d'attente, l'annulation et la reprise après échec.
 
 ```javascript
 const reponse = await fetch("/api/modules");
@@ -8,13 +8,13 @@ const donnees = await reponse.json();
 
 ## La boucle d'événements
 
-Un seul fil veut dire : **une seule chose à la fois**. Quand tu cliques pendant qu'une boucle tourne, le clic attend — il n'est pas perdu, il est mis en file, et traité quand la pile d'appels se vide. C'est pour ça qu'un calcul long fige la page entière : pas de rendu, pas de clic, pas de défilement.
+Un seul fil veut dire : **une seule chose à la fois**. Quand tu cliques pendant qu'une boucle tourne, le clic attend : il n'est pas perdu, il est mis en file, et traité quand la pile d'appels se vide. C'est pour ça qu'un calcul long fige la page entière : pas de rendu, pas de clic, pas de défilement.
 
 Le moteur enchaîne indéfiniment trois étapes :
 
 1. Dépiler et exécuter le code synchrone en cours, jusqu'au bout.
-2. Vider **entièrement** la file des **microtâches** — les suites de promesses.
-3. Prendre **une seule** **macrotâche** — un `setTimeout` échu, un événement, une réponse réseau — et revenir à l'étape 1.
+2. Vider **entièrement** la file des **microtâches** : les suites de promesses.
+3. Prendre **une seule** **macrotâche** (un `setTimeout` échu, un événement, une réponse réseau) et revenir à l'étape 1.
 
 La différence de priorité se voit directement :
 
@@ -29,7 +29,7 @@ console.log("4");
 
 `setTimeout(fn, 0)` ne veut pas dire « tout de suite » mais « dès que la pile est vide, et après toutes les microtâches en attente ». Une chaîne de promesses qui se relance elle-même peut donc affamer les minuteurs et bloquer le rendu, alors qu'elle paraît asynchrone.
 
-Le corollaire pratique : **`async` ne rend rien parallèle.** Une fonction asynchrone qui fait un calcul de trois secondes fige la page exactement comme une fonction normale. L'asynchrone sert à attendre sans bloquer, pas à calculer sans bloquer — pour ça, il faut un *Web Worker*, qui tourne sur un autre fil.
+Le corollaire pratique : **`async` ne rend rien parallèle.** Une fonction asynchrone qui fait un calcul de trois secondes fige la page exactement comme une fonction normale. L'asynchrone sert à attendre sans bloquer, pas à calculer sans bloquer, pour ça, il faut un *Web Worker*, qui tourne sur un autre fil.
 
 ## Ce qu'est une promesse
 
@@ -60,7 +60,7 @@ try {
 } catch (e) { /* jamais atteint */ }
 ```
 
-**Une promesse rompue et non attendue devient une erreur globale.** Appeler une fonction `async` sans `await` ni `.catch()` — une *promesse flottante* — fait disparaître l'erreur de ton code et apparaître un `UnhandledPromiseRejection` dans la console, souvent sans rapport visible avec la ligne fautive. Si tu ne veux délibérément pas attendre, écris-le : `faireQuelqueChose().catch(console.error)`.
+**Une promesse rompue et non attendue devient une erreur globale.** Appeler une fonction `async` sans `await` ni `.catch()` (une *promesse flottante*) fait disparaître l'erreur de ton code et apparaître un `UnhandledPromiseRejection` dans la console, souvent sans rapport visible avec la ligne fautive. Si tu ne veux délibérément pas attendre, écris-le : `faireQuelqueChose().catch(console.error)`.
 
 ## Les quatre combinateurs
 
@@ -84,7 +84,7 @@ Elle a un défaut : la requête perdante **continue** en arrière-plan, consomma
 
 ## `fetch` n'a aucun délai d'attente
 
-C'est le manque le plus coûteux de l'interface. Une requête vers un serveur qui ne répond pas — pas qui refuse, qui ne répond pas — reste en attente indéfiniment. L'indicateur de chargement tourne pour toujours, et l'utilisateur recharge la page.
+C'est le manque le plus coûteux de l'interface. Une requête vers un serveur qui ne répond pas (pas qui refuse, qui ne répond pas) reste en attente indéfiniment. L'indicateur de chargement tourne pour toujours, et l'utilisateur recharge la page.
 
 ```javascript
 const reponse = await fetch(url, { signal: AbortSignal.timeout(8000) });
@@ -105,7 +105,7 @@ try {
 }
 ```
 
-Pour une annulation déclenchée par toi — l'utilisateur ferme le panneau, change de page, retape sa recherche — c'est `AbortController` :
+Pour une annulation déclenchée par toi (l'utilisateur ferme le panneau, change de page, retape sa recherche) c'est `AbortController` :
 
 ```javascript
 const controleur = new AbortController();
@@ -138,7 +138,7 @@ async function chercher(texte) {
 ```
 
 ```javascript
-// Solution 2 : on ANNULE la requête précédente — elle ne consomme plus rien
+// Solution 2 : on ANNULE la requête précédente : elle ne consomme plus rien
 let controleur;
 
 async function chercher(texte) {
@@ -187,11 +187,11 @@ Trois choses à retenir de ces lignes.
 
 **Le bruit aléatoire ajouté** évite que mille clients repartent tous à la même milliseconde après une panne. Sans lui, la reprise provoque un second effondrement.
 
-**On ne réessaie que ce qui est sûr à répéter.** Un `GET` est sans effet de bord, donc rejouable. Un `POST` qui crée une commande ne l'est pas : si la première requête a abouti mais que la réponse s'est perdue, le second essai crée une deuxième commande. Et il est inutile de réessayer un 400 ou un 404 — la requête est invalide, elle le restera.
+**On ne réessaie que ce qui est sûr à répéter.** Un `GET` est sans effet de bord, donc rejouable. Un `POST` qui crée une commande ne l'est pas : si la première requête a abouti mais que la réponse s'est perdue, le second essai crée une deuxième commande. Et il est inutile de réessayer un 400 ou un 404 : la requête est invalide, elle le restera.
 
 ## Les détails de `fetch` qui piègent
 
-**Le corps d'une réponse ne se lit qu'une fois.** C'est un flux : après `await r.json()`, un second `r.json()` lève « body stream already read ». Pour lire deux fois — par exemple consigner la réponse brute avant de l'analyser — il faut `r.clone()` avant la première lecture.
+**Le corps d'une réponse ne se lit qu'une fois.** C'est un flux : après `await r.json()`, un second `r.json()` lève « body stream already read ». Pour lire deux fois, par exemple consigner la réponse brute avant de l'analyser, il faut `r.clone()` avant la première lecture.
 
 **`JSON.parse` échoue sur un corps vide.** Une réponse `204 No Content` ou une erreur renvoyée en texte brut font planter `r.json()` avec un message trompeur, du genre « Unexpected end of JSON input ». Vérifie avant :
 
@@ -211,17 +211,17 @@ await fetch("/api/x", {
 });
 ```
 
-**Les cookies ne partent pas automatiquement vers une autre origine.** `credentials` vaut `same-origin` par défaut ; pour une API sur un autre domaine, il faut `credentials: "include"` — et le serveur doit l'autoriser explicitement.
+**Les cookies ne partent pas automatiquement vers une autre origine.** `credentials` vaut `same-origin` par défaut ; pour une API sur un autre domaine, il faut `credentials: "include"`, et le serveur doit l'autoriser explicitement.
 
 ## CORS : l'erreur qu'on ne peut pas corriger côté client
 
 Le message est familier : *« blocked by CORS policy »*. Trois faits le démystifient.
 
-**C'est le navigateur qui bloque, pas le serveur.** La requête est partie, le serveur a répondu — c'est le navigateur qui refuse de livrer la réponse à ton JavaScript, parce que l'en-tête `Access-Control-Allow-Origin` manquait. D'où le fait que la même requête fonctionne parfaitement en `curl` ou depuis Postman : ils n'appliquent pas cette règle, qui protège l'utilisateur et non le serveur.
+**C'est le navigateur qui bloque, pas le serveur.** La requête est partie, le serveur a répondu : c'est le navigateur qui refuse de livrer la réponse à ton JavaScript, parce que l'en-tête `Access-Control-Allow-Origin` manquait. D'où le fait que la même requête fonctionne parfaitement en `curl` ou depuis Postman : ils n'appliquent pas cette règle, qui protège l'utilisateur et non le serveur.
 
 **Aucune option de `fetch` ne contourne CORS.** `mode: "no-cors"` n'est pas une solution : il laisse partir la requête mais rend la réponse illisible, « opaque ». La correction est côté serveur, toujours. Si le serveur ne t'appartient pas, il faut passer par ton propre backend, qui relaie la requête.
 
-**Certaines requêtes déclenchent un pré-vol.** Si la méthode n'est pas `GET`, `HEAD` ou `POST`, ou si tu ajoutes un en-tête personnalisé comme `Authorization`, le navigateur envoie d'abord un `OPTIONS` pour demander la permission. Deux allers-retours au lieu d'un, et un échec possible sur la route `OPTIONS` que le serveur a oublié d'implémenter — ce qui explique les erreurs CORS qui ne touchent que les requêtes authentifiées.
+**Certaines requêtes déclenchent un pré-vol.** Si la méthode n'est pas `GET`, `HEAD` ou `POST`, ou si tu ajoutes un en-tête personnalisé comme `Authorization`, le navigateur envoie d'abord un `OPTIONS` pour demander la permission. Deux allers-retours au lieu d'un, et un échec possible sur la route `OPTIONS` que le serveur a oublié d'implémenter, ce qui explique les erreurs CORS qui ne touchent que les requêtes authentifiées.
 
 ## Les trois états, en pratique
 
@@ -246,7 +246,7 @@ async function charger() {
 }
 ```
 
-Le `statut` est une **énumération**, pas deux booléens `chargement` et `erreur` : avec deux booléens, l'état « en chargement et en erreur » est représentable alors qu'il n'a aucun sens, et c'est exactement celui qui finit par arriver. Une seule variable rend l'état incohérent inexprimable — tu retrouveras ce raisonnement en TypeScript, avec les unions discriminées.
+Le `statut` est une **énumération**, pas deux booléens `chargement` et `erreur` : avec deux booléens, l'état « en chargement et en erreur » est représentable alors qu'il n'a aucun sens, et c'est exactement celui qui finit par arriver. Une seule variable rend l'état incohérent inexprimable : tu retrouveras ce raisonnement en TypeScript, avec les unions discriminées.
 
 Et un quatrième état mérite d'exister : **succès mais vide**. Une liste vide n'est pas une erreur, et un écran blanc n'est pas une réponse. « Aucun résultat pour cette recherche » avec une action proposée, c'est trente secondes de travail et la différence entre une page finie et une page en chantier.
 
@@ -258,4 +258,4 @@ Et un quatrième état mérite d'exister : **succès mais vide**. Une liste vide
 4. Appelle `r.json()` deux fois sur la même réponse et lis le message d'erreur.
 5. Depuis une page locale, appelle une API publique qui n'autorise pas ton origine. Lis l'erreur dans la console, puis refais la même requête en ligne de commande avec `curl` et constate qu'elle passe.
 
-**Ressources** : `fetch` sur MDN — https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch · la boucle d'événements expliquée — https://javascript.info/event-loop · CORS — https://developer.mozilla.org/fr/docs/Web/HTTP/CORS
+**Ressources** : `fetch` sur MDN : https://developer.mozilla.org/fr/docs/Web/API/Fetch_API/Using_Fetch · la boucle d'événements expliquée : https://javascript.info/event-loop · CORS : https://developer.mozilla.org/fr/docs/Web/HTTP/CORS

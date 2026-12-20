@@ -1,6 +1,6 @@
 Un projet échoue rarement parce que l'équipe a mal travaillé. Il échoue parce que personne ne s'était mis d'accord sur ce qu'il fallait produire.
 
-La construction d'un WBS sur trois niveaux — avec le test qui le distingue d'un planning et la règle des 100 % — est l'objet de l'exercice d'application de cette leçon, et le cas situationnel travaille le diagnostic d'une dérive de périmètre.
+La construction d'un WBS sur trois niveaux, avec le test qui le distingue d'un planning et la règle des 100 %, est l'objet de l'exercice d'application de cette leçon, et le cas situationnel travaille le diagnostic d'une dérive de périmètre.
 
 Cette page traite ce qui vient avant le WBS et après lui : comment on **obtient** des exigences, comment on les garde traçables, et la confusion entre deux processus de contrôle qui coûte des points à chaque examen.
 
@@ -23,7 +23,7 @@ Deux enseignements pratiques.
 
 **L'observation révèle ce que l'entretien cache.** Les gens décrivent le processus officiel, pas celui qu'ils appliquent. L'écart entre les deux est systématique, et c'est souvent là que se trouve la vraie exigence.
 
-**Le prototype est la technique la plus efficace quand le besoin est flou.** Devant une maquette, un utilisateur dit en trente secondes ce que trois entretiens n'auraient pas fait sortir — parce que critiquer est plus facile qu'imaginer.
+**Le prototype est la technique la plus efficace quand le besoin est flou.** Devant une maquette, un utilisateur dit en trente secondes ce que trois entretiens n'auraient pas fait sortir, parce que critiquer est plus facile qu'imaginer.
 
 ## Les exigences ne sont pas d'un seul type
 
@@ -33,13 +33,13 @@ Les confondre fait produire des spécifications incomplètes, et l'examen distin
 
 **Les exigences des parties prenantes** disent ce que chacune attend.
 
-**Les exigences de solution** se divisent en deux, et c'est la distinction la plus utile : les **fonctionnelles** disent ce que le produit doit faire ; les **non fonctionnelles** disent dans quelles conditions — performance, sécurité, disponibilité, accessibilité, volumétrie, conformité.
+**Les exigences de solution** se divisent en deux, et c'est la distinction la plus utile : les **fonctionnelles** disent ce que le produit doit faire ; les **non fonctionnelles** disent dans quelles conditions (performance, sécurité, disponibilité, accessibilité, volumétrie, conformité).
 
 **Les exigences de transition** disent ce qu'il faut pour passer de l'ancien état au nouveau : migration de données, formation, bascule, double fonctionnement.
 
 **Les exigences de projet** et de **qualité** portent sur la façon de conduire le travail et sur les critères d'acceptation.
 
-Les deux catégories qu'on oublie et qui coûtent le plus cher sont les **non fonctionnelles** — un système conforme mais trop lent est inutilisable — et les **exigences de transition**, découvertes la semaine de la mise en production.
+Les deux catégories qu'on oublie et qui coûtent le plus cher sont les **non fonctionnelles** (un système conforme mais trop lent est inutilisable) et les **exigences de transition**, découvertes la semaine de la mise en production.
 
 Et un critère de qualité applicable à toute exigence : elle doit être **vérifiable**. « Le système doit être rapide » n'est pas une exigence, c'est un souhait. « Toute page doit s'afficher en moins de deux secondes pour 95 % des requêtes » en est une.
 
@@ -56,7 +56,7 @@ exigence <-- origine        quelle partie prenante, quel document
 
 Trois usages concrets.
 
-**Elle détecte les exigences orphelines.** Une exigence qui ne se rattache à aucun objectif métier est une candidate à la suppression — et c'est souvent une demande personnelle déguisée.
+**Elle détecte les exigences orphelines.** Une exigence qui ne se rattache à aucun objectif métier est une candidate à la suppression, et c'est souvent une demande personnelle déguisée.
 
 **Elle détecte le travail injustifié.** Un élément du WBS qui ne réalise aucune exigence est du *gold plating*, et il consomme du budget pour rien.
 
@@ -78,7 +78,7 @@ Un périmètre ne se définit pas entièrement au premier jour, même en prédic
 
 **La planification par vagues** en est l'application : on détaille finement le travail proche et grossièrement le travail lointain, puis on détaille la vague suivante à l'approche.
 
-Dans le WBS, cela se matérialise par des **lots de planification** — des branches identifiées mais pas encore décomposées en lots de travail. Ce n'est pas un défaut de planification : c'est la reconnaissance qu'un détail produit trop tôt sera faux.
+Dans le WBS, cela se matérialise par des **lots de planification** : des branches identifiées mais pas encore décomposées en lots de travail. Ce n'est pas un défaut de planification : c'est la reconnaissance qu'un détail produit trop tôt sera faux.
 
 À retenir pour l'examen : **une planification détaillée à vingt-quatre mois n'est pas de la rigueur**, c'est une illusion coûteuse qu'il faudra entretenir.
 
@@ -95,7 +95,7 @@ La confusion la plus fréquente du module, et elle est simple à lever.
 
 L'ordre est obligatoire : **on contrôle, puis on fait valider.** Présenter au client un livrable qui n'a pas passé le contrôle qualité est une faute de méthode, et c'est un distracteur classique.
 
-Et le point de vocabulaire qui va avec : **vérification** et **validation**. Vérifier, c'est s'assurer qu'on a construit le produit **conformément à la spécification**. Valider, c'est s'assurer qu'on a construit **le bon produit**. Un livrable peut être parfaitement vérifié et invalide — conforme à une spécification qui ne répondait pas au besoin.
+Et le point de vocabulaire qui va avec : **vérification** et **validation**. Vérifier, c'est s'assurer qu'on a construit le produit **conformément à la spécification**. Valider, c'est s'assurer qu'on a construit **le bon produit**. Un livrable peut être parfaitement vérifié et invalide : conforme à une spécification qui ne répondait pas au besoin.
 
 ## Dérive de périmètre et sur-qualité
 
@@ -113,9 +113,9 @@ Il n'est pas absent, il est géré autrement.
 
 **Le backlog remplace la référence de périmètre figée.** Il est ordonné par valeur, et le **Product Owner** en décide le contenu et la priorité.
 
-**Les exigences prennent la forme de récits utilisateur** avec leurs **critères d'acceptation** — la condition de satisfaction de ce récit précis.
+**Les exigences prennent la forme de récits utilisateur** avec leurs **critères d'acceptation** : la condition de satisfaction de ce récit précis.
 
-**La définition de « terminé »** est transverse : ce qui s'applique à tout élément pour être considéré comme fini — testé, documenté, revu, déployable. Elle se distingue des critères d'acceptation, qui sont propres à chaque élément.
+**La définition de « terminé »** est transverse : ce qui s'applique à tout élément pour être considéré comme fini (testé, documenté, revu, déployable). Elle se distingue des critères d'acceptation, qui sont propres à chaque élément.
 
 Et le point qui dérange les habitudes prédictives : en agile, **changer le périmètre n'est pas un incident**. Le périmètre total est variable, et c'est le délai et le coût qui sont fixés. Une question qui décrit un ajout en contexte agile n'attend donc pas une demande de changement formelle mais une repriorisation du backlog par le Product Owner.
 
@@ -127,4 +127,4 @@ Et le point qui dérange les habitudes prédictives : en agile, **changer le pé
 4. Vérifie que chaque élément de ton WBS réalise au moins une exigence. Les orphelins sont du travail injustifié.
 5. Reprends le dernier livrable que le client a refusé. Avait-il passé le contrôle qualité avant d'être présenté ?
 
-**Ressource** : PMI Study Hall, domaine Process — https://studyhall.pmi.org/login
+**Ressource** : PMI Study Hall, domaine Process : https://studyhall.pmi.org/login

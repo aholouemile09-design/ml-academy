@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import Markdown from "@/components/Markdown";
-import { TutorAvatar } from "@/components/Illustrations";
 
 const SUGGESTIONS = [
   "Par où commencer si je débute ?",
@@ -16,7 +15,7 @@ export default function Tuteur() {
     {
       role: "assistant",
       content:
-        "Bonjour Emile ! 👋 Je suis ton tuteur AI, expert en machine learning et programmation. Pose-moi n'importe quelle question : un concept flou, du code à corriger, un conseil de parcours… Je suis là pour t'accompagner comme un professeur particulier.",
+        "Bonjour Emile ! Je suis ton tuteur AI, expert en machine learning et programmation. Pose-moi n'importe quelle question : un concept flou, du code à corriger, un conseil de parcours… Je suis là pour t'accompagner comme un professeur particulier.",
     },
   ]);
   const [input, setInput] = useState("");
@@ -86,7 +85,6 @@ export default function Tuteur() {
   return (
     <div className="max-w-3xl mx-auto px-4 sm:px-6 py-8 flex flex-col h-[calc(100vh-4rem)]">
       <div className="flex items-center gap-4 mb-4">
-        <TutorAvatar className="w-14 h-14 shrink-0" />
         <div>
           <h1 className="text-2xl font-bold text-white">Tuteur AI</h1>
           <p className="text-sm text-slate-500">
@@ -98,9 +96,6 @@ export default function Tuteur() {
       <div className="flex-1 overflow-y-auto space-y-4 pb-4">
         {messages.map((m, i) => (
           <div key={i} className={`flex items-end gap-2 ${m.role === "user" ? "justify-end" : "justify-start"}`}>
-            {m.role === "assistant" && (
-              <TutorAvatar className="w-8 h-8 shrink-0 mb-1" />
-            )}
             <div
               className={`max-w-[82%] rounded-2xl px-4 py-3 text-sm ${
                 m.role === "user"
@@ -115,7 +110,7 @@ export default function Tuteur() {
         {loading && (
           <div className="flex justify-start">
             <div className="card rounded-2xl rounded-bl-sm px-4 py-3 text-sm text-slate-400">
-              <span className="animate-pulse">Le tuteur réfléchit…</span>
+              Le tuteur réfléchit…
             </div>
           </div>
         )}
@@ -128,7 +123,7 @@ export default function Tuteur() {
             <button
               key={s}
               onClick={() => send(s)}
-              className="px-3 py-1.5 rounded-full border border-ink-700 text-xs text-slate-300 hover:border-accent transition-colors"
+              className="px-3 py-1.5 rounded-md border border-ink-700 text-xs text-slate-300 hover:border-accent transition-colors"
             >
               {s}
             </button>

@@ -29,7 +29,7 @@ Deux pièges concrets :
 
 **N'impose jamais de longueur maximale basse, et n'interdis aucun caractère.** Une limite à 16 caractères ou le refus des espaces sont des signaux qu'on reconnaît : ils indiquent souvent un mot de passe stocké en clair ou tronqué. Un minimum de 12 caractères sans autre règle vaut mieux qu'une exigence de majuscule et de chiffre, qui produit surtout des variantes prévisibles.
 
-Et le hachage est coûteux par construction : il occupe un fil du groupe libuv. Une page de connexion sans limitation de débit tombe sous quelques dizaines de requêtes par seconde — la protection est donc aussi une question de disponibilité.
+Et le hachage est coûteux par construction : il occupe un fil du groupe libuv. Une page de connexion sans limitation de débit tombe sous quelques dizaines de requêtes par seconde : la protection est donc aussi une question de disponibilité.
 
 ## Session ou jeton
 
@@ -43,11 +43,11 @@ Le choix est présenté comme technique ; il est surtout une question de révoca
 | Taille | Quelques octets dans un cookie | Plusieurs centaines d'octets à chaque requête |
 | Déconnexion | Réelle | Symbolique : on oublie le jeton côté client |
 
-**Pour une application web classique avec ses propres utilisateurs, la session côté serveur est généralement le bon choix** — plus simple, révocable, et le stockage partagé est de toute façon déjà là. Le JWT prend l'avantage pour l'authentification entre services, pour une API consommée par des clients tiers, ou quand plusieurs domaines doivent reconnaître la même identité.
+**Pour une application web classique avec ses propres utilisateurs, la session côté serveur est généralement le bon choix** : plus simple, révocable, et le stockage partagé est de toute façon déjà là. Le JWT prend l'avantage pour l'authentification entre services, pour une API consommée par des clients tiers, ou quand plusieurs domaines doivent reconnaître la même identité.
 
-Le réflexe inverse — JWT par défaut parce que c'est moderne — produit des applications où l'on ne peut pas déconnecter un compte compromis.
+Le réflexe inverse (JWT par défaut parce que c'est moderne) produit des applications où l'on ne peut pas déconnecter un compte compromis.
 
-Si c'est un JWT, trois règles : une **durée de vie courte** pour le jeton d'accès, quinze minutes par exemple ; un **jeton de rafraîchissement** à durée longue, stocké côté serveur et **remplacé à chaque usage**, de sorte qu'un jeton rejoué révèle le vol ; et le rappel qu'**un JWT n'est pas chiffré** — sa charge utile est simplement encodée en base64, lisible par quiconque. On n'y met jamais de donnée sensible.
+Si c'est un JWT, trois règles : une **durée de vie courte** pour le jeton d'accès, quinze minutes par exemple ; un **jeton de rafraîchissement** à durée longue, stocké côté serveur et **remplacé à chaque usage**, de sorte qu'un jeton rejoué révèle le vol ; et le rappel qu'**un JWT n'est pas chiffré** ; sa charge utile est simplement encodée en base64, lisible par quiconque. On n'y met jamais de donnée sensible.
 
 ## Où ranger le jeton
 
@@ -70,7 +70,7 @@ res.cookie("session", jeton, {
 });
 ```
 
-`SameSite=Lax` bloque l'envoi du cookie sur les requêtes déclenchées depuis un autre site, ce qui neutralise l'essentiel du CSRF. `Strict` est plus sûr et casse les retours depuis un lien externe — l'utilisateur arrive déconnecté. Pour les cas restants, formulaires inter-sites et anciens navigateurs, un jeton anti-CSRF reste nécessaire.
+`SameSite=Lax` bloque l'envoi du cookie sur les requêtes déclenchées depuis un autre site, ce qui neutralise l'essentiel du CSRF. `Strict` est plus sûr et casse les retours depuis un lien externe : l'utilisateur arrive déconnecté. Pour les cas restants, formulaires inter-sites et anciens navigateurs, un jeton anti-CSRF reste nécessaire.
 
 Et le point qui vaut d'être répété : **mettre un jeton dans `localStorage`, c'est accepter qu'une seule injection de script suffise à voler toutes les sessions.** C'est la raison pour laquelle `innerHTML` et les dépendances non vérifiées sont des sujets de sécurité, pas de style.
 
@@ -121,9 +121,9 @@ const limiteurConnexion = rateLimit({
 
 Deux finesses. Les fenêtres fixes ont un effet de bord connu : dix essais passent à cheval sur deux fenêtres consécutives. Une fenêtre glissante ou un seau à jetons lisse ce comportement, et c'est ce que proposent les implémentations sérieuses.
 
-Et **derrière un mandataire, l'adresse IP vue par Express est celle du mandataire**, pas celle du client : tous les utilisateurs partagent alors le même compteur. Il faut `app.set("trust proxy", 1)` pour qu'Express lise `X-Forwarded-For` — avec précaution, car cet en-tête est falsifiable si rien ne garantit qu'un mandataire de confiance l'a réécrit. Sur Vercel, Cloudflare ou un hébergeur similaire, la plateforme s'en charge.
+Et **derrière un mandataire, l'adresse IP vue par Express est celle du mandataire**, pas celle du client : tous les utilisateurs partagent alors le même compteur. Il faut `app.set("trust proxy", 1)` pour qu'Express lise `X-Forwarded-For`, avec précaution, car cet en-tête est falsifiable si rien ne garantit qu'un mandataire de confiance l'a réécrit. Sur Vercel, Cloudflare ou un hébergeur similaire, la plateforme s'en charge.
 
-Pour une limite par compte plutôt que par adresse, ajoute un compteur sur l'email et un verrouillage temporaire après N échecs — en informant l'utilisateur, sinon c'est un déni de service contre lui.
+Pour une limite par compte plutôt que par adresse, ajoute un compteur sur l'email et un verrouillage temporaire après N échecs, en informant l'utilisateur, sinon c'est un déni de service contre lui.
 
 ## L'autorisation au niveau de l'objet
 
@@ -185,11 +185,11 @@ await prisma.tache.update({
 
 Le parcours le plus souvent bâclé, alors qu'il contourne toute l'authentification.
 
-Le jeton est **aléatoire et long** — `crypto.randomBytes(32)` — et il est **haché en base**, exactement comme un mot de passe : une fuite de la table ne doit pas permettre de prendre les comptes. Sa durée de vie est courte, quinze à soixante minutes. Il est **à usage unique** : consommé, il est supprimé.
+Le jeton est **aléatoire et long**, `crypto.randomBytes(32)`, et il est **haché en base**, exactement comme un mot de passe : une fuite de la table ne doit pas permettre de prendre les comptes. Sa durée de vie est courte, quinze à soixante minutes. Il est **à usage unique** : consommé, il est supprimé.
 
 Et au changement effectif, **toutes les sessions existantes sont invalidées**. C'est le but de l'opération quand le compte a été compromis ; l'oublier laisse l'attaquant connecté.
 
-La comparaison du jeton se fait à temps constant — `crypto.timingSafeEqual` — pour la même raison que la comparaison factice de la connexion.
+La comparaison du jeton se fait à temps constant (`crypto.timingSafeEqual`) pour la même raison que la comparaison factice de la connexion.
 
 ## Les secrets
 
@@ -202,7 +202,7 @@ if (!JWT_SECRET || JWT_SECRET.length < 32) {
 
 Échouer au démarrage plutôt qu'à la première requête est une décision délibérée : un secret par défaut en production est une porte ouverte, et il passe inaperçu pendant des mois.
 
-Trois règles complémentaires. Un secret ne se versionne jamais, et un secret qui a été poussé une fois est **brûlé** — l'historique Git le conserve pour toujours, même après suppression : il faut le changer, pas le retirer. Tout ce qui est préfixé `NEXT_PUBLIC_` ou `VITE_` est **public par construction** : ces valeurs sont inscrites dans le bundle envoyé au navigateur. Et une clé se change périodiquement, ce qui suppose que le code sache en accepter deux pendant la transition.
+Trois règles complémentaires. Un secret ne se versionne jamais, et un secret qui a été poussé une fois est **brûlé** ; l'historique Git le conserve pour toujours, même après suppression : il faut le changer, pas le retirer. Tout ce qui est préfixé `NEXT_PUBLIC_` ou `VITE_` est **public par construction** : ces valeurs sont inscrites dans le bundle envoyé au navigateur. Et une clé se change périodiquement, ce qui suppose que le code sache en accepter deux pendant la transition.
 
 ## Une revue rapide, catégorie par catégorie
 
@@ -227,4 +227,4 @@ La dernière ligne est celle qu'on néglige : une route de débogage laissée en
 5. Envoie un champ supplémentaire dans un `PATCH` et vérifie en base s'il a été écrit. Ajoute `.strict()`.
 6. Supprime `JWT_SECRET` de ton environnement et vérifie que le serveur refuse de démarrer.
 
-**Ressources** : le Top 10 OWASP des API — https://owasp.org/API-Security/editions/2023/fr/0x11-t10 · les aide-mémoire OWASP, notamment stockage de mots de passe et JWT — https://cheatsheetseries.owasp.org
+**Ressources** : le Top 10 OWASP des API : https://owasp.org/API-Security/editions/2023/fr/0x11-t10 · les aide-mémoire OWASP, notamment stockage de mots de passe et JWT : https://cheatsheetseries.owasp.org

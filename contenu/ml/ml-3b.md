@@ -4,7 +4,7 @@ XGBoost et LightGBM sont, sur données tabulaires, ce qui gagne. Pas « souvent 
 
 L'explication habituelle est que chaque arbre apprend les **résidus** du précédent. C'est vrai pour une perte quadratique, et c'est un cas particulier qui masque le mécanisme général.
 
-Reprenons. On veut minimiser une perte `L(y, F(x))` où `F` est le modèle complet. L'idée du boosting est de construire `F` par additions successives, chaque nouveau terme allant dans la direction qui fait le plus baisser la perte — c'est-à-dire dans la direction de l'**opposé du gradient de la perte par rapport à la prédiction** :
+Reprenons. On veut minimiser une perte `L(y, F(x))` où `F` est le modèle complet. L'idée du boosting est de construire `F` par additions successives, chaque nouveau terme allant dans la direction qui fait le plus baisser la perte, c'est-à-dire dans la direction de l'**opposé du gradient de la perte par rapport à la prédiction** :
 
 ```
 rᵢ = − ∂L(yᵢ, F(xᵢ)) / ∂F(xᵢ)
@@ -20,9 +20,9 @@ C'est une descente de gradient, mais dans l'espace des fonctions et non dans cel
 
 Maintenant, le cas particulier. Pour `L = ½(y − F)²`, le gradient vaut `−(y − F)`, donc `r = y − F` : **le résidu**. La formule populaire est donc exacte, mais seulement là.
 
-Avec l'entropie croisée, `r = y − σ(F)` : un écart de probabilité, pas un résidu. Avec une perte absolue, `r = signe(y − F)` : seule la direction de l'erreur compte, son ampleur est ignorée — ce qui explique directement pourquoi cette perte résiste aux valeurs aberrantes.
+Avec l'entropie croisée, `r = y − σ(F)` : un écart de probabilité, pas un résidu. Avec une perte absolue, `r = signe(y − F)` : seule la direction de l'erreur compte, son ampleur est ignorée, ce qui explique directement pourquoi cette perte résiste aux valeurs aberrantes.
 
-**L'intérêt de comprendre ça** : n'importe quelle perte dérivable devient utilisable. Classement, survie, comptage de Poisson, quantile — le même algorithme accepte tout, à condition de pouvoir dériver. C'est ce qui a fait l'universalité de la méthode.
+**L'intérêt de comprendre ça** : n'importe quelle perte dérivable devient utilisable. Classement, survie, comptage de Poisson, quantile : le même algorithme accepte tout, à condition de pouvoir dériver. C'est ce qui a fait l'universalité de la méthode.
 
 ## Les deux stratégies de croissance
 
@@ -30,9 +30,9 @@ C'est la vraie différence entre les deux bibliothèques, et elle change le para
 
 **XGBoost croît par niveau** (*depthwise*) : il développe tous les nœuds d'une profondeur avant de passer à la suivante. Les arbres sont équilibrés, et `max_depth` contrôle directement la complexité.
 
-**LightGBM croît par feuille** (*leaf-wise*) : à chaque étape, il prend la feuille — n'importe laquelle dans l'arbre — qui réduit le plus la perte, et la découpe. L'arbre devient déséquilibré : très profond là où le signal est riche, très plat ailleurs.
+**LightGBM croît par feuille** (*leaf-wise*) : à chaque étape, il prend la feuille (n'importe laquelle dans l'arbre) qui réduit le plus la perte, et la découpe. L'arbre devient déséquilibré : très profond là où le signal est riche, très plat ailleurs.
 
-Pour un même nombre de feuilles, la croissance par feuille obtient une perte plus basse — elle dépense son budget là où il rapporte. C'est ce qui explique sa vitesse. En revanche `max_depth` ne contrôle plus rien d'utile (il vaut `-1` par défaut), et le paramètre de complexité devient **`num_leaves`**.
+Pour un même nombre de feuilles, la croissance par feuille obtient une perte plus basse : elle dépense son budget là où il rapporte. C'est ce qui explique sa vitesse. En revanche `max_depth` ne contrôle plus rien d'utile (il vaut `-1` par défaut), et le paramètre de complexité devient **`num_leaves`**.
 
 ### Le folklore, et ce que la mesure dit
 
@@ -54,7 +54,7 @@ num_leaves =  31   →  1er arbre : 23 feuilles   test = 0,9415
 num_leaves = 255   →  1er arbre : 23 feuilles   test = 0,9415
 ```
 
-Là, `num_leaves` mord : presque deux points perdus entre 7 et 31. Et on voit aussi que demander 255 feuilles n'en produit que 23 — les données s'épuisent avant le budget.
+Là, `num_leaves` mord : presque deux points perdus entre 7 et 31. Et on voit aussi que demander 255 feuilles n'en produit que 23 : les données s'épuisent avant le budget.
 
 **Ce qu'il faut en retenir est plus utile que le folklore** : `num_leaves` est un **plafond**, pas une consigne. Sur peu de données, la contrainte qui mord réellement est `min_child_samples`, et c'est elle qu'il faut regarder en premier. Et le réglage par défaut de LightGBM est plus prudent que sa réputation.
 
@@ -73,13 +73,13 @@ LogisticRegression          →  ValueError: Input X contains NaN
 
 Le modèle linéaire refuse de démarrer. XGBoost ne remarque rien.
 
-Ça ne rend pas le module Feature Engineering inutile — imputer en connaissant le métier reste souvent meilleur, et une variable indicatrice `était_absent` reste utile ailleurs dans le pipeline. Mais ça dit qu'avec un boosting, **l'imputation est un choix et non une obligation**, et que la comparer à l'absence d'imputation est une expérience à faire plutôt qu'une étape à subir.
+Ça ne rend pas le module Feature Engineering inutile : imputer en connaissant le métier reste souvent meilleur, et une variable indicatrice `était_absent` reste utile ailleurs dans le pipeline. Mais ça dit qu'avec un boosting, **l'imputation est un choix et non une obligation**, et que la comparer à l'absence d'imputation est une expérience à faire plutôt qu'une étape à subir.
 
 Un piège en revanche : si tu as déjà imputé par `-1` ou par `0` avant d'arriver là, tu as détruit cette capacité. Le modèle voit une valeur, pas une absence.
 
 ## Pourquoi c'est si rapide : le découpage par paliers
 
-Un arbre classique teste, pour chaque variable continue, chaque valeur distincte comme seuil candidat — des milliers d'essais par nœud.
+Un arbre classique teste, pour chaque variable continue, chaque valeur distincte comme seuil candidat : des milliers d'essais par nœud.
 
 XGBoost et LightGBM commencent par regrouper chaque variable continue en un nombre fixe de **paliers** (`max_bin`, 256 par défaut) construits sur les quantiles. Le nombre de seuils candidats passe de « autant que de valeurs distinctes » à 256, et l'histogramme des gradients par palier se calcule en un seul balayage des données.
 
@@ -89,11 +89,11 @@ cfg = json.loads(modele.get_booster().save_config())
 # tree_method = auto  ->  hist ;  max_bin = 256 ;  grow_policy = depthwise
 ```
 
-La perte de précision est négligeable — un seuil à 0,3 % près sur une variable continue ne change pas un modèle —, et le gain est d'un ordre de grandeur. C'est l'optimisation qui a rendu le boosting praticable sur des millions de lignes.
+La perte de précision est négligeable (un seuil à 0,3 % près sur une variable continue ne change pas un modèle), et le gain est d'un ordre de grandeur. C'est l'optimisation qui a rendu le boosting praticable sur des millions de lignes.
 
 ## Les variables catégorielles, nativement
 
-Les deux bibliothèques savent traiter une colonne catégorielle sans encodage préalable, en cherchant directement la meilleure **partition des modalités** en deux groupes — ce qu'un one-hot ne permet pas, puisqu'il ne propose que « cette modalité contre toutes les autres ».
+Les deux bibliothèques savent traiter une colonne catégorielle sans encodage préalable, en cherchant directement la meilleure **partition des modalités** en deux groupes : ce qu'un one-hot ne permet pas, puisqu'il ne propose que « cette modalité contre toutes les autres ».
 
 ```python
 # XGBoost : le type pandas "category" suffit
@@ -129,7 +129,7 @@ top 5 par cover  : smoothness error, worst perimeter, radius error, perimeter er
 
 L'explication est que `weight` favorise les variables à nombreuses valeurs distinctes : elles offrent plus de seuils candidats, donc elles reviennent souvent, même pour des gains minuscules dans les branches profondes. Une variable binaire décisive peut servir une seule fois, à la racine, et disparaître du classement par `weight`.
 
-`gain` mesure ce qui nous intéresse — la contribution à la qualité du modèle — et c'est le seul des trois à répondre à la question qu'on pose. Les trois restent biaisés entre variables corrélées, qui se partagent arbitrairement le crédit.
+`gain` mesure ce qui nous intéresse (la contribution à la qualité du modèle) et c'est le seul des trois à répondre à la question qu'on pose. Les trois restent biaisés entre variables corrélées, qui se partagent arbitrairement le crédit.
 
 **Et aucune des trois ne dit le sens.** Une importance élevée indique qu'une variable compte, jamais si elle pousse la prédiction vers le haut ou vers le bas, ni pour qui.
 
@@ -145,7 +145,7 @@ La propriété qui rend l'outil exploitable est l'**additivité exacte** :
 prédiction(x) = valeur de base + Σ contribution de chaque variable
 ```
 
-La valeur de base est la prédiction moyenne du modèle. Les contributions somment, au centième près, à l'écart restant. On peut donc mettre un nombre en euros ou en points de probabilité devant chaque variable, pour une ligne donnée — c'est ce que la réglementation exige quand il faut motiver un refus.
+La valeur de base est la prédiction moyenne du modèle. Les contributions somment, au centième près, à l'écart restant. On peut donc mettre un nombre en euros ou en points de probabilité devant chaque variable, pour une ligne donnée : c'est ce que la réglementation exige quand il faut motiver un refus.
 
 ```python
 import shap        # pip install shap
@@ -188,7 +188,7 @@ def objectif(trial):
     return roc_auc_score(y_val, modele.predict_proba(X_val)[:, 1])   # ET du classement
 ```
 
-Le même `X_val` sert à décider quand arrêter **et** à noter la configuration. Il remplit deux rôles incompatibles, et le score retourné est optimiste deux fois. Il faut trois jeux distincts — un pour entraîner, un pour l'arrêt anticipé, un pour comparer les configurations — ou une validation croisée imbriquée, qui est l'objet de l'exercice de cette leçon.
+Le même `X_val` sert à décider quand arrêter **et** à noter la configuration. Il remplit deux rôles incompatibles, et le score retourné est optimiste deux fois. Il faut trois jeux distincts (un pour entraîner, un pour l'arrêt anticipé, un pour comparer les configurations) ou une validation croisée imbriquée, qui est l'objet de l'exercice de cette leçon.
 
 ```python
 import optuna

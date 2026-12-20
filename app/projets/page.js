@@ -1,28 +1,28 @@
 "use client";
 
 import { useState } from "react";
-import Image from "next/image";
 import { PROJECTS, PROJECT_LEVELS } from "@/lib/projects";
 import Link from "next/link";
+import Icone from "@/components/Icone";
 
 const FILTERS = ["tous", "debutant", "intermediaire", "avance"];
 
 const TRACKS = [
-  { id: "tous",  label: "Tous les tracks",  icon: "🎓" },
-  { id: "ml",   label: "ML & Data Science", icon: "🤖" },
-  { id: "web",  label: "Web Full Stack",    icon: "🌐" },
-  { id: "pmp",  label: "PMP 2026",          icon: "📋" },
+  { id: "tous",  label: "Tous les tracks", },
+  { id: "ml",   label: "ML & Data Science", },
+  { id: "web",  label: "Web Full Stack", },
+  { id: "pmp",  label: "PMP 2026", },
 ];
 
 function HintBadge({ level }) {
   const map = {
-    high:   { label: "💡 Assistance maximale", cls: "text-emerald-400 border-emerald-500/30 bg-emerald-500/5" },
-    medium: { label: "🔦 Astuces légères",     cls: "text-amber-400   border-amber-500/30   bg-amber-500/5"   },
-    none:   { label: "🧠 Autonomie totale",    cls: "text-rose-400    border-rose-500/30    bg-rose-500/5"    },
+    high:   { label: "Assistance maximale", cls: "text-emerald-400 border-emerald-500/30 bg-emerald-500/5" },
+    medium: { label: "Astuces légères",     cls: "text-amber-400   border-amber-500/30   bg-amber-500/5"   },
+    none:   { label: "Autonomie totale",    cls: "text-rose-400    border-rose-500/30    bg-rose-500/5"    },
   };
   const b = map[level] || map.none;
   return (
-    <span className={`text-xs px-2 py-0.5 rounded-full border font-medium ${b.cls}`}>{b.label}</span>
+    <span className={`text-xs px-2 py-0.5 rounded-md border font-medium ${b.cls}`}>{b.label}</span>
   );
 }
 
@@ -32,7 +32,7 @@ function HintsPanel({ hints, steps }) {
 
   return (
     <div className="mt-4 pt-4 border-t border-ink-700">
-      <p className="text-xs text-slate-500 uppercase font-semibold mb-3">Astuces disponibles</p>
+      <p className="text-sm text-slate-500 font-semibold mb-3">Astuces disponibles</p>
       <div className="space-y-2">
         {hints.map((h, i) => (
           <div key={i} className="rounded-xl border border-amber-500/20 bg-amber-500/5 overflow-hidden">
@@ -41,9 +41,9 @@ function HintsPanel({ hints, steps }) {
               className="w-full text-left px-4 py-2.5 flex items-center justify-between gap-3 hover:bg-amber-500/10 transition-colors"
             >
               <span className="text-sm font-medium text-amber-300">
-                💡 Étape {h.step + 1} — {h.title}
+                Étape {h.step + 1} : {h.title}
               </span>
-              <span className="text-amber-500 text-xs shrink-0">{openHint === i ? "▲" : "▼"}</span>
+              <span className="text-amber-500 text-xs shrink-0"><Icone nom={openHint === i ? "haut" : "bas"} /></span>
             </button>
             {openHint === i && (
               <div className="px-4 pb-3">
@@ -78,31 +78,16 @@ export default function Projets() {
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12">
-      {/* Banner */}
-      <div className="relative rounded-2xl overflow-hidden mb-8 h-40 sm:h-52">
-        <Image
-          src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=75"
-          alt="Projets pratiques Machine Learning"
-          fill
-          className="object-cover"
-          priority
-        />
-        <div className="absolute inset-0 bg-gradient-to-r from-slate-950 via-slate-950/75 to-transparent" />
-        <div className="absolute inset-0 flex flex-col justify-center px-6 [text-shadow:0_2px_8px_rgba(0,0,0,0.85)]">
-          <h1 className="text-2xl sm:text-3xl font-bold text-slate-50 mb-1">🛠 Projets pratiques</h1>
-          <p className="text-slate-200/90 text-sm">Construis ton portfolio avec des projets guidés, de débutant à expert.</p>
-        </div>
-      </div>
-
       <div className="mb-8">
-        <p className="text-slate-400 mb-4">
+        <h1 className="text-3xl font-bold text-white">Projets pratiques</h1>
+        <p className="text-slate-400 mt-2 mb-5 max-w-prose">
           Construis ton portfolio avec des projets guidés. Chaque niveau d'assistance est adapté à ta progression.
         </p>
         {/* Compteurs */}
         <div className="flex flex-wrap gap-3">
           {Object.entries(PROJECT_LEVELS).map(([key, lvl]) => (
-            <div key={key} className={`flex items-center gap-2 px-3 py-1.5 rounded-full border text-xs font-medium ${lvl.badge} ${lvl.color}`}>
-              {lvl.label} — {levelCounts[key]} projets
+            <div key={key} className={`flex items-center gap-2 px-3 py-1.5 rounded-md border text-xs font-medium ${lvl.badge} ${lvl.color}`}>
+              {lvl.label} : {levelCounts[key]} projets
             </div>
           ))}
         </div>
@@ -111,9 +96,9 @@ export default function Projets() {
       {/* Règle IA — important */}
       <div className="card p-4 mb-8 border-accent/20 bg-accent/5">
         <p className="text-sm text-slate-300">
-          <span className="text-accent-light font-semibold">🤖 Règle du tuteur AI :</span>{" "}
+          <span className="text-accent-light font-semibold">Règle du tuteur AI :</span>{" "}
           Tu peux demander de l'aide au tuteur pour comprendre un concept ou débloquer une erreur.
-          Mais le tuteur ne fera jamais le projet à ta place — il te guidera pour que TU apprennes.
+          Mais le tuteur ne fera jamais le projet à ta place : il te guidera pour que TU apprennes.
           C'est comme ça qu'on devient un vrai professionnel.
         </p>
       </div>
@@ -132,7 +117,7 @@ export default function Projets() {
                   : "border-ink-700 text-slate-400 hover:border-accent/50"
               }`}
             >
-              <span>{t.icon}</span> {t.label} <span className="text-xs opacity-60">({count})</span>
+              {t.label} <span className="text-xs opacity-60">({count})</span>
             </button>
           );
         })}
@@ -165,16 +150,15 @@ export default function Projets() {
               {/* Header */}
               <div className="flex items-start justify-between gap-3 mb-3">
                 <div className="flex items-center gap-2">
-                  <span className="text-2xl">{p.icon}</span>
                   <h2 className="font-bold text-white">{p.title}</h2>
                 </div>
                 <div className="flex flex-col items-end gap-1 shrink-0">
-                  <span className={`px-2 py-0.5 rounded-full border text-xs font-medium whitespace-nowrap ${lvl.badge} ${lvl.color}`}>
+                  <span className={`px-2 py-0.5 rounded-md border text-xs font-medium whitespace-nowrap ${lvl.badge} ${lvl.color}`}>
                     {lvl.label}
                   </span>
                   {p.track && (
                     <span className="text-xs text-slate-500 font-medium">
-                      {TRACKS.find(t => t.id === p.track)?.icon} {TRACK_LABELS[p.track]}
+                      {TRACK_LABELS[p.track]}
                     </span>
                   )}
                 </div>
@@ -188,7 +172,7 @@ export default function Projets() {
               <p className="text-sm text-slate-400 mb-3 flex-1">{p.description}</p>
 
               {/* Objectif d'apprentissage */}
-              <p className="text-xs text-slate-500 mb-4 italic">🎯 {p.learning_goal}</p>
+              <p className="text-xs text-slate-500 mb-4 italic">{p.learning_goal}</p>
 
               {/* Skills */}
               <div className="flex flex-wrap gap-1.5 mb-4">
@@ -199,12 +183,12 @@ export default function Projets() {
 
               {/* Footer */}
               <div className="flex items-center justify-between mb-2">
-                <span className="text-xs text-slate-500">⏱ {p.duration}</span>
+                <span className="text-xs text-slate-500">{p.duration}</span>
                 <button
                   onClick={() => setExpanded(isOpen ? null : p.id)}
-                  className="text-sm text-accent-light hover:text-accent-cyan font-medium transition-colors"
+                  className="text-sm text-accent-light font-medium transition-colors"
                 >
-                  {isOpen ? "Masquer ↑" : "Voir les détails →"}
+                  {isOpen ? "Masquer" : "Voir les détails"}
                 </button>
               </div>
 
@@ -213,11 +197,11 @@ export default function Projets() {
                 <div className="mt-2">
                   {/* Étapes */}
                   <div className="pt-4 border-t border-ink-700">
-                    <p className="text-xs text-slate-500 uppercase font-semibold mb-3">Étapes</p>
+                    <p className="text-sm text-slate-500 font-semibold mb-3">Étapes</p>
                     <ol className="space-y-2">
                       {p.steps.map((s, i) => (
                         <li key={i} className="text-sm text-slate-400 flex gap-3">
-                          <span className="text-accent-light font-mono shrink-0 min-w-[1.2rem]">{i + 1}.</span>
+                          <span className="text-accent-light tabular-nums shrink-0 min-w-[1.2rem]">{i + 1}.</span>
                           {s}
                         </li>
                       ))}
@@ -233,7 +217,7 @@ export default function Projets() {
                   {p.hint_level === "none" && (
                     <div className="mt-4 pt-4 border-t border-ink-700">
                       <p className="text-xs text-rose-400 bg-rose-500/5 border border-rose-500/20 rounded-xl px-4 py-3">
-                        <strong>🧠 Niveau avancé :</strong> Pas d'astuces — c'est toi qui dois chercher, décomposer et itérer. C'est exactement ce qu'on attend d'un professionnel confirmé.
+                        <strong>Niveau avancé :</strong> Pas d'astuces : c'est toi qui dois chercher, décomposer et itérer. C'est exactement ce qu'on attend d'un professionnel confirmé.
                       </p>
                     </div>
                   )}
@@ -241,12 +225,12 @@ export default function Projets() {
                   {/* Ressources */}
                   {p.resources?.length > 0 && (
                     <div className="mt-4 pt-4 border-t border-ink-700">
-                      <p className="text-xs text-slate-500 uppercase font-semibold mb-2">Ressources</p>
+                      <p className="text-sm text-slate-500 font-semibold mb-2">Ressources</p>
                       <div className="flex flex-wrap gap-2">
                         {p.resources.map(r => (
                           <a key={r.url} href={r.url} target="_blank" rel="noopener noreferrer"
-                            className="text-xs text-accent-light hover:text-accent-cyan underline underline-offset-2">
-                            {r.label} ↗
+                            className="text-xs text-accent-light underline underline-offset-2">
+                            {r.label}
                           </a>
                         ))}
                       </div>
@@ -257,15 +241,15 @@ export default function Projets() {
                   <div className="mt-4 flex gap-3 flex-wrap">
                     <Link href="/tuteur"
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-accent/10 border border-accent/30 text-accent-light text-sm font-semibold hover:bg-accent/20 transition-colors">
-                      🤖 Demander de l'aide au tuteur
+                      Demander de l'aide au tuteur
                     </Link>
                     <Link href={`/projets/${p.id}/feedback`}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-sm font-semibold hover:bg-emerald-500/20 transition-colors">
-                      📋 Soumettre pour feedback
+                      Soumettre pour feedback
                     </Link>
                     <Link href={`/projets/publier?id=${p.id}`}
                       className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-ink-800 border border-ink-700 text-slate-300 text-sm font-semibold hover:border-accent/40 hover:text-white transition-colors">
-                      🐙 Publier sur GitHub
+                      Publier sur GitHub
                     </Link>
                   </div>
                 </div>

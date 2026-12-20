@@ -1,4 +1,4 @@
-Express est une fine couche au-dessus du module HTTP de Node : un routeur et une chaîne de fonctions. C'est peu, et c'est voulu — tout le reste, c'est toi qui le décides. Cette leçon porte donc autant sur **HTTP** que sur Express, parce que les décisions qui comptent sont celles du protocole.
+Express est une fine couche au-dessus du module HTTP de Node : un routeur et une chaîne de fonctions. C'est peu, et c'est voulu : tout le reste, c'est toi qui le décides. Cette leçon porte donc autant sur **HTTP** que sur Express, parce que les décisions qui comptent sont celles du protocole.
 
 ```javascript
 import express from "express";
@@ -48,7 +48,7 @@ Le statut porte le **résultat**, le corps porte la **donnée**. C'est une inter
 | `400` | Requête malformée : JSON invalide, paramètre absent |
 | `401` | Non authentifié. Le client doit s'identifier |
 | `403` | Authentifié mais pas autorisé |
-| `404` | Introuvable — **ou masquage délibéré** d'une ressource interdite |
+| `404` | Introuvable, **ou masquage délibéré** d'une ressource interdite |
 | `409` | Conflit : doublon, version concurrente |
 | `422` | Syntaxe correcte, contenu sémantiquement invalide |
 | `429` | Trop de requêtes. Avec `Retry-After` |
@@ -59,7 +59,7 @@ Trois distinctions valent la peine d'être tenues.
 
 **`401` contre `403`** : le premier dit « je ne sais pas qui tu es », le second « je sais, et tu n'as pas le droit ». Renvoyer `401` à un utilisateur connecté le déconnecte dans la plupart des clients.
 
-**`400` contre `422`** : le premier pour ce qui n'est pas analysable, le second pour ce qui est bien formé mais invalide — un âge négatif, une date de fin avant la date de début. La distinction est utile côté client pour savoir s'il faut afficher sous le champ ou en haut du formulaire.
+**`400` contre `422`** : le premier pour ce qui n'est pas analysable, le second pour ce qui est bien formé mais invalide (un âge négatif, une date de fin avant la date de début). La distinction est utile côté client pour savoir s'il faut afficher sous le champ ou en haut du formulaire.
 
 **`404` pour masquer.** Quand une ressource existe mais n'appartient pas à l'appelant, `403` confirme son existence et permet d'énumérer les identifiants des autres. `404` ne dit rien.
 
@@ -76,7 +76,7 @@ GET /api/taches?apres=cur_abc&limite=20  pagination par curseur
 | Insertion pendant la lecture | **Décale tout** : un élément vu deux fois, un autre jamais | Stable |
 | Coût sur une grande table | `OFFSET 100000` fait lire et jeter cent mille lignes | Constant, via un index |
 
-Pour une interface d'administration avec des numéros de page, le décalage convient. Pour un défilement infini, un flux ou un export, le curseur est le seul correct — et c'est ce qu'utilisent toutes les API publiques sérieuses.
+Pour une interface d'administration avec des numéros de page, le décalage convient. Pour un défilement infini, un flux ou un export, le curseur est le seul correct, et c'est ce qu'utilisent toutes les API publiques sérieuses.
 
 Dans les deux cas, **la limite se plafonne côté serveur** :
 
@@ -140,7 +140,7 @@ function gestionnaireErreurs(err, req, res, next) {
 
 **Le `requestId` est ce qui rend un rapport de bug exploitable** : l'utilisateur donne un identifiant, tu retrouves la trace complète. Et le message n'est détaillé que pour les erreurs du client ; au-delà de 500, le client reçoit une phrase générique.
 
-Un piège de version : **en Express 4, une promesse rompue dans un gestionnaire `async` n'est pas attrapée** — l'erreur disparaît et la requête reste en attente jusqu'au délai du client. Il faut un `try/catch` avec `next(e)`, ou une enveloppe :
+Un piège de version : **en Express 4, une promesse rompue dans un gestionnaire `async` n'est pas attrapée** ; l'erreur disparaît et la requête reste en attente jusqu'au délai du client. Il faut un `try/catch` avec `next(e)`, ou une enveloppe :
 
 ```javascript
 const routeAsync = (fn) => (req, res, next) => fn(req, res, next).catch(next);
@@ -152,7 +152,7 @@ Express 5 gère ce cas nativement. Vérifie la version avant de supposer.
 
 ## Les limites et les en-têtes qui protègent
 
-**La taille du corps.** `express.json()` plafonne à 100 ko par défaut — ce qui est déjà une protection. Augmente-la consciemment, et jamais sans limite : un corps de 500 Mo, c'est 500 Mo de mémoire sur ton serveur, envoyés par n'importe qui.
+**La taille du corps.** `express.json()` plafonne à 100 ko par défaut, ce qui est déjà une protection. Augmente-la consciemment, et jamais sans limite : un corps de 500 Mo, c'est 500 Mo de mémoire sur ton serveur, envoyés par n'importe qui.
 
 **Les en-têtes de sécurité**, que `helmet` pose d'un coup :
 
@@ -187,9 +187,9 @@ DELETE /api/projets/:id
 GET    /api/projets/:id/taches
 ```
 
-Trois conventions qui évitent des discussions sans fin. Pas de verbe dans l'URL — `/api/getProjets` et `/api/projets/42/delete` réinventent ce que la méthode exprime déjà. Pas plus de deux niveaux d'imbrication : au-delà, on expose la ressource à la racine avec un filtre, `GET /api/taches?projetId=42`. Et les filtres, tris et pages passent par la chaîne de requête, pas par le chemin.
+Trois conventions qui évitent des discussions sans fin. Pas de verbe dans l'URL : `/api/getProjets` et `/api/projets/42/delete` réinventent ce que la méthode exprime déjà. Pas plus de deux niveaux d'imbrication : au-delà, on expose la ressource à la racine avec un filtre, `GET /api/taches?projetId=42`. Et les filtres, tris et pages passent par la chaîne de requête, pas par le chemin.
 
-Pour les actions qui ne sont pas des opérations CRUD — publier, annuler, relancer — deux écoles coexistent : un sous-chemin verbal assumé, `POST /api/commandes/42/annulation`, ou un `PATCH` sur un champ d'état. La seconde est plus régulière, la première plus lisible dans les journaux.
+Pour les actions qui ne sont pas des opérations CRUD (publier, annuler, relancer) deux écoles coexistent : un sous-chemin verbal assumé, `POST /api/commandes/42/annulation`, ou un `PATCH` sur un champ d'état. La seconde est plus régulière, la première plus lisible dans les journaux.
 
 ## Mettre en cache une réponse d'API
 
@@ -198,7 +198,7 @@ res.set("Cache-Control", "private, max-age=60");
 res.set("ETag", empreinte(donnees));
 ```
 
-`Cache-Control` dit combien de temps la réponse reste valable, et `private` interdit aux caches partagés de la stocker — essentiel pour tout ce qui dépend de l'utilisateur. L'oubli de `private` sur une réponse personnalisée derrière un CDN sert les données d'un utilisateur à un autre ; c'est rare, c'est grave, et c'est arrivé à de grandes entreprises.
+`Cache-Control` dit combien de temps la réponse reste valable, et `private` interdit aux caches partagés de la stocker : essentiel pour tout ce qui dépend de l'utilisateur. L'oubli de `private` sur une réponse personnalisée derrière un CDN sert les données d'un utilisateur à un autre ; c'est rare, c'est grave, et c'est arrivé à de grandes entreprises.
 
 L'`ETag` permet au client de redemander avec `If-None-Match` et de recevoir un `304` sans corps. Sur une liste consultée en boucle, l'économie est importante.
 
@@ -222,7 +222,7 @@ test("un utilisateur ne voit pas les tâches d'un autre", async () => {
 
 Le second test est le plus important de l'API, et c'est celui qu'on n'écrit jamais. Il doit exister **pour chaque ressource** : c'est le seul moyen de garantir que l'isolation entre utilisateurs n'a pas été cassée par une route ajoutée à la hâte.
 
-Les tests d'intégration sur une API valent mieux que les tests unitaires de chaque fonction : ils vérifient le contrat réel — statut, forme du corps, en-têtes — qui est ce que le client consomme.
+Les tests d'intégration sur une API valent mieux que les tests unitaires de chaque fonction : ils vérifient le contrat réel (statut, forme du corps, en-têtes) qui est ce que le client consomme.
 
 ## Au clavier
 
@@ -233,4 +233,4 @@ Les tests d'intégration sur une API valent mieux que les tests unitaires de cha
 5. Dans un gestionnaire `async` sur Express 4, lève une erreur sans `try/catch` et observe la requête rester en attente.
 6. Écris le test d'isolation entre deux utilisateurs pour une de tes ressources.
 
-**Ressources** : la référence des codes de statut — https://developer.mozilla.org/fr/docs/Web/HTTP/Status · le guide des bonnes pratiques Express en production — https://expressjs.com/fr/advanced/best-practice-security.html
+**Ressources** : la référence des codes de statut : https://developer.mozilla.org/fr/docs/Web/HTTP/Status · le guide des bonnes pratiques Express en production : https://expressjs.com/fr/advanced/best-practice-security.html

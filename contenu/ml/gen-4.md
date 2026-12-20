@@ -2,13 +2,13 @@ Les trois leçons précédentes ont posé le même problème sous trois angles :
 
 L'idée est l'inverse de toutes les précédentes. Au lieu de chercher comment passer du bruit aux données en un saut, on construit **un chemin de destruction progressive** dont chaque pas est trivialement inversible, et on apprend à le remonter.
 
-Les mesures de cette leçon portent sur le **même mélange de 8 gaussiennes 2D** que la leçon 3 — cercle de rayon 2, écart-type 0,10 — avec les mêmes métriques précision, modes et énergie. Les chiffres de cette leçon et ceux du GAN sont donc directement comparables, ce qui est l'intérêt principal du choix. Réseau de débruitage : `2 + 32 → 128 → 128 → 128 → 2`, SiLU, plongement sinusoïdal du pas de temps, Adam à 2·10⁻³ avec recuit cosinus, 12 000 pas.
+Les mesures de cette leçon portent sur le **même mélange de 8 gaussiennes 2D** que la leçon 3 (cercle de rayon 2, écart-type 0,10) avec les mêmes métriques précision, modes et énergie. Les chiffres de cette leçon et ceux du GAN sont donc directement comparables, ce qui est l'intérêt principal du choix. Réseau de débruitage : `2 + 32 → 128 → 128 → 128 → 2`, SiLU, plongement sinusoïdal du pas de temps, Adam à 2·10⁻³ avec recuit cosinus, 12 000 pas.
 
 Une limite à dire tout de suite : **un modèle de diffusion sur images ne tient pas sur ce processeur.** Entraîner de quoi calculer un FID demande des heures de GPU. Les mesures ci-dessous sont donc exactes et vérifiables, mais sur un problème jouet en deux dimensions ; les ordres de grandeur de coût d'échantillonnage se transposent, les valeurs absolues de qualité non.
 
 ## Détruire proprement, puis apprendre à défaire
 
-Le processus direct ajoute un peu de bruit gaussien à chaque pas, selon un calendrier `β₁, …, β_T` fixé à l'avance — ici `T = 1 000` et `β` linéaire de 10⁻⁴ à 0,02. Sa propriété décisive est qu'on peut sauter directement au pas `t` sans itérer :
+Le processus direct ajoute un peu de bruit gaussien à chaque pas, selon un calendrier `β₁, …, β_T` fixé à l'avance, ici `T = 1 000` et `β` linéaire de 10⁻⁴ à 0,02. Sa propriété décisive est qu'on peut sauter directement au pas `t` sans itérer :
 
 ```
 αₜ = 1 − βₜ        ᾱₜ = α₁ · α₂ · … · αₜ
@@ -36,7 +36,7 @@ Le calendrier est **linéaire en β mais exponentiel en ᾱ** : c'est la nuance 
 
 ## Le signal disparaît bien avant la fin du calendrier
 
-La corrélation décroît lentement, et elle est trompeuse : une corrélation de 0,22 à t=600 pourrait laisser croire qu'il reste de l'information exploitable. Vérifions avec une mesure directe. On renormalise `xₜ` par `√ᾱₜ` — c'est-à-dire qu'on annule l'atténuation et qu'on ne garde que le bruit relatif — puis on compte combien des 8 modes restent distinguables :
+La corrélation décroît lentement, et elle est trompeuse : une corrélation de 0,22 à t=600 pourrait laisser croire qu'il reste de l'information exploitable. Vérifions avec une mesure directe. On renormalise `xₜ` par `√ᾱₜ` (c'est-à-dire qu'on annule l'atténuation et qu'on ne garde que le bruit relatif) puis on compte combien des 8 modes restent distinguables :
 
 | t | Modes encore distinguables | Précision |
 |---|---|---|
@@ -61,7 +61,7 @@ La tâche d'entraînement est d'une simplicité désarmante : étant donné `x�
 perte = E_{x₀, t, ε}  ‖ ε_θ(xₜ, t) − ε ‖²
 ```
 
-Pas d'adversaire, pas de terme KL à pondérer, pas d'équilibre à maintenir. Une régression ordinaire, avec une perte qui **descend et qui veut dire quelque chose** — ce qui, après la leçon 3, n'est pas un détail.
+Pas d'adversaire, pas de terme KL à pondérer, pas d'équilibre à maintenir. Une régression ordinaire, avec une perte qui **descend et qui veut dire quelque chose**, ce qui, après la leçon 3, n'est pas un détail.
 
 La perte finale mesurée vaut **0,20270**, et il faut comprendre pourquoi elle ne tend pas vers zéro. À grand `t`, `xₜ` est presque du bruit pur : `ε` y est essentiellement imprévisible, et la meilleure prédiction possible est proche de zéro, pour une MSE proche de 1. À petit `t`, `ε` se déduit presque exactement de `xₜ`. La valeur 0,2027 est la moyenne de ces régimes, pas un entraînement inachevé. **Sur un modèle de diffusion, une perte qui stagne à une valeur élevée est normale ; c'est le plancher de l'imprévisibilité du bruit.**
 
@@ -73,7 +73,7 @@ Qualité obtenue, avec les métriques et le jeu de données exacts de la leçon 
 | **diffusion, 1 000 pas** | **0,993** | 8/8 | **0,00041** |
 | GAN (leçon 3) | 0,922 | 8/8 | 0,00644 |
 
-L'énergie de la diffusion, 0,00041, est **inférieure au plancher vrai-contre-vrai de 0,00113** : cela ne veut pas dire qu'elle fait mieux que la réalité, mais que les deux sont indiscernables par cet estimateur, qui a sa propre variance. Le GAN, lui, reste à 0,00644 — soit six fois le plancher.
+L'énergie de la diffusion, 0,00041, est **inférieure au plancher vrai-contre-vrai de 0,00113** : cela ne veut pas dire qu'elle fait mieux que la réalité, mais que les deux sont indiscernables par cet estimateur, qui a sa propre variance. Le GAN, lui, reste à 0,00644, soit six fois le plancher.
 
 Et la reproductibilité départage encore plus nettement. Cinq graines, échantillonnage à 200 pas :
 
@@ -100,7 +100,7 @@ Tout cela se paie à la génération, et lourdement. Chaque échantillon demande
 | 5 | **0,271** | 8/8 | 0,10745 | 14,1 ms | 2,8 µs |
 | 2 | 0,064 | **3/8** | 0,59775 | 6,8 ms | 1,4 µs |
 
-Le temps est **exactement linéaire en nombre de pas** — 2 633,5 ms pour 1 000 pas, 129,5 ms pour 50, soit 2,6 ms par pas quelle que soit la ligne. Aucune surprise : c'est une chaîne de dépendances, le pas `t−1` a besoin du pas `t`.
+Le temps est **exactement linéaire en nombre de pas** : 2 633,5 ms pour 1 000 pas, 129,5 ms pour 50, soit 2,6 ms par pas quelle que soit la ligne. Aucune surprise : c'est une chaîne de dépendances, le pas `t−1` a besoin du pas `t`.
 
 La qualité, en revanche, ne décroît pas du tout linéairement. **De 1 000 à 50 pas, on divise le coût par 20 et la précision ne perd que 1,1 point** (0,993 → 0,982). Puis la falaise : à 10 pas la précision tombe à 0,810, à 5 pas elle s'effondre à 0,271. Le régime utile s'arrête ici autour de 20 pas.
 
@@ -112,7 +112,7 @@ diffusion,     50 pas  :   25,9 µs       ->    104 x plus cher
 diffusion,  1000 pas   :  526,7 µs       ->  2 100 x plus cher
 ```
 
-Voilà le marché que propose la diffusion : une qualité et une stabilité nettement supérieures, contre deux à trois ordres de grandeur de coût à la génération. C'est acceptable pour fabriquer une image qu'un humain va regarder pendant dix secondes. Ce n'est pas acceptable pour un flux temps réel — et c'est tout le sujet de la recherche sur la distillation en peu de pas.
+Voilà le marché que propose la diffusion : une qualité et une stabilité nettement supérieures, contre deux à trois ordres de grandeur de coût à la génération. C'est acceptable pour fabriquer une image qu'un humain va regarder pendant dix secondes. Ce n'est pas acceptable pour un flux temps réel, et c'est tout le sujet de la recherche sur la distillation en peu de pas.
 
 ## DDIM : la promesse, et ce que la mesure dit
 
@@ -130,9 +130,9 @@ L'échantillonneur DDPM injecte du bruit frais à chaque pas. DDIM suit le même
 
 **La promesse n'est pas confirmée ici, et il faut le dire ainsi.** À 10 et 5 pas, DDIM gagne un peu en précision (0,835 contre 0,810 ; 0,332 contre 0,271) mais perd en énergie à 10 pas (0,00708 contre 0,00482). À budget élevé, il est systématiquement un peu moins bon. Aucun des deux ne domine.
 
-L'explication la plus probable est la dimension. L'avantage de DDIM vient de ce qu'il suit une trajectoire lisse qu'on peut parcourir à grands pas sans accumuler de bruit ; en deux dimensions, avec huit modes bien séparés, la trajectoire est courte et le bruit de DDPM ne nuit pas. En haute dimension, l'écart mesuré dans la littérature est réel. **C'est une mesure dont la portée s'arrête à ce problème** — et c'est la raison pour laquelle on ne transpose pas un résultat de jouet en loi générale.
+L'explication la plus probable est la dimension. L'avantage de DDIM vient de ce qu'il suit une trajectoire lisse qu'on peut parcourir à grands pas sans accumuler de bruit ; en deux dimensions, avec huit modes bien séparés, la trajectoire est courte et le bruit de DDPM ne nuit pas. En haute dimension, l'écart mesuré dans la littérature est réel. **C'est une mesure dont la portée s'arrête à ce problème**, et c'est la raison pour laquelle on ne transpose pas un résultat de jouet en loi générale.
 
-Ce que DDIM apporte en revanche sans ambiguïté, et qui ne se voit pas dans ce tableau : son échantillonnage est **déterministe**, donc un bruit de départ donne toujours la même sortie. C'est ce qui rend possibles l'interpolation entre deux échantillons et l'inversion d'une image réelle vers son bruit — la base de toute édition d'image par diffusion.
+Ce que DDIM apporte en revanche sans ambiguïté, et qui ne se voit pas dans ce tableau : son échantillonnage est **déterministe**, donc un bruit de départ donne toujours la même sortie. C'est ce qui rend possibles l'interpolation entre deux échantillons et l'inversion d'une image réelle vers son bruit : la base de toute édition d'image par diffusion.
 
 ## Le lien avec le score : direction juste, norme fausse
 
@@ -142,7 +142,7 @@ Le réseau prédit `ε`. On démontre que cela équivaut à estimer le **score**
 ∇ log q(xₜ)  =  − ε_θ(xₜ, t) / √(1 − ᾱₜ)
 ```
 
-C'est le pont entre les deux moitiés de la littérature — les modèles de diffusion débruiteurs d'un côté, l'appariement de score et les équations différentielles stochastiques de l'autre. Sur notre mélange de gaussiennes, `q(xₜ)` est analytiquement un mélange de gaussiennes, donc son score vrai est **calculable exactement**. On peut donc vérifier l'affirmation au lieu de la croire :
+C'est le pont entre les deux moitiés de la littérature : les modèles de diffusion débruiteurs d'un côté, l'appariement de score et les équations différentielles stochastiques de l'autre. Sur notre mélange de gaussiennes, `q(xₜ)` est analytiquement un mélange de gaussiennes, donc son score vrai est **calculable exactement**. On peut donc vérifier l'affirmation au lieu de la croire :
 
 | t | ‖score exact‖ | ‖score du modèle‖ | Erreur relative | Cosinus |
 |---|---|---|---|---|
@@ -160,7 +160,7 @@ Deux résultats très différents dans le même tableau. **La direction est just
 
 Mais **la norme est fausse d'un facteur 19 à t=1** : 30,56 au lieu de 572,15. La cause est dans le dénominateur de la formule. À t=1, `√(1 − ᾱₜ)` vaut 0,01483, donc le score amplifie l'erreur sur `ε` par **67**. Une erreur de prédiction de 1,5 % sur le bruit devient une erreur de 100 % sur le score. Et la perte d'entraînement, qui pèse tous les `t` également sur `ε`, ne donne aucune raison au réseau d'être plus précis là.
 
-Est-ce grave ? Dans le cadre du débruitage, non : à t=1 l'échantillonneur ne fait qu'un pas minuscule, et il ne reste presque rien à corriger. C'est pour les usages qui ont besoin du score lui-même — résolution de problèmes inverses, échantillonnage par équation différentielle à pas adaptatif, vraisemblance exacte — que cette zone compte, et c'est pourquoi les formulations en temps continu repondèrent la perte par `t` au lieu de la laisser uniforme. **Un modèle entraîné à prédire le bruit n'est pas un bon estimateur de score près de t=0**, même si le théorème qui les relie est exact.
+Est-ce grave ? Dans le cadre du débruitage, non : à t=1 l'échantillonneur ne fait qu'un pas minuscule, et il ne reste presque rien à corriger. C'est pour les usages qui ont besoin du score lui-même (résolution de problèmes inverses, échantillonnage par équation différentielle à pas adaptatif, vraisemblance exacte) que cette zone compte, et c'est pourquoi les formulations en temps continu repondèrent la perte par `t` au lieu de la laisser uniforme. **Un modèle entraîné à prédire le bruit n'est pas un bon estimateur de score près de t=0**, même si le théorème qui les relie est exact.
 
 ## Au clavier
 

@@ -28,11 +28,11 @@ function ReviewWidget() {
           {count === 0 ? "Aucune révision aujourd'hui" : `${count} carte${count > 1 ? "s" : ""} à réviser`}
         </div>
         <div className="text-xs text-slate-400 mt-0.5">
-          {count === 0 ? "Tout est à jour" : "Clique pour réviser maintenant →"}
+          {count === 0 ? "Tout est à jour" : "Clique pour réviser maintenant"}
         </div>
       </div>
       {count > 0 && (
-        <span className="text-xs font-bold px-2 py-1 rounded-full bg-accent text-white">{count}</span>
+        <span className="text-xs font-bold px-2 py-1 rounded-md bg-accent text-white">{count}</span>
       )}
     </Link>
   );
@@ -68,12 +68,12 @@ function WeeklyGoalWidget({ progress }) {
           <p className="text-xs text-slate-500 mt-0.5">{done} / {goalTarget} jours actifs</p>
         </div>
         <Link href="/parametres" className="text-xs text-slate-500 hover:text-accent-light transition-colors">
-          Modifier →
+          Modifier
         </Link>
       </div>
       <div className="w-full h-2.5 bg-ink-800 rounded-full overflow-hidden">
         <div
-          className={`h-full rounded-full transition-all ${pct >= 100 ? "bg-emerald-500" : "bg-gradient-to-r from-accent to-accent-cyan"}`}
+          className={`h-full rounded-full transition-colors ${pct >= 100 ? "bg-emerald-500" : "bg-accent"}`}
           style={{ width: `${pct}%` }}
         />
       </div>
@@ -101,26 +101,26 @@ export default function Dashboard() {
       <div className="grid grid-cols-2 lg:grid-cols-5 gap-4 mb-10">
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Niveau</div>
-          <div className="text-2xl font-extrabold gradient-text">{stats.level}</div>
+          <div className="text-2xl font-bold text-white">{stats.level}</div>
         </div>
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Expérience</div>
-          <div className="text-2xl font-extrabold text-white">{progress.xp} XP</div>
+          <div className="text-2xl font-bold text-white">{progress.xp} XP</div>
         </div>
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Leçons complétées</div>
-          <div className="text-2xl font-extrabold text-white">{stats.done}/{stats.total}</div>
+          <div className="text-2xl font-bold text-white">{stats.done}/{stats.total}</div>
         </div>
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Série actuelle</div>
-          <div className="text-2xl font-extrabold text-white">
+          <div className="text-2xl font-bold text-white">
             {computeStreak(progress.activityDates || []).current} j.
           </div>
           <div className="text-xs text-slate-600 mt-0.5">Record : {progress.streakRecord || 0} j.</div>
         </div>
         <div className="card p-5">
           <div className="text-xs text-slate-500 mb-1">Temps d'étude</div>
-          <div className="text-2xl font-extrabold text-white">
+          <div className="text-2xl font-bold text-white">
             {formatDuration(totalStudySeconds(progress.moduleTime))}
           </div>
           <div className="text-xs text-slate-600 mt-0.5">Compté quand le minuteur tourne</div>
@@ -142,7 +142,7 @@ export default function Dashboard() {
         </div>
         <div className="w-full h-3 bg-ink-800 rounded-full overflow-hidden">
           <div
-            className="h-full bg-gradient-to-r from-accent to-accent-cyan transition-all"
+            className="h-full bg-accent transition-colors"
             style={{ width: `${stats.pct}%` }}
           />
         </div>
@@ -167,7 +167,7 @@ export default function Dashboard() {
             </div>
             <div className="w-full h-2 bg-ink-800 rounded-full overflow-hidden mb-2">
               <div
-                className="h-full bg-gradient-to-r from-accent to-accent-cyan"
+                className="h-full bg-accent"
                 style={{ width: `${m.pct}%` }}
               />
             </div>
